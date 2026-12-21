@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여의도역 카페 지도 · 반경 500m 카페 5곳</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Malgun Gothic", system-ui, sans-serif; display: flex; height: 100vh; }
+  #side { width: 320px; overflow-y: auto; border-right: 1px solid #ddd; padding: 16px; flex-shrink: 0; }
+  .home { display:inline-block; margin-bottom:10px; font-size:12px; color:#555; text-decoration:none; }
+  .home:hover { color:#d95050; text-decoration:underline; }
+  #side h1 { font-size: 17px; margin: 0 0 4px; }
+  #side p { font-size: 12px; color: #666; margin: 0 0 12px; }
+  .item { border: 1px solid #e3e3e3; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+  .item:hover, .item.on { background: #fff3f3; border-color: #d95050; }
+  .item b { font-size: 14px; }
+  .item small { display: block; color: #666; margin-top: 2px; font-size: 12px; }
+  .item a { font-size: 12px; }
+  #main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #map { flex: 1.2; min-height: 0; }
+  #roadview { flex: 1; min-height: 0; border-top: 2px solid #d95050; }
+  #err { display: none; padding: 10px; color: #b00020; font-size: 13px; background: #fff0f0; border-radius: 6px; margin-bottom: 10px; }
+
+  /* 카카오 로드뷰 커스텀오버레이 샘플(roadviewCustomOverlay) 스타일 */
+  .overlay_info {border-radius: 6px; margin-bottom: 12px; float:left; position: relative; border: 1px solid #ccc; border-bottom: 2px solid #ddd; background-color:#fff;}
+  .overlay_info:nth-of-type(n) {border:0; box-shadow: 0px 1px 2px #888;}
+  .overlay_info a {display: block; background: #d95050; background: #d95050 url(https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/arrow_white.png) no-repeat right 14px center; text-decoration: none; color: #fff; padding:12px 36px 12px 14px; font-size: 14px; border-radius: 6px 6px 0 0}
+  .overlay_info a strong {background:url(https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/place_icon.png) no-repeat; padding-left: 27px;}
+  .overlay_info .desc {padding:14px; position: relative; min-width: 190px; height: 56px}
+  .overlay_info img {vertical-align: top;}
+  .overlay_info .address {font-size: 12px; color: #333; position: absolute; left: 80px; right: 14px; top: 24px; white-space: normal}
+  .overlay_info:after {content:''; position: absolute; margin-left: -11px; left: 50%; bottom: -12px; width: 22px; height: 12px; background:url(https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/vertex_white.png) no-repeat 0 bottom;}
+
+  @media (max-width: 760px) {
+    body { flex-direction: column-reverse; }
+    #side { width: 100%; height: 34%; border-right: 0; border-top: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+<div id="side">
+  <a class="home" href="./">← 첫 페이지</a>
+  <h1>여의도역 반경 500m 카페 5곳</h1>
+  <p>기준: 여의도역 5호선 · 카카오 로컬 API 조회값(거리순)<br>항목을 누르면 지도와 로드뷰가 해당 카페로 이동합니다.</p>
+  <div id="err"></div>
+  <div id="list"></div>
+</div>
+<div id="main">
+  <div id="map"></div>
+  <div id="roadview"></div>
+</div>
+
+<script>
+const STATION = { name: "여의도역 5호선", lat: 37.5217753947299, lng: 126.924397990207 };
+const CAFES = [
+  { name: "공차 여의도역사점",     addr: "서울 영등포구 여의나루로 지하 40", dist: 10, lat: 37.52184212098548,  lng: 126.92447937111825, url: "https://place.map.kakao.com/23727278" },
+  { name: "디저트스토리",         addr: "서울 영등포구 여의나루로 지하 40", dist: 10, lat: 37.5218421245952,   lng: 126.924485027243,   url: "https://place.map.kakao.com/310590955" },
+  { name: "브루다커피 여의도역점", addr: "서울 영등포구 여의나루로 42",     dist: 40, lat: 37.52171711549266,  lng: 126.92484601358028, url: "https://place.map.kakao.com/1993673492" },
+  { name: "빽다방 여의도역점",     addr: "서울 영등포구 여의나루로 42",     dist: 50, lat: 37.521454892215026, lng: 126.9247965029293,  url: "https://place.map.kakao.com/374498418" },
+  { name: "사과당 여의도점",       addr: "서울 영등포구 여의나루로 42",     dist: 59, lat: 37.5214730129824,   lng: 126.924954855539,   url: "https://place.map.kakao.com/323196729" }
+];
+
+const THUMB = "https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/place_thumb.png";
+function overlayHtml(c, i) {
+  return '<div class="overlay_info">' +
+    '<a href="' + c.url + '" target="_blank" rel="noopener"><strong>' + (i + 1) + '. ' + c.name + '</strong></a>' +
+    '<div class="desc"><img src="' + THUMB + '" alt="">' +
+    '<span class="address">' + c.addr + ' (' + c.dist + 'm)</span></div></div>';
+}
+
+const list = document.getElementById("list");
+const itemEls = CAFES.map((c, i) => {
+  const el = document.createElement("div");
+  el.className = "item";
+  el.innerHTML = '<b>' + (i + 1) + '. ' + c.name + '</b><small>' + c.addr + '</small>' +
+    '<small>거리 ' + c.dist + 'm · ' + c.lat + ', ' + c.lng + '</small>' +
+    '<a href="' + c.url + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">카카오맵에서 보기</a>';
+  el.addEventListener("click", () => window.__select && window.__select(i));
+  list.appendChild(el);
+  return el;
+});
+
+function initMap() {
+  const center = new kakao.maps.LatLng(STATION.lat, STATION.lng);
+  const map = new kakao.maps.Map(document.getElementById("map"), { center: center, level: 3 });
+
+  // 반경 500m 원 + 기준점 마커
+  new kakao.maps.Circle({
+    map: map, center: center, radius: 500,
+    strokeWeight: 2, strokeColor: "#d95050", strokeOpacity: 0.8,
+    fillColor: "#d95050", fillOpacity: 0.06
+  });
+  new kakao.maps.Marker({ map: map, position: center, title: STATION.name });
+
+  // 로드뷰
+  const rv = new kakao.maps.Roadview(document.getElementById("roadview"));
+  const rvClient = new kakao.maps.RoadviewClient();
+
+  // 지도: 카페별 마커 + 커스텀 오버레이 (선택한 카페만 표시)
+  const mapOverlays = CAFES.map((c, i) => {
+    const pos = new kakao.maps.LatLng(c.lat, c.lng);
+    const marker = new kakao.maps.Marker({ map: map, position: pos, title: c.name });
+    const overlay = new kakao.maps.CustomOverlay({
+      position: pos, content: overlayHtml(c, i), xAnchor: 0.5, yAnchor: 1.1
+    });
+    kakao.maps.event.addListener(marker, "click", () => select(i));
+    return { pos: pos, overlay: overlay };
+  });
+
+  let rvOverlay = null;
+  let pending = null; // 로드뷰 init 이후 오버레이를 올릴 카페
+
+  kakao.maps.event.addListener(rv, "init", function () {
+    if (!pending) return;
+    const c = pending.cafe, i = pending.index;
+    if (rvOverlay) rvOverlay.setMap(null);
+    rvOverlay = new kakao.maps.CustomOverlay({
+      position: new kakao.maps.LatLng(c.lat, c.lng),
+      content: overlayHtml(c, i), xAnchor: 0.5, yAnchor: 0.5
+    });
+    rvOverlay.setMap(rv);
+    // 오버레이가 로드뷰 중앙에 오도록 시점 이동
+    const vp = rv.getProjection().viewpointFromCoords(rvOverlay.getPosition(), rvOverlay.getAltitude());
+    rv.setViewpoint(vp);
+    pending = null;
+  });
+
+  function select(i) {
+    const c = CAFES[i];
+    document.getElementById("err").style.display = "none";
+    mapOverlays.forEach(o => o.overlay.setMap(null));
+    mapOverlays[i].overlay.setMap(map);
+    map.panTo(mapOverlays[i].pos);
+    itemEls.forEach((el, k) => el.classList.toggle("on", k === i));
+
+    pending = { cafe: c, index: i };
+    rvClient.getNearestPanoId(mapOverlays[i].pos, 50, function (panoId) {
+      if (panoId === null) {
+        pending = null;
+        const e = document.getElementById("err");
+        e.style.display = "block";
+        e.textContent = c.name + " 근처(50m)에는 로드뷰가 없습니다.";
+        return;
+      }
+      rv.setPanoId(panoId, mapOverlays[i].pos);
+    });
+  }
+  window.__select = select;
+  select(0);
+}
+
+(function loadSdk() {
+  const s = document.createElement("script");
+  s.src = "//dapi.kakao.com/v2/maps/sdk.js?appkey=c6cb58be8aada5f6b2bda3bd47f60d1c&autoload=false";
+  s.onload = () => kakao.maps.load(initMap);
+  s.onerror = () => {
+    const e = document.getElementById("err");
+    e.style.display = "block";
+    e.textContent = "카카오맵 SDK를 불러오지 못했습니다. 카카오 개발자 콘솔의 JavaScript 키와 등록된 웹 도메인을 확인하세요.";
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
