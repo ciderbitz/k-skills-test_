@@ -160,6 +160,13 @@ function initMap() {
     e.textContent = "카카오맵 SDK를 불러오지 못했습니다. 카카오 개발자 콘솔의 JavaScript 키와 등록된 웹 도메인을 확인하세요.";
   };
   document.head.appendChild(s);
+  // 도메인이 카카오 콘솔에 등록되지 않으면 SDK는 오류 없이 멈추므로, 10초 안에 지도가 안 열리면 이유를 알려줍니다
+  setTimeout(function () {
+    if (document.querySelector("#map div")) return;
+    const e = document.getElementById("err");
+    e.style.display = "block";
+    e.textContent = "카카오맵이 열리지 않았습니다. 카카오 개발자 콘솔 > 플랫폼 > Web 사이트 도메인에 " + location.origin + " 이(가) 등록돼 있는지 확인하세요.";
+  }, 10000);
 })();
 </script>
 </body>

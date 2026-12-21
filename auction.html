@@ -243,6 +243,10 @@ function loadSdk(){
   s.onload=function(){kakao.maps.load(initMap)};
   s.onerror=function(){showStatus('카카오맵을 불러오지 못했어요.<br><small>카카오 개발자 콘솔의 JavaScript 키와 등록된 웹 도메인을 확인해 주세요.</small>')};
   document.head.appendChild(s);
+  // 도메인이 카카오 콘솔에 등록되지 않으면 SDK는 오류 없이 멈추므로, 10초 안에 지도가 안 열리면 이유를 알려줍니다
+  setTimeout(function(){
+    if(!map) showStatus('카카오맵이 열리지 않았어요.<br><small>카카오 개발자 콘솔 &gt; 플랫폼 &gt; Web 사이트 도메인에<br><b>'+esc(location.origin)+'</b> 이(가) 등록돼 있는지 확인해 주세요.</small>');
+  },10000);
 }
 
 // 경매 물건 마커: 물건마다 다른 파스텔 원 + 남색 숫자 (선택 시 진한 색, 조금 더 크게)
