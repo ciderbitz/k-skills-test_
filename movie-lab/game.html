@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포스터 맞히기 | 크리스마스 영화관</title>
+<meta name="description" content="흐린 포스터를 보고 크리스마스 영화 제목을 맞히는 다섯 문제">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23241c34'/%3E%3Cpath d='M20 5c2 10 5 13 15 15-10 2-13 5-15 15-2-10-5-13-15-15 10-2 13-5 15-15z' fill='%23ffdf9e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://image.tmdb.org">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#3a2d44;--plum:#241c34;--glow:#ffdf9e;--soft:#e3d5e6;--serif:"Gowun Batang","Nanum Myeongjo",serif;--sans:Pretendard,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;color:#fff;background:var(--plum);font:16px/1.6 var(--sans);letter-spacing:-.012em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#241c34a6,#241c34d9),url(images/park-night.jpg) 60% 40%/cover}
+h1,h2,p,ol{margin:0}h1,h2{font-family:var(--serif);letter-spacing:-.04em;line-height:1.25}ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.top,main{width:min(980px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.top h1{font-size:24px}
+.pill,.again{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:23px;font-size:16px;text-decoration:none;transition:background .25s,color .25s}
+.pill{border:0;background:#fff;color:var(--ink);font-weight:600}.pill:hover{background:var(--glow)}
+.again{color:#fff;background:#241c3480;border:1px solid #ffffff66}.again:hover:not(:disabled){background:#fff;color:var(--ink)}
+.again:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+/* 시작과 안내 */
+.intro{max-width:560px;padding:clamp(40px,12vh,130px) 0 60px}
+.intro h2{font-size:clamp(34px,5vw,54px)}.intro p{margin:14px 0 26px;font-size:18px;color:#f0e4e2}
+/* 문제 */
+.play{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:20px 48px;align-items:center;padding:14px 0 50px}
+.poster{container-type:inline-size;position:relative;width:100%;aspect-ratio:2/3;overflow:hidden;border-radius:10px;background:#ffffff1f;box-shadow:0 24px 50px -10px #0d0818cc}
+.poster img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(calc(var(--b,9)*1cqw));transform:scale(1.12);transition:filter .9s,transform .9s;pointer-events:none;user-select:none}
+.poster.open img{filter:none;transform:none}
+.state{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}.state b{color:var(--glow);font-weight:600}
+.panel h2{margin:12px 0 16px;font-size:clamp(24px,3vw,34px)}
+.choices{display:grid;gap:10px}
+.choices button{min-height:56px;padding:8px 20px;border-radius:14px;border:1px solid #ffffff66;background:#241c34b3;font-size:17px;font-weight:600;line-height:1.35;text-align:left;transition:background .2s,color .2s}
+.choices button:hover:not(:disabled){background:#fff;color:var(--ink)}
+.choices button:disabled{cursor:default}
+.choices .no{opacity:.5;text-decoration:line-through}
+.choices .yes{background:var(--glow);border-color:var(--glow);color:var(--ink)}
+.choices .rest{opacity:.4}
+.say{min-height:60px;margin:14px 0 12px;font-size:17px}.say strong{display:block;font:700 23px/1.35 var(--serif);letter-spacing:-.03em;color:var(--glow)}
+/* 결과 */
+.end{padding:24px 0 60px}.end h2{font-size:clamp(30px,4vw,44px)}
+.total{margin:6px 0 4px;font:700 clamp(54px,9vw,88px)/1.1 var(--serif);color:var(--glow);font-variant-numeric:tabular-nums}.total small{font-size:.36em;color:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:30px 0}
+.shots img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px}.shots span{display:block;margin-top:8px;font-size:15px;line-height:1.4}.shots b{display:block;color:var(--glow)}
+footer{width:min(980px,100% - 40px);margin-inline:auto;padding-bottom:26px;font-size:13px;color:var(--soft)}
+@media(max-width:700px){
+  .top{padding:10px 0}.top h1{font-size:20px}.top .again{min-height:44px;padding:0 14px;font-size:14px}
+  .play{grid-template-columns:1fr;gap:12px;padding-top:0}
+  .poster{width:min(210px,56vw,34svh);margin-inline:auto}
+  .panel h2{margin:4px 0 10px;font-size:21px}
+  .choices{grid-template-columns:1fr 1fr;gap:8px}.choices button{min-height:62px;padding:8px 12px;font-size:15px;text-align:center}
+  .say{min-height:54px;margin:10px 0;font-size:16px}.say strong{font-size:20px}
+  .shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><h1>포스터 맞히기</h1><a class="again" href="./">영화관으로 돌아가기</a></div>
+<main>
+  <section class="intro" id="intro">
+    <h2>흐린 포스터,<br>어떤 영화일까요?</h2>
+    <p id="rule">포스터는 시간이 지나거나 힌트를 볼 때마다 선명해집니다. 한 문제는 100점에서 시작해 1초에 2점, 힌트와 오답은 한 번에 10점씩 줄어듭니다. 모두 다섯 문제입니다.</p>
+    <button type="button" class="pill" id="start">게임 시작</button>
+  </section>
+  <section class="play" id="play" aria-label="문제" hidden>
+    <div class="poster" id="poster"></div>
+    <div class="panel">
+      <p class="state"><span id="no"></span><span id="worth"></span></p>
+      <h2 id="ask" tabindex="-1">이 영화의 제목은?</h2>
+      <div class="choices" id="choices"></div>
+      <p class="say" id="say" role="status"></p>
+      <div class="acts"><button type="button" class="pill" id="next" hidden>다음 문제</button><button type="button" class="again" id="hint">힌트 보기</button><button type="button" class="again" id="reset">다시 시작</button></div>
+    </div>
+  </section>
+  <section class="end" id="end" hidden>
+    <h2 id="grade" tabindex="-1"></h2>
+    <p class="total"><span id="total"></span><small> / 500점</small></p><p id="gradeNote"></p>
+    <ol class="shots" id="shots"></ol>
+    <div class="acts"><button type="button" class="pill" id="retry">다시 시작</button><a class="again" href="./">영화관으로 돌아가기</a></div>
+  </section>
+</main>
+<footer>영화 정보와 포스터: TMDB. 이 서비스는 TMDB의 보증이나 인증을 받지 않았습니다.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),IMG="https://image.tmdb.org/t/p/w500";
+const LIVE=["127.0.0.1","localhost"].includes(location.hostname); // 인터넷(GitHub Pages)에서는 저장된 기록을 읽는다
+const ROUNDS=5,BLUR=[9,6.6,4.8,3.3,2.1,1.2],STEP=6; // 흐림 정도(포스터 너비의 %)와 저절로 선명해지는 간격(초)
+const GRADES=[[420,"크리스마스 영화 박사","포스터만 스쳐도 제목이 떠오르는 분이네요."],[320,"영화관 단골","웬만한 크리스마스 영화는 다 만나 보셨군요."],[200,"포스터 탐정","조금만 더 선명했다면 다 맞혔을 거예요."],[0,"새내기 관객","아직 만날 크리스마스 영화가 많이 남았어요."]];
+let films=[],deck=[],round=0,scores=[],now=null,timer=0,game=0;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const view=id=>{for(const s of ["intro","play","end"])$(s).hidden=s!==id;scrollTo(0,0)};
+const level=()=>Math.min(BLUR.length-1,now.hints+Math.floor(now.time/STEP));
+const worth=()=>Math.max(10,100-2*Math.floor(now.time)-10*now.hints-10*now.wrong);
+const picture=film=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=IMG+film.poster});
+
+function paint(){
+  $("poster").style.setProperty("--b",BLUR[level()]);
+  $("hint").disabled=now.done||level()===BLUR.length-1;
+  $("worth").replaceChildren("지금 맞히면 ",Object.assign(document.createElement("b"),{textContent:worth()+"점"}));
+}
+function tick(){ // 화면을 보고 있는 동안만 시간을 센다
+  const t=performance.now();if(!document.hidden)now.time+=Math.min(1,(t-now.last)/1000);now.last=t;paint();
+}
+async function ask(){
+  clearInterval(timer);const mine=++game;now=null;
+  $("no").textContent=`${round+1} / ${ROUNDS} 문제`;$("worth").textContent="";$("poster").className="poster";$("poster").replaceChildren();$("choices").replaceChildren();
+  $("next").hidden=true;$("hint").hidden=false;$("hint").disabled=true;$("say").textContent="포스터를 불러오는 중입니다.";
+  let film,img;
+  while(!img){ // 포스터를 못 받으면 아직 안 나온 다른 영화로 바꾼다
+    film=deck.pop();if(!film){$("say").textContent="포스터를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시작을 눌러 주세요.";return}
+    img=await picture(film).catch(()=>null);if(mine!==game)return;
+  }
+  now={film,hints:0,wrong:0,time:0,last:performance.now(),done:false};
+  img.alt="흐리게 가린 영화 포스터";img.draggable=false;$("poster").style.setProperty("--b",BLUR[0]);$("poster").append(img);
+  const titles=mix([...new Set(films.map(f=>f.title))].filter(t=>t!==film.title)).slice(0,3); // 제목이 같은 영화는 보기에 한 번만 나온다
+  $("choices").append(...mix([film.title,...titles]).map(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>pick(b,t);return b}));
+  $("say").textContent="";paint();timer=setInterval(tick,250);
+  if(deck.length)new Image().src=IMG+deck[deck.length-1].poster;
+}
+function pick(button,title){
+  if(!now||now.done)return;tick();
+  if(title!==now.film.title){now.wrong++;button.disabled=true;button.className="no";$("say").textContent="아쉬워요, 다시 골라보세요";paint();return}
+  clearInterval(timer);const got=worth();now.done=true;scores.push({film:now.film,got});
+  $("poster").classList.add("open");$("poster").firstChild.alt=title+" 포스터";
+  for(const b of $("choices").children){b.disabled=true;if(b===button)b.className="yes";else if(!b.className)b.className="rest"}
+  $("worth").textContent=`합계 ${scores.reduce((s,x)=>s+x.got,0)}점`;$("hint").hidden=true;
+  $("say").replaceChildren(Object.assign(document.createElement("strong"),{textContent:`정답! 〈${title}〉`}),`${got}점을 얻었습니다.`);
+  $("next").textContent=round+1<ROUNDS?"다음 문제":"결과 보기";$("next").hidden=false;$("next").focus({preventScroll:true});
+}
+function finish(){
+  const sum=scores.reduce((s,x)=>s+x.got,0),[,name,note]=GRADES.find(g=>sum>=g[0]);
+  $("total").textContent=sum;$("grade").textContent=name;$("gradeNote").textContent=note;
+  $("shots").replaceChildren(...scores.map(({film,got})=>{const li=document.createElement("li"),i=new Image(),s=document.createElement("span"),b=document.createElement("b");i.src=IMG+film.poster;i.alt="";b.textContent=got+"점";s.append(film.title,b);li.append(i,s);return li}));
+  view("end");$("grade").focus({preventScroll:true});
+}
+async function begin(){
+  const button=$("start");
+  if(!films.length){
+    button.disabled=true;button.textContent="영화 정보를 불러오는 중";
+    try{const r=await fetch(LIVE?"/api/movies":"data/movies.json",{signal:AbortSignal.timeout(60000)});if(!r.ok)throw 0;films=(await r.json()).movies.filter(f=>f.all&&f.title&&f.poster);if(films.length<ROUNDS)throw 0}
+    catch{films=[];button.disabled=false;button.textContent="다시 불러오기";$("rule").textContent="영화 정보를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.";return}
+    button.disabled=false;button.textContent="게임 시작";
+  }
+  deck=mix(films);round=0;scores=[];view("play");$("ask").focus({preventScroll:true});ask();
+}
+$("start").onclick=$("reset").onclick=$("retry").onclick=begin;
+$("hint").onclick=()=>{if(now&&!now.done&&level()<BLUR.length-1){tick();now.hints++;paint()}};
+$("next").onclick=()=>{if(++round<ROUNDS){ask();$("ask").focus({preventScroll:true})}else finish()};
+</script>
+</body>
+</html>

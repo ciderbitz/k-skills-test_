@@ -266,6 +266,8 @@ class Handler(BaseHTTPRequestHandler):
         path, _, query = self.path.partition("?")
         if path == "/movie":
             return self.reply(200, "text/html; charset=utf-8", (HERE / "movie.html").read_bytes())
+        if path == "/game.html":
+            return self.reply(200, "text/html; charset=utf-8", (HERE / "game.html").read_bytes())
         if path in ("/", "/index.html"):
             return self.reply(200, "text/html; charset=utf-8", (HERE / "index.html").read_bytes())
         images = {f"/images/{p.name}": p for p in (HERE / "images").glob("*.jpg")}
