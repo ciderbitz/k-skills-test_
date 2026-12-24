@@ -62,7 +62,7 @@ footer{padding:28px 0 50px;font-size:14px;color:var(--soft);background:var(--nav
 </head>
 <body>
 <div class="far" id="far" aria-hidden="true"></div>
-<div class="wrap top"><a class="brand" href="/"><svg viewBox="0 0 34 38" aria-hidden="true"><path d="M17 5 30 32H4z" fill="#ebe3d3"/><path d="M17 5v27H4z" fill="#cdc2ac"/><path d="M14.500 32h5v5h-5z" fill="#8d8371"/><circle cx="17" cy="4" r="3.600" fill="#d63b2f"/></svg>크리스마스 영화관</a><a class="backto" href="/#booking">예매율 차트로 돌아가기</a></div>
+<div class="wrap top"><a class="brand" href="./"><svg viewBox="0 0 34 38" aria-hidden="true"><path d="M17 5 30 32H4z" fill="#ebe3d3"/><path d="M17 5v27H4z" fill="#cdc2ac"/><path d="M14.500 32h5v5h-5z" fill="#8d8371"/><circle cx="17" cy="4" r="3.600" fill="#d63b2f"/></svg>크리스마스 영화관</a><a class="backto" href="./#booking">예매율 차트로 돌아가기</a></div>
 <div class="wrap"><div id="say" role="status">영화 정보를 불러오는 중입니다.</div><main id="film" class="d-in" hidden></main></div>
 <footer><div class="wrap"><p>기본 정보와 예매율: 영화진흥위원회 KOBIS. 포스터, 줄거리, 예고편: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. 이 제품은 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다.</p><p>OTT 정보: <a href="https://www.justwatch.com/kr" target="_blank" rel="noopener">JustWatch</a>. 이 사이트는 예매를 직접 처리하지 않습니다.</p></div></footer>
 <script>
@@ -94,13 +94,14 @@ function draw(f){
   part("줄거리",el("p",t.overview||"줄거리 "+NONE));if(t.overview&&t.overviewLang==="en")more.append(el("p","한국어 줄거리가 없어 영어 원문을 보여 줍니다.","small"));
   const cast=el("ul",null,"cast"),people=t.cast&&t.cast.length?t.cast:f.actors;for(const a of people){const li=el("li"),n=el("span",a.name);if(a.role)n.append(el("small",a.role));li.append(a.photo?image(a.photo,"w185",""):el("i"),n);cast.append(li)}part("배우",people.length?cast:el("p",NONE));
   const kinds=Object.entries(t.ott||{});part("한국에서 볼 수 있는 OTT",...(kinds.length?kinds.map(([k,ps])=>{const u=el("ul",null,"ott");u.append(el("li",k));for(const p of ps){const li=el("li");li.append(image(p.logo,"w92",""),el("span",p.name));u.append(li)}return u}):[el("p","OTT "+NONE+" (TMDB 한국 기준)")]));
-  const back=el("a","예매율 차트로 돌아가기","backto");back.href="/#booking";back.style.marginTop="50px";more.append(back);
+  const back=el("a","예매율 차트로 돌아가기","backto");back.href="./#booking";back.style.marginTop="50px";more.append(back);
   main.replaceChildren(face,info,buy,more);main.hidden=false;$("say").hidden=true;
 }
 async function load(){
   const say=$("say");say.textContent="영화 정보를 불러오는 중입니다.";
   try{
-    const r=await fetch("/api/film?code="+encodeURIComponent(new URLSearchParams(location.search).get("code")||""),{signal:AbortSignal.timeout(60000)}),b=await r.json().catch(()=>null);
+    const code=encodeURIComponent(new URLSearchParams(location.search).get("code")||""),live=["127.0.0.1","localhost"].includes(location.hostname);
+    const r=await fetch(live?"/api/film?code="+code:"data/film-"+code+".json",{signal:AbortSignal.timeout(60000)}),b=await r.json().catch(()=>null);
     if(!r.ok||!b)throw Error(b&&b.error||"서버 응답 오류");draw(b);
   }catch(e){const b=el("button","다시 불러오기","again");b.type="button";b.onclick=load;say.replaceChildren(el("p","영화 정보를 불러오지 못했습니다. "+(["TypeError","TimeoutError"].includes(e.name)?"서버에 연결하지 못했습니다. server.py가 켜져 있는지 확인하세요.":e.message)),b)}
 }

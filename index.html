@@ -59,6 +59,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,76px);lin
 .cards{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 28px 40px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .go{display:flex;align-items:center;gap:18px;padding:22px 26px;border-radius:28px;color:var(--cream);text-decoration:none;border:2px solid transparent;transition:transform .18s,box-shadow .18s,border-color .18s}
 .go.berry{background:var(--berry)} .go.pine{background:var(--pine)}
+.go.film{grid-column:1/-1;padding:0;overflow:hidden;gap:0;background:#2b2140} .go.film img{flex:none;width:42%;height:220px;object-fit:cover;object-position:22% 55%} .go.film div{padding:26px 34px} .go.film h2{font-size:38px;margin-bottom:6px} .go.film p{font-size:17px}
 .go:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent)}
 .go svg{flex:none;width:58px;height:58px}
 .go h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.2;margin-bottom:2px}
@@ -71,6 +72,7 @@ footer a{color:var(--gold)}
   .tree{max-width:300px;order:-1}
   .cards{grid-template-columns:1fr;padding:0 20px 34px}
   .go{padding:18px 20px} .go svg{width:50px;height:50px} .go h2{font-size:24px}
+  .go.film{flex-direction:column;align-items:stretch;padding:0} .go.film img{width:100%;height:190px} .go.film div{padding:18px 20px 22px} .go.film h2{font-size:30px} .go.film p{font-size:16px}
   .unit{min-width:0;flex:1 1 calc(50% - 6px)}
   .unit b{font-size:40px}
 }
@@ -112,6 +114,10 @@ footer a{color:var(--gold)}
 </main>
 
 <nav class="cards" aria-label="페이지 바로가기">
+  <a class="go film" href="movie-lab/">
+    <img src="movie-lab/images/snowglobe.jpg" alt="">
+    <div><h2>크리스마스 영화관</h2><p>크리스마스 영화 38편을 골라 보고, 봤어요 도장을 모두 모아 황금 티켓을 받아요.</p></div>
+  </a>
   <a class="go berry" href="auction.html">
     <svg viewBox="0 0 58 58" aria-hidden="true" focusable="false"><circle cx="29" cy="29" r="29" fill="#FFF4DC"/><path d="M29 10c-7.2 0-13 5.6-13 12.6C16 32 29 48 29 48s13-16 13-25.4C42 15.6 36.200 10 29 10z" fill="#C23B52"/><path d="M21.500 24.500L29 18l7.500 6.500V32h-15z" fill="#FFF4DC"/><rect x="26" y="26.500" width="6" height="5.500" rx="1" fill="#C23B52"/></svg>
     <div><h2>법원경매 지도</h2><p>관악구 경매 물건을 지도와 로드뷰로 보고, 주변의 은행·마트·약국·편의점도 찾아봐요.</p></div>
