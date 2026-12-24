@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "naver-news-search": {
+      "commit": "8012c07d45412436a096b3a0a8130a73c1e223f8",
+      "computedHash": "7b00ed08026a26fde5b23d94f6f6b8d1e4180ec07f388c4b9fef9c786e433d9c",
+      "skillPath": "naver-news-search/SKILL.md",
+      "source": "NomaDamas/k-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

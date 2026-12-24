@@ -1,0 +1,12 @@
+{
+  "name": "stock-lab",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "lightweight-charts": "^5.4.0",
+    "three": "^0.188.0"
+  }
+}

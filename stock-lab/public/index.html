@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포근한 주가 뜨개방</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23c2304a'/><path d='M4 14q12-9 24 2M5 21q12-9 21 3M12 3q-6 12 1 26' fill='none' stroke='%23f7c3c8' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pine: #24544a; --pine-deep: #1b433b; --snow: #fbf8fb; --frost: #e6e1ea;
+  --ink: #3b2633; --ink-soft: #6d5866; --up: #c2304a; --down: #2f6fb3; --mustard: #f0b84b;
+}
+* { box-sizing: border-box; word-break: keep-all; }
+body { margin: 0; background-color: var(--pine); color: var(--ink); font: 16px/1.5 "Gowun Dodum", "Malgun Gothic", sans-serif; }
+h1, h2, .hat, .price, .move { font-family: Jua, "Malgun Gothic", sans-serif; font-weight: 400; }
+.garland-film { display: block; width: 100%; aspect-ratio: 1920 / 400; max-height: 420px; object-fit: cover; background: #1b433b center / cover; }
+.band { height: 104px; background-color: var(--up); background-position: center; }
+main { width: min(1120px, 100% - 32px); margin: 0 auto; padding: 24px 0 40px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 40px; flex-wrap: wrap; }
+.intro { color: var(--snow); padding-bottom: 32px; }
+h1 { font-size: 40px; line-height: 1.15; margin: 0 0 4px; }
+.intro p { margin: 0; }
+
+/* 모자 버튼: 시트 위에 앉아 있고, 고른 모자만 쏙 올라온다 */
+.hats { display: flex; gap: 12px; padding: 0 20px; }
+.hat { position: relative; width: 148px; height: 128px; padding: 0; border: 0; background: none; color: #fff; font-size: 21px; cursor: pointer; transform: translateY(18px); transition: transform .25s cubic-bezier(.3,1.6,.6,1); }
+.hat svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hat span { position: absolute; inset: 76px 0 auto; line-height: 30px; }
+.hat .cuff { fill: var(--dark); }
+.hat .rib { stroke: #fff; opacity: .16; }
+.hat:hover { transform: translateY(12px); }
+.hat[aria-pressed=true] { transform: translateY(1px); color: var(--ink); }
+.hat[aria-pressed=true] .cuff { fill: #fff; }
+.hat[aria-pressed=true] .rib { stroke: var(--ink); opacity: .1; }
+.hat:focus-visible, .plot:focus-visible, .retry:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; border-radius: 12px; }
+
+.sheet { position: relative; background: var(--snow); border-radius: 10px 10px 28px 28px; padding: 28px 32px 32px; }
+.now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+h2 { font-size: 24px; margin: 0; }
+.price { font-size: 46px; line-height: 1.1; }
+.move { font-size: 22px; }
+.up { color: var(--up); } .down { color: var(--down); }
+.when { margin-left: auto; color: var(--ink-soft); font-size: 15px; }
+.facts { display: flex; flex-wrap: wrap; gap: 2px 24px; margin: 8px 0 12px; font-size: 15px; }
+.facts div { display: flex; gap: 8px; } .facts dt { color: var(--ink-soft); } .facts dd { margin: 0; }
+.plot { position: relative; height: 270px; touch-action: pan-y; }
+.plot svg, .garland svg { display: block; width: 100%; height: 100%; overflow: visible; }
+svg text { font: 13px "Gowun Dodum", sans-serif; fill: var(--ink-soft); }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--ink); color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 14px; line-height: 1.4; white-space: nowrap; }
+.key { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 14px; margin: 4px 0 0; min-height: 21px; }
+.key i { width: 24px; border-top: 2px dashed #9a8895; }
+.note { display: grid; place-content: center; justify-items: center; gap: 10px; height: 100%; text-align: center; color: var(--ink-soft); }
+.retry { font: 17px Jua, sans-serif; color: #fff; background: var(--up); border: 0; border-radius: 20px; padding: 8px 20px; cursor: pointer; }
+[hidden] { display: none !important; }
+
+.week { margin-top: 24px; padding-top: 22px; border-top: 3px dashed var(--frost); }
+.week-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+.week-head p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.garland { height: 150px; margin-left: 76px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; }
+th { font-weight: 400; color: var(--ink-soft); }
+tr > :first-child { width: 76px; text-align: left; }
+td, thead th { text-align: center; } td, th { padding: 4px 0; }
+.close td { font: 20px Jua, sans-serif; }
+footer { color: var(--snow); font-size: 14px; margin-top: 16px; }
+footer p { margin: 0; }
+
+@media (max-width: 900px) { .intro { padding-bottom: 8px; } }
+@media (max-width: 600px) {
+  .garland-film { aspect-ratio: 800 / 400; }
+  .band { height: 78px; background-size: auto 78px !important; }
+  main { width: calc(100% - 20px); padding-top: 18px; }
+  h1 { font-size: 31px; }
+  .hats { width: 100%; gap: 6px; padding: 0 8px; }
+  .hat { flex: 1; width: auto; min-width: 0; height: 104px; font-size: 16px; }
+  .hat span { top: 56px; }
+  .sheet { padding: 22px 14px; }
+  .price { font-size: 38px; } .when { margin-left: 0; width: 100%; }
+  .plot { height: 230px; }
+  .garland { margin-left: 34px; height: 130px; }
+  tr > :first-child { width: 34px; }
+  table { font-size: 11.5px; } .close td { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hat { transition: none; }
+  .garland-film { background-image: url(/garland-wide.jpg?v=3); }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 600px) { .garland-film { background-image: url(/garland-narrow.jpg?v=3); } }
+</style>
+<link rel="stylesheet" href="/compare.css">
+<link rel="stylesheet" href="/weather.css">
+<link rel="stylesheet" href="/news.css">
+<link rel="stylesheet" href="/board.css">
+<link rel="stylesheet" href="/dividends.css">
+<style>
+/* 배당금 받기 게임: 빵집 진열대. 모두 .game 아래에 둔다 */
+.game { --cream: #fff4dc; --card: #fffdf6; --butter: #f8d37c; --crust: #c98f4e; --choco: #54301f; --cocoa: #7d5641; margin-top: 28px; padding: 26px 32px 24px; color: var(--choco); background: var(--cream); border-radius: 40px; }
+.game-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-bottom: 16px; }
+.game h2 { font-size: 30px; }
+.game-hud { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0 0 0 auto; }
+.game-hud div { display: flex; align-items: baseline; gap: 8px; }
+.game-hud dt { color: var(--choco); font-size: 16px; }
+.game-hud dd { margin: 0; color: var(--choco); min-width: 2ch; font: 400 25px/1.2 Jua, "Malgun Gothic", sans-serif; }
+#game-lives { display: flex; gap: 4px; align-self: center; }
+#game-lives svg { width: 27px; height: 27px; }
+.game-btn { min-height: 54px; padding: 0 34px; font: 400 22px Jua, "Malgun Gothic", sans-serif; color: var(--choco); background: var(--butter); border: 0; border-radius: 27px; box-shadow: 0 5px 0 var(--crust); cursor: pointer; }
+.game-btn:hover:not(:disabled) { background: #ffe09a; }
+.game-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--crust); }
+.game-btn:focus-visible { outline: 3px solid var(--choco); outline-offset: 3px; }
+.game-btn.small { min-height: 44px; padding: 0 20px; font-size: 17px; border-radius: 22px; box-shadow: 0 4px 0 var(--crust); }
+.game-btn:disabled { opacity: .5; cursor: default; }
+.game-stage { position: relative; height: 480px; overflow: hidden; background: #ffedc6; border: 8px solid var(--choco); border-radius: 30px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.game-stage:focus { outline: none; }
+.game-stage.on { touch-action: none; cursor: none; }
+#game-canvas { display: block; width: 100%; height: 464px; background: #ffedc6; }
+/* 쿠키와 떨어지는 것들이 가려지지 않게 위쪽에 거는 작은 안내판 */
+.game-cover { position: absolute; top: 62px; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 12px; width: max-content; max-width: calc(100% - 20px); padding: 16px 26px 20px; text-align: center; background: var(--card); border: 4px solid var(--crust); border-radius: 28px; }
+.game-say { margin: 0; font: 400 24px/1.4 Jua, "Malgun Gothic", sans-serif; }
+.game-rule { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 0; padding: 0; }
+.game-rule li { display: flex; align-items: center; gap: 8px; }
+.game-rule i { width: 24px; height: 24px; border-radius: 50%; }
+.game-rule .coin { background: #ffcf4a; border: 3px solid #d9962a; }
+.game-rule .env { width: 30px; height: 21px; background: linear-gradient(#d8423f 45%, #fffdf6 45%); border: 2px solid #a52b2b; border-radius: 4px; }
+.game-rule .bomb { background: var(--choco); border: 3px solid #d8423f; }
+.game-tip { margin: 14px 0 0; text-align: center; color: var(--choco); font-size: 14px; }
+@media (max-width: 600px) {
+  .game { padding: 22px 12px 18px; border-radius: 30px; } .game h2 { font-size: 26px; padding-left: 4px; } .game-top { gap: 8px 14px; }
+  .game-hud { order: 3; width: 100%; margin: 0; padding: 0 4px; justify-content: space-between; gap: 4px 10px; } .game-hud dd { font-size: 21px; } .game-hud dt { font-size: 14px; } .game-btn.small { margin-left: auto; }
+  .game-stage { height: 440px; border-width: 6px; border-radius: 24px; } #game-canvas { height: 428px; } .game-say { font-size: 18px; }
+  .game-cover { top: 46px; gap: 8px; padding: 12px 12px 16px; border-radius: 22px; } .game-rule { gap: 4px 12px; font-size: 14px; } .game-btn:not(.small) { min-height: 48px; font-size: 20px; }
+}
+</style>
+<link rel="stylesheet" href="/videos.css">
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.js", "three/addons/OrbitControls.js": "/vendor/OrbitControls.js" } }</script>
+</head>
+<body>
+<!-- 날씨 영상 원본: video/src/Weather.jsx. 고친 뒤 video 폴더에서 npm run weather -->
+<div id="sky"></div>
+<script type="module" src="/weather.js"></script>
+<!-- 영상 원본: video/ (Remotion). 움직임 줄이기를 켠 기기에서는 재생하지 않고 정지 그림만 보인다 -->
+<video class="garland-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+  <source src="/garland-narrow.mp4?v=3" type="video/mp4" media="(max-width: 600px)">
+  <source src="/garland-wide.mp4?v=3" type="video/mp4">
+</video>
+<script>
+{
+  const film = document.querySelector('.garland-film');
+  film.muted = true;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.play().catch(() => {});
+}
+</script>
+<div class="band" aria-hidden="true"></div>
+<main>
+  <div class="top">
+    <div class="intro">
+      <h1>포근한 주가 뜨개방</h1>
+      <p>모자를 고르면 오늘 주가와 최근 5거래일을 보여드려요.</p>
+    </div>
+    <div class="hats" role="group" aria-label="관심 종목"></div>
+  </div>
+
+  <div class="sheet">
+    <section aria-labelledby="name">
+      <div class="now">
+        <h2 id="name"></h2>
+        <span class="price" id="price"></span>
+        <span class="move" id="move"></span>
+        <span class="when" id="when"></span>
+      </div>
+      <dl class="facts" id="facts"></dl>
+      <div class="plot" id="plot"></div>
+      <p class="key" id="key"></p>
+    </section>
+    <section class="week" aria-labelledby="week-title">
+      <div class="week-head"><h2 id="week-title">최근 5거래일</h2><p id="week-sum"></p></div>
+      <div id="week"></div>
+    </section>
+  </div>
+  <section class="clips" aria-labelledby="clips-title">
+    <h2 id="clips-title">관련 영상</h2>
+    <div id="clips-list" aria-live="polite"></div>
+    <p class="clips-src">유튜브 검색 결과 중 CC BY 라이선스와 퍼가기 허용을 확인한 영상이에요. 라이선스는 올린 사람이 직접 표시한 것이라, 다시 쓰기 전에는 원본에서 조건을 확인해 주세요.</p>
+  </section>
+  <section class="news" aria-labelledby="news-title">
+    <h2 id="news-title">최신 뉴스</h2>
+    <div id="news-list" aria-live="polite"></div>
+    <p class="news-src">네이버 뉴스 검색 결과예요. 제목을 누르면 언론사 기사 원문이 새 탭에서 열리고, 같은 모자를 다시 누르면 다음 뉴스 3개가 나와요.</p>
+  </section>
+  <section class="cmp" aria-labelledby="cmp-title">
+    <h2 id="cmp-title">최근 5거래일 비교</h2>
+    <svg class="cmp-treats" viewBox="0 0 190 50" aria-hidden="true">
+      <g id="cmp-cookie"><circle cx="32" cy="28" r="18" fill="#dda55c"/><circle cx="32" cy="27" r="15" fill="#efc27e"/><g fill="#54301f"><circle cx="26" cy="21" r="3"/><circle cx="37" cy="20" r="2.500"/><circle cx="40" cy="30" r="3"/><circle cx="29" cy="33" r="3"/><circle cx="22" cy="29" r="2"/></g></g>
+      <use href="#cmp-cookie" x="126"/>
+      <path d="M78 28h34l-5 19H83z" fill="#f8d37c"/><path d="M86 29l2 17M95 29v17M104 29l-2 17" stroke="#c98f4e" stroke-width="2"/>
+      <path d="M74 29c-5-8 2-13 6-13 2-8 10-11 15-11s13 3 15 11c4 0 11 5 6 13-3 4-39 4-42 0z" fill="#7d4a30"/><circle cx="95" cy="6" r="5" fill="#d8423f"/><path d="M84 17l4 3M101 14l5 1M92 23l5-1" stroke="#ffe9b0" stroke-width="2.500" stroke-linecap="round"/>
+    </svg>
+    <p class="cmp-lead">첫날 종가를 0%로 놓고 얼마나 오르내렸는지 견줘요.</p>
+    <form class="cmp-form" id="cmp-form" novalidate>
+      <label for="cmp-code">종목코드 6자리</label>
+      <input id="cmp-code" inputmode="numeric" autocomplete="off" placeholder="035720" aria-describedby="cmp-msg">
+      <button disabled>그래프에 추가</button>
+    </form>
+    <p class="cmp-msg" id="cmp-msg" role="status"></p>
+    <div class="cmp-stage" id="cmp-stage" tabindex="0" role="img" aria-label="최근 5거래일 비교 차트"><p class="cmp-empty">비교 그래프를 준비하고 있어요</p></div>
+    <div class="cmp-tools" id="cmp-tools">
+      <button type="button" id="cmp-out" aria-label="축소">−</button><button type="button" id="cmp-in" aria-label="확대">+</button><button type="button" id="cmp-reset">처음 시점으로</button>
+      <p>끌면 돌아가요. 차트를 한 번 누른 뒤 휠을 굴리거나 두 손가락을 벌리면 확대돼요.</p>
+    </div>
+    <div class="cmp-scroll"><table id="cmp-table"></table></div>
+  </section>
+  <section class="board" aria-labelledby="board-title">
+    <h2 id="board-title">세계 시세판</h2>
+    <p class="board-lead">30일 전 종가를 0%로 놓고 네 회사의 주가를 견줘요.</p>
+    <div id="board-body" aria-live="polite"></div>
+    <p class="board-src">야후 파이낸스 시세를 yfinance로 받아 10분마다 새로 적어요. 늦게 들어오는 값이 있어 실제 거래 가격과 다를 수 있어요. 주가 비교에는 환율 변화를 넣지 않았어요.</p>
+  </section>
+  <section class="divi" aria-labelledby="divi-title">
+    <h2 id="divi-title">배당금과 배당 일정</h2>
+    <p class="divi-lead">국내와 미국의 큰 회사 5개씩, 최근 1년 배당금과 일정을 적었어요.</p>
+    <div id="divi-body" aria-live="polite"></div>
+    <p class="divi-src">자료는 야후 파이낸스에서 가져와요. 배당금은 세금 떼기 전 금액이고, 배당수익률은 최근 1년 배당금을 최근 주가로 나눈 값이에요. 배당락일은 가장 최근이거나 이미 발표된 날짜예요. 확인되지 않은 날짜는 짐작해서 적지 않아요.</p>
+  </section>
+  <section class="game" aria-labelledby="game-title">
+    <div class="game-top">
+      <h2 id="game-title">배당금 받기</h2>
+      <dl class="game-hud">
+        <div><dt>점수</dt><dd id="game-score">0</dd></div>
+        <div><dt>최고 점수</dt><dd id="game-best">0</dd></div>
+        <div><dt>생명</dt><dd id="game-lives"></dd></div>
+      </dl>
+      <button type="button" class="game-btn small" id="game-restart" disabled>다시 시작</button>
+    </div>
+    <div class="game-stage" id="game-stage">
+      <canvas id="game-canvas" width="1040" height="464" role="img" aria-label="쿠키가 떨어지는 동전과 배당 봉투를 받는 게임 화면"></canvas>
+      <div class="game-cover" id="game-cover">
+        <p class="game-say" id="game-say" role="status">동전과 배당 봉투를 받고, 세금 폭탄은 피하세요.</p>
+        <ul class="game-rule"><li><i class="coin"></i>동전 10점</li><li><i class="env"></i>배당 봉투 50점</li><li><i class="bomb"></i>세금 폭탄 생명 −1</li></ul>
+        <button type="button" class="game-btn" id="game-start">게임 시작</button>
+      </div>
+    </div>
+    <p class="game-tip">키보드 ← → 키를 누르거나, 마우스를 움직이거나, 화면을 손가락으로 끌면 쿠키가 따라와요. 시간이 갈수록 빨리 떨어져요.</p>
+  </section>
+  <footer><p>빨강은 오름, 파랑은 내림이에요. 일별 시세는 공공데이터포털(금융위원회), 오늘 시세는 네이버 증권에서 가져와요.</p></footer>
+</main>
+
+<script>
+const STOCKS = [
+  { code: '005930', name: '삼성전자', wool: '#4f7fb8', dark: '#2f5a8e', pom: '#dcebf8' },
+  { code: '000660', name: 'SK하이닉스', wool: '#d4506a', dark: '#a52b45', pom: '#fbdde2' },
+  { code: '035420', name: '네이버', wool: '#4d9a6c', dark: '#2c6e48', pom: '#dbf0df' },
+];
+const $ = (id) => document.getElementById(id);
+const won = (n) => n == null ? '–' : n.toLocaleString('ko-KR');
+const vol = (n) => n == null ? '–' : n >= 1e4 ? `${Math.round(n / 1e4).toLocaleString('ko-KR')}만` : won(n);
+const dir = (n) => n > 0 ? 'up' : n < 0 ? 'down' : '';
+const mark = (n) => n > 0 ? '▲' : n < 0 ? '▼' : '';
+const color = (n) => n > 0 ? 'var(--up)' : n < 0 ? 'var(--down)' : 'var(--ink-soft)';
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- 뜨개 무늬 ---------- */
+function knit(rows, colors, s) {
+  const w = rows[0].length * s, h = rows.length * s;
+  let out = '';
+  rows.forEach((row, y) => [...row].forEach((c, x) => {
+    if (!colors[c]) return;
+    const X = x * s, Y = y * s, m = s / 2;
+    out += `<path fill="${colors[c]}" d="M${X} ${Y}l${m} ${m}v${m * 1.1}l${-m} ${-m}zM${X + s} ${Y}l${-m} ${m}v${m * 1.1}l${m} ${-m}z"/>`;
+  }));
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${out}</svg>`)}")`;
+}
+const BAND = [
+  'gwgwgwgwgwgwgwgwgwgwgwgw',
+  'gggggggggggggggggggggggg',
+  'rrrrrrrrrrrrrrrrrrrrrrrr',
+  'rrrrryrrrrrrrrrrrwrrrrrr',
+  'rrrrrgrrrrrrrrwrrwrrwrrr',
+  'rrrrgggrrrrrrrrwrwrwrrrr',
+  'wrrgggggrrrwrrrrwwwrrrrr',
+  'rrrrgggrrrrrrwwwwwwwwwrr',
+  'rrrgggggrrrrrrrrwwwrrrrr',
+  'rrgggggggrrrrrrwrwrwrrrr',
+  'rrrrryrrrrrrrrwrrwrrwrrr',
+  'rrrrrrrrrrrrrrrrrwrrrrrr',
+  'rrrrrrrrrrrrrrrrrrrrrrrr',
+];
+const band = document.querySelector('.band');
+band.style.backgroundImage = knit(BAND, { r: '#d0405a', w: '#fbf8fb', g: '#2f6b5d', y: '#f0b84b' }, 8);
+document.body.style.backgroundImage = knit(['aa', 'aa'], { a: '#275a4f' }, 10);
+
+/* ---------- 모자 버튼 ---------- */
+const hats = document.querySelector('.hats');
+for (const s of STOCKS) {
+  const b = document.createElement('button');
+  b.className = 'hat'; b.type = 'button'; b.dataset.code = s.code; b.style.setProperty('--dark', s.dark);
+  const fluff = Array.from({ length: 12 }, (_, i) => {
+    const a = i * Math.PI / 6;
+    return `<circle cx="${(74 + 12 * Math.cos(a)).toFixed(1)}" cy="${(20 + 12 * Math.sin(a)).toFixed(1)}" r="6"/>`;
+  }).join('');
+  const ribs = Array.from({ length: 13 }, (_, i) => `M${14 + i * 10} 74v52`).join('');
+  b.innerHTML = `<svg viewBox="0 0 148 128" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M14 80C14 46 40 30 74 30s60 16 60 50z" fill="${s.wool}"/>
+    <path d="M74 32v46M52 36q-12 18-12 42M96 36q12 18 12 42" fill="none" stroke="${s.dark}" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5" opacity=".55"/>
+    <g fill="${s.pom}">${fluff}<circle cx="74" cy="20" r="13"/></g>
+    <rect class="cuff" x="4" y="70" width="140" height="62" rx="12"/><path class="rib" d="${ribs}" stroke-width="3"/></svg><span>${s.name}</span>`;
+  b.onclick = () => select(s.code);
+  hats.append(b);
+}
+
+/* ---------- 데이터 ---------- */
+let current, round = 0, timer, liveData, days, drawLive;
+async function get(kind, code) {
+  const r = await fetch(`/api/${kind}/${code}`);
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+function select(code) {
+  current = STOCKS.find((s) => s.code === code);
+  const my = ++round;
+  clearTimeout(timer);
+  liveData = days = drawLive = null;
+  for (const b of hats.children) b.setAttribute('aria-pressed', b.dataset.code === code);
+  $('name').textContent = current.name;
+  for (const id of ['price', 'move', 'when', 'facts', 'key', 'week-sum']) $(id).textContent = '';
+  note($('plot'), '오늘 시세를 가져오고 있어요');
+  note($('week'), '일별 시세를 가져오고 있어요');
+  loadLive(my);
+  loadDaily(my);
+}
+function note(el, text, retry) {
+  const d = document.createElement('div');
+  d.className = 'note'; d.append(text);
+  if (retry) {
+    const b = document.createElement('button');
+    b.className = 'retry'; b.type = 'button'; b.textContent = '다시 불러오기'; b.onclick = retry;
+    d.append(b);
+  }
+  el.replaceChildren(d);
+}
+async function loadLive(my) {
+  clearTimeout(timer);
+  let wait = 10_000;
+  try {
+    const d = await get('live', current.code);
+    if (my !== round) return;
+    const first = !liveData;
+    liveData = d;
+    showLive(first);
+    if (!d.isOpen) wait = 60_000;
+  } catch {
+    if (my !== round) return;
+    wait = 30_000;
+    if (liveData) $('when').textContent = '연결이 끊겨 마지막 시세를 보여드려요. 30초 뒤 다시 시도해요.';
+    else note($('plot'), '오늘 시세를 받지 못했어요. 인터넷 연결을 확인해 주세요.', () => loadLive(my));
+  }
+  timer = setTimeout(() => { if (!document.hidden) loadLive(my); }, wait);
+}
+async function loadDaily(my) {
+  try {
+    const d = await get('daily', current.code);
+    if (my !== round) return;
+    days = d.days; showWeek();
+  } catch {
+    if (my === round) note($('week'), '일별 시세를 받지 못했어요. 잠시 뒤 다시 불러와 주세요.', () => { note($('week'), '일별 시세를 가져오고 있어요'); loadDaily(my); });
+  }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && current) loadLive(round); });
+
+/* ---------- 오늘 시세: 털실 차트 ---------- */
+const toMin = (hms) => +hms.slice(0, 2) * 60 + +hms.slice(2, 4);
+const clock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+function showLive(first) {
+  const d = liveData;
+  $('price').textContent = `${won(d.price)}원`;
+  $('move').className = `move ${dir(d.change)}`;
+  $('move').textContent = d.change == null ? '' : `${mark(d.change)} ${won(Math.abs(d.change))} (${Math.abs(d.rate ?? 0).toFixed(2)}%)`;
+  const t = d.tradedAt ?? '', day = `${+t.slice(5, 7)}월 ${+t.slice(8, 10)}일`;
+  $('when').textContent = d.isOpen ? `${t.slice(11, 19)} 기준, 10초마다 새로 받아요` : `${day} 시세, 지금은 정규장이 열려 있지 않아요`;
+  $('facts').innerHTML = [['시가', won(d.open)], ['고가', won(d.high)], ['저가', won(d.low)], ['거래량', `${vol(d.volume)}주`]]
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  const prev = d.change == null ? null : d.price - d.change;
+  $('key').innerHTML = prev == null ? '' : `<i></i>전일 종가 ${won(prev)}원`;
+  yarn(d, prev, first && !calm.matches);
+}
+function yarn(d, prev, animate) {
+  const last = d.points.at(-1)?.at.slice(0, 8);
+  const pts = d.points.filter((p) => p.at.startsWith(last)).map((p) => ({ m: toMin(p.at.slice(8)), p: p.price }));
+  if (!pts.length) return note($('plot'), '아직 오늘 체결된 시세가 없어요. 장은 오전 9시에 열려요.');
+  if (d.isOpen) { // 분봉 사이의 최신 가격을 줄 끝에 잇는다
+    const m = Math.min(930, toMin(d.tradedAt.slice(11, 16).replace(':', '')));
+    if (m > pts.at(-1).m) pts.push({ m, p: d.price }); else pts.at(-1).p = d.price;
+  }
+  const box = $('plot');
+  const had = box.querySelector('svg') && box._at;
+  drawLive = (anim) => {
+    const W = box.clientWidth, H = box.clientHeight, small = W < 500;
+    const L = 4, R = small ? 66 : 84, T = 18, B = 28;
+    const vals = pts.map((p) => p.p).concat(prev ?? []);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo || hi * .01) * .1; lo -= pad; hi += pad;
+    const x = (m) => L + (m - 540) / 390 * (W - L - R), y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+    const raw = (hi - lo) / 5.5, mag = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 2, 5, 10].map((k) => k * mag).find((k) => k >= raw);
+    let grid = '';
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step)
+      grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--frost)"/><text x="${W}" y="${y(v) + 4}" text-anchor="end">${won(v)}</text>`;
+    for (const m of small ? [540, 720, 900] : [540, 600, 660, 720, 780, 840, 900])
+      grid += `<text x="${x(m)}" y="${H - 6}" text-anchor="${m === 540 ? 'start' : 'middle'}">${m / 60}시</text>`;
+    const path = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.m).toFixed(1)} ${y(p.p).toFixed(1)}`).join('');
+    const c = color(d.change);
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <defs><clipPath id="reveal"><rect x="0" y="-20" width="${W}" height="${H + 40}"/></clipPath></defs>${grid}
+      ${prev == null ? '' : `<line x1="${L}" x2="${W - R}" y1="${y(prev)}" y2="${y(prev)}" stroke="#9a8895" stroke-width="2" stroke-dasharray="5 5"/>`}
+      <g clip-path="url(#reveal)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="${path}" stroke="${c}" stroke-width="4"/><path d="${path}" stroke="#fff" stroke-width="1.4" stroke-dasharray="1.5 5" opacity=".65"/></g>
+      <g class="ball"><circle r="13" fill="${c}" stroke="var(--snow)" stroke-width="2"/><path d="M-11-3Q0-11 11-2M-12 3Q0-5 11 5M-8 9Q1 1 8 9M-4-12Q-10 0-3 12M3-12Q-3 0 5 11" fill="none" stroke="#fff" stroke-width="1.3" opacity=".6"/></g>
+      <g class="cross" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="var(--ink-soft)"/><circle r="5" fill="${c}" stroke="var(--snow)" stroke-width="2"/></g></svg><div class="tip" hidden></div>`;
+    const ball = box.querySelector('.ball'), clip = box.querySelector('#reveal rect'), end = pts.at(-1);
+    const place = (p, turn = 0) => ball.setAttribute('transform', `translate(${x(p.m)} ${y(p.p)}) rotate(${turn})`);
+    place(end);
+    if (anim) {
+      const t0 = performance.now(), roll = (now) => {
+        if (!ball.isConnected) return;
+        const k = Math.min(1, Math.max(0, now - t0) / 1100), e = 1 - (1 - k) ** 3, p = pts[Math.round(e * (pts.length - 1))];
+        place(p, (x(p.m) - x(end.m)) * 4);
+        clip.setAttribute('width', k < 1 ? x(p.m) : W);
+        if (k < 1) requestAnimationFrame(roll);
+      };
+      requestAnimationFrame(roll);
+    }
+    const cross = box.querySelector('.cross'), tip = box.querySelector('.tip');
+    box._show = (i) => {
+      box._at = i;
+      if (i == null) { cross.setAttribute('visibility', 'hidden'); tip.hidden = true; return; }
+      i = box._at = Math.max(0, Math.min(pts.length - 1, i));
+      const p = pts[i], X = x(p.m), diff = prev == null ? null : p.p - prev;
+      cross.setAttribute('visibility', 'visible');
+      cross.firstElementChild.setAttribute('x1', X); cross.firstElementChild.setAttribute('x2', X);
+      cross.lastElementChild.setAttribute('cx', X); cross.lastElementChild.setAttribute('cy', y(p.p));
+      tip.hidden = false;
+      tip.innerHTML = `${clock(p.m)}<br><b>${won(p.p)}원</b>${diff == null ? '' : `<br>전일보다 ${mark(diff)} ${won(Math.abs(diff))}`}`;
+      tip.style.left = `${X + 14 + tip.offsetWidth > W ? X - 14 - tip.offsetWidth : X + 14}px`;
+    };
+    box._near = (px) => { const m = 540 + (px - L) / (W - L - R) * 390; let b = 0; pts.forEach((p, i) => { if (Math.abs(p.m - m) < Math.abs(pts[b].m - m)) b = i; }); return b; };
+    box._count = pts.length;
+    if (typeof box._at === 'number') box._show(box._at);
+  };
+  if (!had && animate) box._at = null;
+  drawLive(animate);
+  box.tabIndex = 0; box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', `${current.name} 분 단위 주가 차트. 현재 ${won(d.price)}원, 고가 ${won(d.high)}원, 저가 ${won(d.low)}원. 좌우 화살표로 시각별 가격을 볼 수 있어요.`);
+}
+{
+  const box = $('plot'), show = (i) => box.querySelector('svg') && box._show?.(i);
+  const point = (e) => { if (box.querySelector('svg')) show(box._near(e.clientX - box.getBoundingClientRect().left)); };
+  box.onpointermove = point; box.onpointerdown = point;
+  box.onpointerleave = () => show(null); box.onblur = () => show(null);
+  box.onkeydown = (e) => {
+    const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!s) return;
+    e.preventDefault(); show((box._at ?? box._count - 1) + s);
+  };
+}
+
+/* ---------- 5거래일: 오너먼트 줄 ---------- */
+function showWeek() {
+  const label = (s) => `${+s.slice(4, 6)}/${+s.slice(6)}`;
+  const weekday = (s) => '일월화수목금토'[new Date(+s.slice(0, 4), s.slice(4, 6) - 1, +s.slice(6)).getDay()];
+  const a = days[0], z = days.at(-1), diff = z.close - a.close;
+  $('week-sum').textContent = `${label(a.date)} 종가 ${won(a.close)}원에서 ${label(z.date)} ${won(z.close)}원으로 ${diff ? `${won(Math.abs(diff))}원 ${diff > 0 ? '올랐어요' : '내렸어요'}` : '그대로예요'}`;
+  const row = (name, f, cls = '') => `<tr class="${cls}"><th scope="row">${name}</th>${days.map(f).join('')}</tr>`;
+  $('week').innerHTML = `<div class="garland" aria-hidden="true"></div><table>
+    <thead><tr><th></th>${days.map((d) => `<th scope="col">${label(d.date)} (${weekday(d.date)})</th>`).join('')}</tr></thead><tbody>
+    ${row('종가', (d) => `<td>${won(d.close)}</td>`, 'close')}
+    ${row('등락', (d) => `<td class="${dir(d.change)}">${mark(d.change)} ${Math.abs(d.rate ?? 0).toFixed(2)}%</td>`)}
+    ${row('시가', (d) => `<td>${won(d.open)}</td>`)}${row('고가', (d) => `<td>${won(d.high)}</td>`)}${row('저가', (d) => `<td>${won(d.low)}</td>`)}
+    ${row('거래량', (d) => `<td>${vol(d.volume)}</td>`)}</tbody></table>`;
+  drawGarland();
+}
+function drawGarland() {
+  const box = document.querySelector('.garland');
+  if (!box) return;
+  const W = box.clientWidth, H = box.clientHeight, v = days.map((d) => d.close), lo = Math.min(...v), hi = Math.max(...v);
+  const p = days.map((d, i) => ({ d, x: (i + .5) * W / days.length, y: 34 + (hi === lo ? .5 : (hi - d.close) / (hi - lo)) * (H - 68) }));
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><polyline points="${p.map((q) => `${q.x},${q.y}`).join(' ')}" fill="none" stroke="#5d8a7c" stroke-width="2"/>
+    ${p.map(({ d, x, y }) => `<g transform="translate(${x} ${y})"><title>${label2(d)}</title><rect x="-5" y="-22" width="10" height="8" rx="2" fill="var(--mustard)"/>
+    <circle r="16" fill="${color(d.change)}" stroke="var(--snow)" stroke-width="2"/><path d="M-13-3l5 5 4.500-5 4.500 5 4.500-5 6 5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".8"/></g>`).join('')}</svg>`;
+}
+const label2 = (d) => `종가 ${won(d.close)}원`;
+
+let width = innerWidth;
+addEventListener('resize', () => { if (innerWidth === width) return; width = innerWidth; if ($('plot').querySelector('svg')) drawLive?.(false); if (days) drawGarland(); });
+select('005930');
+</script>
+<script type="module" src="/compare.js"></script>
+<script type="module" src="/news.js"></script>
+<script type="module" src="/board.js"></script>
+<script type="module" src="/dividends.js"></script>
+<!-- 게임은 서버 목록에 없어도 항상 보이도록 페이지 안에 둔다 -->
+<script type="module">
+// 배당금 받기: 쿠키를 좌우로 움직여 동전과 배당 봉투를 받고 세금 폭탄을 피한다
+const $ = (id) => document.getElementById(`game-${id}`);
+const stage = $('stage'), canvas = $('canvas'), ctx = canvas.getContext('2d'), cover = $('cover'), start = $('start'), restart = $('restart');
+const C = { cream: '#fff4dc', butter: '#f8d37c', crust: '#c98f4e', dough: '#e9b56c', choco: '#54301f', milk: '#7d4a30', red: '#d8423f' };
+const H = 480, FLOOR = H - 46, LIVES = 3, SPEED = 540; // 높이를 480으로 고정한 좌표. 너비는 화면 비율을 따른다
+const KINDS = { coin: { points: 10, r: 20 }, envelope: { points: 50, r: 24 }, bomb: { r: 22 } };
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const KEY = 'stock-lab:dividend-game:best';
+const readBest = () => { try { return Math.max(0, Math.trunc(Number(localStorage.getItem(KEY)))) || 0; } catch { return 0; } };
+
+let W = 900, best = readBest(), playing = false, seen = true, before = 0;
+let g = fresh();
+function fresh() { return { x: W / 2, goal: null, dir: 0, face: 1, score: 0, lives: LIVES, time: 0, wait: .4, items: [], pops: [], hurt: 0, happy: 0 }; }
+const keys = new Set();
+// 시작 전에도 무엇을 받고 피하는지 보이게 놓아 두는 견본
+g.items = [['coin', .1, 325], ['envelope', .16, 392], ['bomb', .87, 335], ...(innerWidth > 760 ? [['coin', .3, 300], ['envelope', .7, 385], ['coin', .92, 190], ['bomb', .07, 170]] : [])]
+  .map(([kind, x, y], i) => ({ kind, x: x * W, y, v: 0, spin: i * .4 }));
+
+/* ---------- 진행 ---------- */
+// 처음 1배에서 시작해 1분 뒤 약 2배, 최대 3배까지 빨라진다
+const pace = () => Math.min(3, 1 + g.time / 60);
+function hud() {
+  $('score').textContent = g.score.toLocaleString('ko-KR');
+  $('best').textContent = best.toLocaleString('ko-KR');
+  $('lives').setAttribute('aria-label', `${g.lives}개`); $('lives').setAttribute('role', 'img');
+  $('lives').innerHTML = Array.from({ length: LIVES }, (_, i) => `<svg viewBox="-1 -3 28 28"><path d="M13 22C4 15 1 11 1 7a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-3 8-12 15z" fill="${i < g.lives ? C.red : 'none'}" stroke="${i < g.lives ? '#a52b2b' : '#c9a98a'}" stroke-width="2"/></svg>`).join('');
+}
+function begin() {
+  g = fresh(); keys.clear(); playing = true; before = 0;
+  cover.hidden = true; restart.disabled = false; stage.classList.add('on');
+  stage.tabIndex = -1; stage.focus({ preventScroll: true });
+  hud();
+}
+function finish() {
+  playing = false; keys.clear(); stage.classList.remove('on');
+  const record = g.score > best;
+  if (record) { best = g.score; try { localStorage.setItem(KEY, best); } catch { /* 저장이 막힌 브라우저 */ } }
+  $('say').textContent = `게임이 끝났어요. ${g.score.toLocaleString('ko-KR')}점${record ? ', 최고 점수예요!' : '을 받았어요.'}`;
+  start.textContent = '다시 시작'; cover.hidden = false; hud(); start.focus({ preventScroll: true });
+}
+function drop() {
+  const bombs = Math.min(.38, .22 + g.time / 400), r = Math.random();
+  const kind = r >= 1 - bombs ? 'bomb' : r >= 1 - bombs - .18 ? 'envelope' : 'coin';
+  g.items.push({ kind, x: 34 + Math.random() * (W - 68), y: -30, v: 150 + Math.random() * 60, spin: Math.random() * 6 });
+}
+function step(dt) {
+  g.time += dt; g.hurt = Math.max(0, g.hurt - dt); g.happy = Math.max(0, g.happy - dt);
+  const was = g.x, way = (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0);
+  if (way) { g.x += way * SPEED * dt; g.goal = null; } else if (g.goal != null) g.x += (g.goal - g.x) * Math.min(1, dt * 16);
+  g.x = Math.max(46, Math.min(W - 46, g.x)); g.dir = (g.x - was) / dt;
+  g.wait -= dt;
+  if (g.wait <= 0) { drop(); g.wait = .9 / pace() ** .8; }
+  g.items = g.items.filter((it) => {
+    it.y += it.v * pace() * dt;
+    const k = KINDS[it.kind];
+    // 쿠키 몸통(타원)과 닿으면 받은 것으로 친다
+    if (Math.hypot((it.x - g.x) / (46 + k.r * .7), (it.y - (FLOOR - 62)) / (50 + k.r * .6)) < 1) {
+      if (it.kind === 'bomb') { g.lives--; g.hurt = .6; } else { g.score += k.points; g.happy = .4; }
+      g.pops.push({ x: it.x, y: FLOOR - 130, t: 0, text: it.kind === 'bomb' ? '생명 −1' : `+${k.points}`, bad: it.kind === 'bomb' });
+      hud();
+      return false;
+    }
+    return it.y < FLOOR + 10;
+  });
+  g.pops = g.pops.filter((p) => (p.t += dt) < .9);
+  if (g.lives <= 0) finish();
+}
+
+/* ---------- 그리기 ---------- */
+function shape(fill, stroke, width, build) { ctx.beginPath(); build(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); } }
+const circle = (x, y, r, fill, stroke, width) => shape(fill, stroke, width, () => ctx.arc(x, y, r, 0, 7));
+function text(s, x, y, size, fill) { ctx.font = `${size}px Jua, "Malgun Gothic", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = fill; ctx.fillText(s, x, y); }
+function shop() {
+  ctx.fillStyle = '#ffedc6'; ctx.fillRect(0, 0, W, H);
+  // 벽 선반과 빵
+  for (let x = 90, i = 0; x < W + 60; x += 210, i++) {
+    const y = i % 2 ? 250 : 190;
+    ctx.globalAlpha = .5;
+    shape(C.crust, null, 0, () => ctx.roundRect(x - 70, y, 140, 10, 5));
+    for (const d of [-40, 0, 40]) shape(i % 2 ? C.dough : '#efc27e', null, 0, () => ctx.ellipse(x + d, y - 11, 18, 13, 0, 0, 7));
+    ctx.globalAlpha = 1;
+  }
+  // 줄무늬 차양
+  const n = Math.max(6, Math.round(W / 70)), w = W / n;
+  for (let i = 0; i < n; i++) shape(i % 2 ? C.cream : C.milk, null, 0, () => { ctx.rect(i * w, 0, w + .5, 26); ctx.arc(i * w + w / 2, 26, w / 2, 0, Math.PI); });
+  // 초콜릿 진열대
+  ctx.fillStyle = C.choco; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+  ctx.fillStyle = C.milk; ctx.fillRect(0, FLOOR, W, 9);
+}
+function item({ kind, x, y, spin }) {
+  ctx.save(); ctx.translate(x, y);
+  const t = calm.matches ? 0 : g.time * 3 + spin;
+  if (kind === 'coin') {
+    ctx.scale(.75 + .25 * Math.abs(Math.cos(t)), 1);
+    circle(0, 0, 20, '#ffcf4a', '#d9962a', 4); text('₩', 0, 1, 22, '#8a5512');
+  } else if (kind === 'envelope') {
+    ctx.rotate(Math.sin(t) * .15);
+    shape('#fffdf6', '#a52b2b', 3, () => ctx.roundRect(-30, -20, 60, 40, 6));
+    shape(C.red, '#a52b2b', 3, () => { ctx.moveTo(-29, -18); ctx.lineTo(0, 4); ctx.lineTo(29, -18); ctx.closePath(); });
+    text('배당', 0, 12, 14, C.choco);
+  } else {
+    ctx.rotate(Math.sin(t) * .12);
+    shape(null, C.crust, 4, () => { ctx.moveTo(8, -20); ctx.quadraticCurveTo(14, -34, 24, -30); });
+    circle(25, -30, 5 + Math.abs(Math.sin(t * 3)) * 2, '#ffb02e');
+    circle(0, 0, 23, '#3a2018', C.red, 3); text('세금', 0, 1, 17, '#fff4dc');
+  }
+  ctx.restore();
+}
+function cookie() {
+  const run = Math.min(1, Math.abs(g.dir) / 200), s = calm.matches ? 0 : Math.sin(g.time * 18) * run, hop = Math.abs(s) * 6;
+  const sad = g.hurt > 0;
+  ctx.save(); ctx.translate(g.x, FLOOR);
+  shape('rgb(84 48 31 / .25)', null, 0, () => ctx.ellipse(0, 3, 40, 6, 0, 0, 7));
+  ctx.lineCap = 'round';
+  for (const d of [-1, 1]) shape(null, C.crust, 11, () => { ctx.moveTo(d * 16, -18); ctx.lineTo(d * 16 + d * s * 9, -5); });
+  ctx.translate(0, -hop); ctx.rotate(Math.max(-.1, Math.min(.1, g.dir / 5000)));
+  // 두 팔로 받쳐 든 쟁반 대신, 위로 뻗은 팔
+  const lift = playing || g.happy > 0 ? 1 : .3;
+  for (const d of [-1, 1]) shape(null, C.crust, 11, () => { ctx.moveTo(d * 42, -56); ctx.lineTo(d * 60, -56 - 26 * lift); });
+  circle(0, -58, 48, C.crust); circle(0, -59, 44, sad ? '#e3a07a' : C.dough);
+  for (const [x, y, r] of [[-34, -38, 4], [35, -42, 4], [-26, -24, 4], [24, -22, 3.5], [0, -20, 3.5], [-38, -64, 3.5], [38, -68, 4]]) circle(x, y, r, C.choco);
+  for (const e of [-15, 15]) {
+    if (sad) shape(null, C.choco, 3.5, () => { ctx.moveTo(e - 6, -70); ctx.lineTo(e + 6, -62); ctx.moveTo(e + 6, -70); ctx.lineTo(e - 6, -62); });
+    else { circle(e, -66, 8, '#fff'); circle(e + Math.max(-2.5, Math.min(2.5, g.dir / 120)), -68, 5, C.choco); circle(e + 2, -70, 1.6, '#fff'); }
+    shape('rgb(255 143 143 / .8)', null, 0, () => ctx.ellipse(e * 1.9, -54, 6, 4, 0, 0, 7));
+  }
+  if (sad) shape(null, C.choco, 3, () => ctx.arc(0, -42, 6, Math.PI, 0)); else shape(g.happy > 0 ? '#c2304a' : null, C.choco, 3, () => { ctx.arc(0, -54, 7, 0, Math.PI); if (g.happy > 0) ctx.closePath(); });
+  // 제빵사 모자
+  shape('#fffdf6', '#ead9bd', 2, () => { ctx.moveTo(-23, -98); ctx.bezierCurveTo(-46, -104, -38, -130, -20, -124); ctx.bezierCurveTo(-14, -140, 14, -140, 20, -124); ctx.bezierCurveTo(38, -130, 46, -104, 23, -98); ctx.closePath(); });
+  shape(C.cream, '#ead9bd', 2, () => ctx.roundRect(-26, -106, 52, 13, 5));
+  ctx.restore();
+}
+function draw() {
+  const k = canvas.height / H;
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+  shop();
+  if (g.hurt > 0 && !calm.matches) ctx.translate(Math.sin(g.hurt * 60) * 5 * g.hurt, 0);
+  g.items.forEach(item); cookie();
+  for (const p of g.pops) { ctx.globalAlpha = 1 - p.t / .9; text(p.text, Math.max(50, Math.min(W - 50, p.x)), p.y - p.t * 40, 28, p.bad ? '#b3261e' : C.choco); ctx.globalAlpha = 1; }
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!seen || !playing) { before = now; return; } // 화면 밖이거나 쉬는 동안은 멈춘다
+  const dt = Math.min(.05, (now - (before || now)) / 1000);
+  before = now;
+  if (dt > 0) step(dt);
+  draw();
+}
+
+/* ---------- 조작 ---------- */
+start.onclick = begin; restart.onclick = begin;
+const mine = () => { const a = document.activeElement; return !a || a === document.body || a.closest('.game'); }; // 다른 차트의 방향키는 건드리지 않는다
+addEventListener('keydown', (e) => { if (playing && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && mine()) { e.preventDefault(); keys.add(e.key); } });
+addEventListener('keyup', (e) => keys.delete(e.key));
+addEventListener('blur', () => keys.clear());
+const aim = (e) => { if (!playing) return; const r = canvas.getBoundingClientRect(); g.goal = (e.clientX - r.left) / r.width * W; };
+stage.addEventListener('pointerdown', (e) => { aim(e); if (playing) stage.setPointerCapture?.(e.pointerId); });
+stage.addEventListener('pointermove', aim);
+
+new ResizeObserver(() => {
+  const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  if (!w || !h) return;
+  const old = W;
+  canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); W = w / h * H;
+  for (const o of [g, ...g.items, ...g.pops]) o.x *= W / old;
+  g.goal = null; draw();
+}).observe(canvas);
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(stage);
+document.fonts?.ready.then(draw);
+hud(); requestAnimationFrame(frame);
+</script>
+<script type="module" src="/videos.js"></script>
+</body>
+</html>

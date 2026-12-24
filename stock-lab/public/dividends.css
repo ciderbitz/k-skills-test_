@@ -1,0 +1,50 @@
+/* 배당 달력: 벽에 거는 달력. 모두 .divi 아래에 둔다 */
+.divi { --kr: #b3263f; --kr-soft: #fbe3e6; --us: #285f9c; --us-soft: #e0ecf8; margin-top: 28px; padding: 30px 32px 28px; color: var(--ink); background: var(--snow); border-radius: 28px; }
+.divi h2 { font-size: 32px; line-height: 1.2; }
+.divi h3, .divi h4 { margin: 0; font-family: Jua, "Malgun Gothic", sans-serif; font-weight: 400; }
+.divi-lead { margin: 2px 0 26px; color: var(--ink-soft); }
+.divi-wait, .divi-empty { margin: 0; padding: 22px; text-align: center; color: var(--ink-soft); }
+/* 스프링 제본된 윗단 */
+.divi-cal { position: relative; margin-bottom: 34px; background: #fff; border: 2px solid var(--frost); border-top: 0; border-radius: 18px; }
+.divi-cal::before { content: ""; position: absolute; z-index: 1; top: -11px; left: 28px; right: 28px; height: 22px; background: radial-gradient(ellipse 4px 11px, #a99fb0 98%, transparent) 0 0 / 34px 22px repeat-x; }
+.divi-head { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 20px 16px 12px; color: #fff; background: var(--pine); border-radius: 16px 16px 0 0; }
+.divi-head h3 { min-width: 170px; text-align: center; font-size: 26px; }
+.divi-head button { width: 44px; height: 44px; padding: 0 0 4px; font: 28px/1 Jua, sans-serif; color: var(--pine); background: #fff; border: 0; border-radius: 50%; cursor: pointer; }
+.divi-head button:disabled { opacity: .35; cursor: default; }
+.divi-head button:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+.divi .divi-grid { font-size: 15px; }
+.divi-grid tr > :first-child { width: auto; text-align: center; }
+.divi-grid tbody tr > :first-child { text-align: left; }
+.divi-grid th { padding: 10px 0; }
+.divi-grid td { height: 66px; padding: 6px 8px; text-align: left; vertical-align: top; border-top: 1px solid var(--frost); }
+.divi-grid .num { display: inline-block; min-width: 26px; line-height: 26px; text-align: center; }
+.divi-grid .today .num { color: var(--ink); background: var(--mustard); border-radius: 13px; }
+.divi .tag { display: block; margin-top: 3px; padding: 2px 8px; font-size: 13px; overflow-wrap: anywhere; border-radius: 6px; }
+.divi .tag b { font-weight: 400; font-family: Jua, sans-serif; }
+.divi .tag.kr { color: var(--kr); background: var(--kr-soft); } .divi .tag.us { color: var(--us); background: var(--us-soft); }
+.divi-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.divi-side { min-width: 0; }
+.divi-side > h3 { padding-bottom: 6px; font-size: 24px; border-bottom: 4px solid var(--kr); }
+.divi-side.us > h3 { border-color: var(--us); }
+.divi-side .as { margin: 8px 0 0; color: var(--ink-soft); font-size: 14px; }
+.divi-note { margin: 10px 0 0; padding: 12px 16px; font-size: 15px; background: #fdf1d3; border-radius: 12px; }
+.divi-side ol { list-style: none; margin: 0; padding: 0; }
+.divi-side li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--frost); }
+.leaf { align-self: start; overflow: hidden; text-align: center; background: #fff; border: 2px solid var(--kr); border-radius: 12px; }
+.us .leaf { border-color: var(--us); }
+.leaf span { display: block; padding: 2px 0; font-size: 13px; color: #fff; background: var(--kr); } .us .leaf span { background: var(--us); }
+.leaf b { display: block; font: 400 32px/46px Jua, sans-serif; }
+.divi-side .leaf.off { border-color: #cfc6d3; } .divi-side .leaf.off span { color: var(--ink-soft); background: var(--frost); } .leaf.off b { color: var(--ink-soft); }
+.divi .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.divi h4 { font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
+.divi .code, .divi .rank { color: var(--ink-soft); font-size: 14px; } .divi .rank { margin: 0 0 6px; }
+.divi dl { margin: 0; font-size: 15px; }
+.divi dl div { display: flex; gap: 12px; } .divi dt { flex: none; width: 92px; color: var(--ink-soft); } .divi dd { margin: 0; } .divi dd b { font: 400 17px Jua, sans-serif; }
+.divi .none { color: var(--ink-soft); }
+.divi-src { margin: 20px 0 0; color: var(--ink-soft); font-size: 14px; }
+@media (max-width: 760px) { .divi-sides { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .divi { padding: 22px 14px; } .divi h2 { font-size: 27px; } .divi-head { gap: 10px; } .divi-head h3 { min-width: 140px; font-size: 22px; }
+  .divi-grid td { height: 54px; padding: 3px 1px; } .divi .divi-grid { font-size: 13px; } .divi .tag { padding: 1px 2px; font-size: 11px; line-height: 1.25; text-align: center; } .divi .tag b { display: block; }
+  .divi-side li { grid-template-columns: 62px minmax(0, 1fr); gap: 12px; }
+}

@@ -1,0 +1,33 @@
+# 비밀 정보: 절대 올리지 않는다
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials*.json
+client_secret*.json
+service-account*.json
+**/.claude/settings.local.json
+
+# 다른 사람의 저작물·개인정보가 있을 수 있는 수집 자료
+/images/
+naver-images/
+blog-posts.json
+naver-results.json
+review.json
+
+# 작업 중 백업
+*.backup.*
+
+# 설치·실행하면 다시 생기는 파일
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.log
+
+# 컴퓨터가 만드는 파일
+Thumbs.db
+Desktop.ini
+.DS_Store

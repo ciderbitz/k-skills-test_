@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생성형 AI 뉴스 대시보드</title>
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#171a22;--sub:#5c6373;--line:#e2e5ec;--accent:#3b4fd8}
+@media (prefers-color-scheme:dark){:root{--bg:#10121a;--card:#1a1d28;--ink:#eceef4;--sub:#9ca3b4;--line:#2b2f3d;--accent:#93a0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 48px}
+h1{margin:0 0 4px;font-size:28px}
+.sub{color:var(--sub);margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:20px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.stat{padding:12px 14px}.stat b{display:block;font-size:24px}.stat span{color:var(--sub);font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tools input,.tools button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.tools input{flex:1;min-width:200px}
+.tools button{cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{padding:18px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+.card[hidden]{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--sub)}
+.tag{color:var(--accent);font-weight:700}.press{font-weight:700;color:var(--ink)}
+h2{margin:0;font-size:17px;line-height:1.45}
+.card p{margin:0;color:var(--sub);flex:1}
+a{color:var(--accent);font-weight:700;text-decoration:none}a:hover{text-decoration:underline}
+footer{margin-top:24px;color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>생성형 AI 뉴스 대시보드</h1>
+<p class="sub">네이버 뉴스 검색 "생성형 AI" · 2026-12-22 15:45 KST 조회 · 최신 50건 중 19건 선별</p>
+<section class="stats"><div class="stat"><b>19</b><span>전체 기사</span></div><div class="stat"><b>17</b><span>언론사</span></div><div class="stat"><b>4</b><span>기술·산업</span></div><div class="stat"><b>6</b><span>기업·서비스</span></div><div class="stat"><b>2</b><span>정책·공공</span></div><div class="stat"><b>3</b><span>교육</span></div><div class="stat"><b>4</b><span>사회·윤리</span></div></section>
+<div class="tools">
+<input id="q" type="search" placeholder="제목·언론사·요약 검색" aria-label="기사 검색">
+<button type="button" data-f="전체" aria-pressed="true">전체</button>
+<button type="button" data-f="기술·산업" aria-pressed="false">기술·산업</button>
+<button type="button" data-f="기업·서비스" aria-pressed="false">기업·서비스</button>
+<button type="button" data-f="정책·공공" aria-pressed="false">정책·공공</button>
+<button type="button" data-f="교육" aria-pressed="false">교육</button>
+<button type="button" data-f="사회·윤리" aria-pressed="false">사회·윤리</button>
+</div>
+<section class="grid">
+<article class="card" data-cat="기업·서비스">
+<div class="meta"><span class="tag">기업·서비스</span><span class="press">그린포스트코리아</span><time datetime="2026-12-22T06:42:00.000Z">2026-12-22 15:42</time></div>
+<h2>하나금융, 금융 특화 AI 플랫폼 자체 개발··· 내년 상반기 120개 업무...</h2>
+<p>하나금융융합기술원과 하나금융티아이 금융R&amp;D센터가 공동 개발한 하나 AX 허브는 머신러닝과 딥러닝 기반의 AI 모델, 생성형 AI, AI 에이전트를 단일 환경에서 개발하고 운영할 수 있도록 구축한 플랫폼이다. AI...</p>
+<a href="https://www.greenpostkorea.co.kr/news/articleView.html?idxno=308440" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="기업·서비스">
+<div class="meta"><span class="tag">기업·서비스</span><span class="press">NBN TV</span><time datetime="2026-12-22T06:42:00.000Z">2026-12-22 15:42</time></div>
+<h2>위즈덤에이아이, 소상공인 단골 관리 AI 서비스 &#39;LOYVIA AI&#39; 공개</h2>
+<p>수신 동의 여부와 최근 메시지 발송 횟수, 혜택 예산 등을 고려해 적합한 혜택을 선정하고 생성형 AI를 활용해 안내 문구 초안을 작성한다. 메시지는 점주가 발송 대상과 비용, 문구를 확인하고 승인한 이후 고객의 평소...</p>
+<a href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029523" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="사회·윤리">
+<div class="meta"><span class="tag">사회·윤리</span><span class="press">핀포인트뉴스</span><time datetime="2026-12-22T06:40:00.000Z">2026-12-22 15:40</time></div>
+<h2>기술 유출 방지 국가안보 과제로…파수·지니언스 등 보안주 노려볼까</h2>
+<p>생성형 AI 기술이 발전하면서 특정 인물의 외모와 음성을 실제와 구별하기 어려울 정도로 재현하는 것이 가능해졌다. 광고와 영상, 음원 등 상업적 콘텐츠에 본인의 동의 없이 얼굴이나 목소리가 사용될 경우 인격권과...</p>
+<a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=516786" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="기술·산업">
+<div class="meta"><span class="tag">기술·산업</span><span class="press">더팩트</span><time datetime="2026-12-22T06:36:00.000Z">2026-12-22 15:36</time></div>
+<h2>건설현장 업무 82% 인간·AI 협업 적합…최종 판단은 기술인 몫</h2>
+<p>건산연은 건설현장의 공정·원가·안전·품질관리 업무를 121개로 세분화해 생성형 AI 활용 가능성을 분석했다. AI의 기술적 가능성·업무 위임 가능성·현장 작업 필요성 등을 종합적으로 평가했다. 분석 결과 사람과...</p>
+<a href="https://news.tf.co.kr/read/economy/2404336.htm" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="기업·서비스">
+<div class="meta"><span class="tag">기업·서비스</span><span class="press">글로벌에픽</span><time datetime="2026-12-22T06:36:00.000Z">2026-12-22 15:36</time></div>
+<h2>에픽모바일, 중기부 TIPS 선정...‘KVID AI’ 영상편집 기술 고도화 추진</h2>
+<p>에픽모바일은 생성형 AI 기반 영상 제작 및 편집 서비스를 개발·운영하는 기업으로, 자체 플랫폼 &#39;KVID AI&#39;를 통해 이미지·영상 생성, 자동 컷 편집, 영상 요약 및 편집 기능 등을 제공하고 있다. 이번 TIPS 선정은...</p>
+<a href="https://www.globalepic.co.kr/view.php?ud=2026122215244655129aeda69934_29" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="기업·서비스">
+<div class="meta"><span class="tag">기업·서비스</span><span class="press">뉴스1</span><time datetime="2026-12-22T06:34:00.000Z">2026-12-22 15:34</time></div>
+<h2>딥노이드, 흉부 엑스레이 판독 AI 공급 확대…중소형 병원 공략</h2>
+<p>기존 의료 AI가 주로 영상 내 이상 부위를 탐지하는 역할을 했다면 생성형 AI는 영상 분석 결과를 문장 형태의 소견서로 작성할 수 있다. 의료진의 반복적인 판독문 작성 업무를 줄여 진료 효율성을 높이는 데 도움이 될...</p>
+<a href="https://www.news1.kr/bio/general/6395328" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="교육">
+<div class="meta"><span class="tag">교육</span><span class="press">한국경제</span><time datetime="2026-12-22T06:33:00.000Z">2026-12-22 15:33</time></div>
+<h2>KB국민카드, 초등학생에 책가방 나눠주고 금융·AI 교육</h2>
+<p>학생들은 생성형 AI의 원리를 배우며 직접 챗봇을 만들거나 블록코딩으로 로봇 미션을 수행한다. 올해 농산어촌 초등학교의 4~6학년 학생 약 470명이 참여했다. KB국민카드는 전국 군 단위로 중·고등학교 교육 전문지도...</p>
+<a href="https://www.hankyung.com/article/2026122245631" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="교육">
+<div class="meta"><span class="tag">교육</span><span class="press">국제뉴스</span><time datetime="2026-12-22T06:32:00.000Z">2026-12-22 15:32</time></div>
+<h2>포항시 시민 실용화 AI 교육 성과 공유…540명 수료</h2>
+<p>생성형 AI를 활용한 시장·고객 분석과 마케팅 콘텐츠 제작, 업무 자동화 및 바이브코딩을 활용한 웹 서비스 구현 등을 다뤘다. 이와 함께 비전공 시민에게는 창업 아이디어 발굴, 사업계획 수립과 AI 기반 서비스...</p>
+<a href="https://www.gukjenews.com/news/articleView.html?idxno=3789804" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="사회·윤리">
+<div class="meta"><span class="tag">사회·윤리</span><span class="press">메트로신문</span><time datetime="2026-12-22T06:30:00.000Z">2026-12-22 15:30</time></div>
+<h2>[기자수첩] AI 강국에서 ‘경력자’는 어디서 자랄까</h2>
+<p>그러나 이젠 생성형 인공지능(AI)을 활용하면 상당 부분을 짧은 시간 안에 처리할 수 있다. 언론사 입장에선 신입기자를 채용하고 교육하는 것보다 AI에 능숙한 경력기자에게 맡기는 편이 효율적일 수 있다. 과연...</p>
+<a href="https://www.metroseoul.co.kr/article/20261222500725" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="사회·윤리">
+<div class="meta"><span class="tag">사회·윤리</span><span class="press">연합뉴스</span><time datetime="2026-12-22T06:27:00.000Z">2026-12-22 15:27</time></div>
+<h2>동서발전, 채용시험 &#39;AI 부정행위 차단&#39; 감사실 현장점검</h2>
+<p>점검은 최근 국가자격시험, 채용시험 등에서 스마트안경, 초소형 카메라 등 첨단기기와 생성형 인공지능을 활용한 신종 부정행위가 적발됨에 따라 재정경제부 배포 &#39;공공기관 AI·스마트기기 등 활용 부정행위 방지...</p>
+<a href="https://www.yna.co.kr/view/AKR20261222133100057?input=1195m" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="기술·산업">
+<div class="meta"><span class="tag">기술·산업</span><span class="press">테크M</span><time datetime="2026-12-22T06:26:00.000Z">2026-12-22 15:26</time></div>
+<h2>[글로벌] 구글 &#39;제미나이 헬륨&#39;, 클로드와 동급 평가에도 비용은 3분의 ...</h2>
+<p>/사진=생성형AI 제작 구글이 인공지능(AI) 시장에서 성능뿐 아니라 비용 경쟁력 확보에 나섰다. 신규 AI 모델 &#39;제미나이 헬륨&#39;이 경쟁사 고성능 모델과 동일한 종합 평가 점수를 기록하면서도 작업당 비용은 약 3분의 1...</p>
+<a href="https://www.techm.kr/news/articleView.html?idxno=158597" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="기업·서비스">
+<div class="meta"><span class="tag">기업·서비스</span><span class="press">톱스타뉴스</span><time datetime="2026-12-22T06:22:00.000Z">2026-12-22 15:22</time></div>
+<h2>변우석, 일룸 영업사원 변신에 AI 참여형 이벤트</h2>
+<p>참여자가 이벤트 페이지에 자신의 사진을 등록하면 생성형 AI 기술을 통해 캠페인 영상 속 등장인물에 얼굴이 합성된다. 이를 통해 변우석과 함께 학생방 가구 시리즈 &#39;뉴트&#39;의 책상을 쓰고 달리는 자신만의 맞춤형 광고...</p>
+<a href="https://www.topstarnews.net/news/articleView.html?idxno=16306982" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="정책·공공">
+<div class="meta"><span class="tag">정책·공공</span><span class="press">뉴스1</span><time datetime="2026-12-22T06:14:00.000Z">2026-12-22 15:14</time></div>
+<h2>AI 팩트체크 플랫폼 내년 하반기 가동…정부·재단 개입 막는다</h2>
+<p>복수의 생성형 AI가 사실확인에 필요한 자료와 출처를 찾아주고 민간 전문가가 최종 판단하는 방식이다. 정부와 시청자미디어재단은 검증 대상 선정과 사실확인 과정에 관여하지 못하도록 접근 권한을 제한할 방침이다....</p>
+<a href="https://www.news1.kr/it-science/cc-newmedia/6395126" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="기업·서비스">
+<div class="meta"><span class="tag">기업·서비스</span><span class="press">이투데이</span><time datetime="2026-12-22T06:10:00.000Z">2026-12-22 15:10</time></div>
+<h2>AI 루돌프와 산타 찾아 삼만리⋯게임으로 고객 잡는 쇼핑몰 [르포]</h2>
+<p>KT에스테이트가 체험형 콘텐츠 기업 유니크굿컴퍼니와 함께 선보인 프로그램으로 쇼핑몰 자체를 게임의 무대로 삼고 생성형 AI 기술을 접목한 것이 특징이다. 게임의 시작은 쇼핑몰 1층 센트럴스퀘어다. 안내 데스크에서...</p>
+<a href="https://www.etoday.co.kr/news/view/2664055" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="교육">
+<div class="meta"><span class="tag">교육</span><span class="press">부산MBC</span><time datetime="2026-12-22T06:10:00.000Z">2026-12-22 15:10</time></div>
+<h2>부산시교육청 AI 통합시스템 가입자 3만명 돌파</h2>
+<p>′펜즈′는 초·중·고교 교직원과 학생들이 챗GPT, 제미나이, 코파일럿 등 생성형 AI와 그래픽 디자인 플랫폼 ′캔바′의 교육용 버전을 무료로 이용할 수 있는 전국 최초의 플랫폼입니다.교육청은 내년 신학기를...</p>
+<a href="https://busanmbc.co.kr/01_new/new01_view.asp?idx=292220" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="기술·산업">
+<div class="meta"><span class="tag">기술·산업</span><span class="press">보건뉴스</span><time datetime="2026-12-22T06:08:00.000Z">2026-12-22 15:08</time></div>
+<h2>특허 절벽 앞에 선 글로벌 제약바이오, &#39;AI 대전환&#39;으로 활로 찾는다</h2>
+<p>생성형 AI 기반 가상 스크리닝으로는 후보물질의 다양성을 5배 이상 확보할 수 있다. 비임상 독성·효능 예측 모델을 결합하면 독성 시험 실패율이 30% 줄고, IND 패키지 작성 등 규제 문서 준비 시간도 40% 절감된다....</p>
+<a href="http://www.bokuennews.com/news/article.html?no=289117" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="기술·산업">
+<div class="meta"><span class="tag">기술·산업</span><span class="press">블로터</span><time datetime="2026-12-22T06:07:00.000Z">2026-12-22 15:07</time></div>
+<h2>노는 GPU 깨우는 델…서비스로 서버 판매 전후 잇는다 [테크체인저]</h2>
+<p>오픈AI의 생성형 AI &#39;챗GPT&#39;가 등장한 뒤 기업들은 이 서버부터 사들였다. 하지만 장비를 갖췄다고 성과가 따라오지는 않는다. 어느 업무에 쓸지 정해야 한다. 전력·냉각·네트워크·저장장치도 맞물려야 한다. 설치한...</p>
+<a href="https://www.bloter.net/news/articleView.html?idxno=682067" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="정책·공공">
+<div class="meta"><span class="tag">정책·공공</span><span class="press">한국경제</span><time datetime="2026-12-22T06:07:00.000Z">2026-12-22 15:07</time></div>
+<h2>내년 기업 R&amp;D에 역대 최대 8.5조원 투입…유망기업 지분투자도</h2>
+<p>중기부는 생성형 AI 기반 사업계획서 작성 지원 서비스를 도입하고 산업부는 연구개발계획서 제출 항목과 작성 분량을 줄인다. 세부 사업별 지원 대상과 신청 요건 등은 23일부터 양 부처와 산하 전문기관...</p>
+<a href="https://www.hankyung.com/article/202612225359i" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="사회·윤리">
+<div class="meta"><span class="tag">사회·윤리</span><span class="press">KBS</span><time datetime="2026-12-22T06:01:00.000Z">2026-12-22 15:01</time></div>
+<h2>[단독] 단국대 기말고사 AI 부정행위…‘공유 계정’에 덜미</h2>
+<p>&quot;이 문제를 시험지에 쓸 수 있도록 풀어줘.&quot; 지난 18일, 생성형 인공지능(AI) 챗GPT에 올라온 질문입니다. 질문과 함께 첨부된 사진에는 &#39;2026년 2학기 회로이론 2 기말고사 시험지&#39;가 담겼습니다. 챗GPT는 불과 몇 초 만에...</p>
+<a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8745301&amp;ref=A" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+</section>
+<p id="empty" hidden>조건에 맞는 기사가 없습니다.</p>
+<footer>요약은 네이버 검색 API가 제공한 기사 발췌문이며 문장이 중간에 끊길 수 있습니다. 분류는 대시보드 작성 시 임의로 나눈 것입니다. 저장 시점의 결과로, 자동 갱신되지 않습니다.</footer>
+</main>
+<script>
+let f='전체';
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')],btns=[...document.querySelectorAll('[data-f]')];
+function apply(){const k=q.value.trim().toLowerCase();let n=0;
+cards.forEach(c=>{const ok=(f==='전체'||c.dataset.cat===f)&&c.textContent.toLowerCase().includes(k);c.hidden=!ok;n+=ok});
+document.getElementById('empty').hidden=n>0}
+q.addEventListener('input',apply);
+btns.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
+</script>
+</body>
+</html>

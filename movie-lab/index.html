@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크리스마스 영화관</title>
+<meta name="description" content="연인 영화 15편과 가족 영화 6편으로 고른 크리스마스 영화관">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23241c34'/%3E%3Cpath d='M20 5c2 10 5 13 15 15-10 2-13 5-15 15-2-10-5-13-15-15 10-2 13-5 15-15z' fill='%23ffdf9e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+/* 몽환적인 크리스마스: 구역마다 사진 배경 하나, 아래는 단색으로 이어진다 */
+:root{color-scheme:light;--ink:#3a2d44;--soft:#6c5c70;--snow:#f4ede9;--rose:#a2486a;--line:#3a2d4426;--plum:#241c34;--dusk:#43363d;--globe:#2c2038;--room:#2a1c12;--pine:#141b10;--glow:#ffdf9e;
+--serif:"Gowun Batang","Nanum Myeongjo",serif;--sans:Pretendard,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}html:has(dialog[open]){overflow:hidden}
+body{margin:0;color:var(--ink);background:var(--snow);font:16px/1.7 var(--sans);letter-spacing:-.012em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,dl,dd,blockquote{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3;letter-spacing:-.045em;text-wrap:balance}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.wrap{width:min(1240px,100% - max(10vw,32px));margin-inline:auto}
+.small{font-size:15px;color:var(--soft)}
+/* 버튼 */
+.pill,.again,.choices button,.taglink{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:23px;font-size:16px;text-decoration:none;transition:background .25s,color .25s}
+.pill{background:#fff;color:var(--ink);font-weight:600}.pill:hover{background:var(--glow)}
+.again,.choices button,.taglink{color:#fff;background:#241c3480;border:1px solid #ffffff66}
+.again:hover,.choices button:hover,.taglink:hover{background:#fff;color:var(--ink)}
+/* 배경 사진 */
+.pic{position:absolute;inset:0 0 auto;z-index:-1;height:min(56.25vw,900px)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic::after{content:"";position:absolute;inset:0}
+.show,header,.book,.chapter,#box{position:relative;isolation:isolate}
+/* 전체 상영관: 트리와 회전목마가 있는 밤 */
+.show{display:flex;flex-direction:column;min-height:min(100svh,940px);overflow:hidden;color:#fff;background:var(--plum)}
+.show .pic{height:100%}.show .pic img{object-position:60% 40%}
+.show .pic::after{background:linear-gradient(0deg,var(--dusk) 0,#43363d00 20%),linear-gradient(90deg,#231c38d9 0,#231c38a6 34%,#231c3800 58%)}
+#snow{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.brand{padding-top:26px;font:700 22px var(--serif);letter-spacing:-.04em}
+.stage{flex:1;display:grid;grid-template-columns:minmax(190px,250px) minmax(0,350px);gap:26px 34px;align-content:center;align-items:center;width:min(1240px,100% - max(10vw,32px));margin-inline:auto;padding:22px 0 80px}
+.sposter{display:block;width:100%;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:#ffffff1f;box-shadow:0 24px 50px -10px #0d0818cc}
+.sposter img,.poster img,.rail img,.drawn img{display:block;width:100%;height:100%;object-fit:cover}
+.spanel{text-shadow:0 1px 14px #1812288c}.spanel h2{font-size:clamp(30px,3.1vw,44px);line-height:1.22}
+.smeta{margin:8px 0 12px;font-weight:600}.smeta b{margin-left:14px;color:var(--glow)}
+#sNote{font-size:17px}
+.sacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;text-shadow:none}
+.spos{display:flex;align-items:center;gap:4px;margin-top:14px;font-variant-numeric:tabular-nums}.spos button{width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1}.spos button:hover{background:#ffffff2e}
+.rail{grid-column:1/-1}.rail p{margin-bottom:8px;font-weight:600}
+.rail>div{display:flex;gap:12px}.rail button{flex:0 0 78px;text-align:left}
+.rail img,.rail .plain{height:auto;aspect-ratio:2/3;border-radius:6px;box-shadow:0 10px 20px -8px #0d0818b3;transition:transform .3s}.rail button:hover img{transform:translateY(-4px)}
+.rail span{display:none}
+/* 제목과 추천: 눈밭의 트리 */
+header{padding:clamp(56px,7vw,110px) 0 90px;min-height:min(56.25vw,900px);color:#fff;background:var(--dusk);overflow:hidden}
+header .pic::after{background:linear-gradient(180deg,var(--dusk) 0,#43363d00 14%),linear-gradient(0deg,var(--dusk) 0,#43363d00 22%),linear-gradient(90deg,#33272e99 0,#33272e59 50%,#33272e00 66%)}
+.greeting,.booth{width:min(720px,58%)}
+h1{font-size:clamp(42px,6.2vw,90px);line-height:1.16;text-shadow:0 2px 40px #1c121366}h1 span{display:block}
+.greeting p{max-width:25em;margin:16px 0 22px;font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}.taglink span{font-weight:600}
+.booth{margin-top:44px;scroll-margin-top:20px}
+.qhead{display:flex;align-items:center;gap:12px}.stepstamp{font-weight:600;color:var(--glow)}
+.ask h2{font-size:clamp(24px,2.3vw,32px);outline:0}.ask .lead{margin-top:6px;color:#f0e4e2}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.choices button{min-height:52px;border-radius:26px;padding:0 24px}.choices b{font-weight:600}.choices small{font-size:15px;opacity:.88}
+.ask>.again{margin-top:22px}
+/* 한 편 뽑기와 도장판: 스노우볼 */
+.book{padding:clamp(60px,7vw,110px) 0 110px;min-height:min(60vw,940px);color:#fff;background:var(--globe);--soft:#e3d5e6}
+.book .pic{height:min(62vw,980px)}.book .pic img{object-position:0 50%}
+.book .pic::after{background:linear-gradient(180deg,var(--dusk) 0,#43363d00 14%),linear-gradient(0deg,var(--globe) 0,#2c203800 26%),linear-gradient(90deg,#2c203800 34%,#2c2038b3 56%)}
+.book .wrap>section{margin-left:46%}.book section+section{margin-top:52px}
+.book h2{font-size:clamp(28px,3.2vw,44px)}.book h2+p{margin-top:6px}
+.drawrow{display:grid;grid-template-columns:132px minmax(0,1fr);gap:28px;align-items:center;margin-top:22px}
+.ball{width:132px;transform-origin:50% -20px;font-weight:600;text-align:center}
+.ball img{display:block;width:132px;height:132px;margin-bottom:10px;border-radius:50%;box-shadow:0 0 0 1px #ffffff80,0 0 44px #ffdf9e73;transition:box-shadow .3s}
+.ball:hover img{box-shadow:0 0 0 2px #fff,0 0 64px #ffdf9ebf}.ball:disabled{opacity:.5;cursor:default}
+.drawn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;width:100%;text-align:left}
+.drawn img,.drawn .plain{height:auto;aspect-ratio:2/3;border-radius:8px;box-shadow:0 16px 30px -12px #0d0818cc}
+.drawn b{display:block;font-size:20px;line-height:1.4}.drawn small{display:block;font-size:15px;color:var(--glow)}.drawn u{font-size:15px;text-underline-offset:4px}
+#redraw{margin-top:16px}
+.count{margin-top:6px;font-size:17px}.count b{margin-right:4px;font:700 44px/1.2 var(--serif)}
+.slots{display:grid;grid-template-columns:repeat(19,1fr);gap:12px 8px;max-width:560px;margin:14px 0 18px}
+.slots i{justify-self:center;width:14px;height:14px;border:1px solid #ffffff80;border-radius:50%;font-size:0}
+.slots i.on{border-color:var(--glow);background:#fff3d6;box-shadow:0 0 12px 3px #ffcf7dcc}
+/* 38편 완주: 스노볼과 황금 티켓 */
+#prizeOpen{margin-top:18px}
+#prize{background:var(--globe)}
+.globe{position:absolute;left:0;top:0;width:max(100vw,177.78vh);aspect-ratio:16/9;filter:brightness(.5) saturate(.8);transition:filter 2.4s}.globe.lit{filter:none}
+.globe img{display:block;width:100%;height:100%}.globe::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2c203800 34%,#2c2038d9 60%),linear-gradient(0deg,var(--globe),#2c203800 30%)}
+.globe i{position:absolute;width:var(--w);height:var(--h);transform:translate(-50%,-50%)}
+.globe i::before,.globe i::after{content:"";position:absolute;transition:opacity 1.1s var(--d)}
+.globe i::before{inset:0;background:#1d1620;border-radius:2px;filter:blur(1px)}.globe i::after{inset:-130%;border-radius:50%;background:radial-gradient(#ffe7ab,#ffb84d80 28%,#ff9d2e00 68%);mix-blend-mode:screen;opacity:0}
+.globe.lit i::before{opacity:0}.globe.lit i::after{opacity:.5}
+#prizeSnow{position:fixed;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+.won{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:20px;width:min(640px,50vw);min-height:100%;margin-left:auto;margin-right:max(4vw,calc((100vw - 1400px)/2));padding:80px 0 50px}
+.won h2{font-size:clamp(27px,3vw,44px);outline:0;text-shadow:0 2px 24px #1a1022}.won h2 span{display:block}
+#ticket{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 30px #0d081899)}
+.won label{display:grid;gap:6px;font-weight:600}.won input{width:100%;min-height:48px;padding:0 16px;font:inherit;font-weight:400;color:var(--ink);background:#fff;border:0;border-radius:10px}
+.won .small{margin-top:-10px}.wonacts{display:flex;flex-wrap:wrap;gap:10px}
+#secretOpen{align-self:flex-start;background:linear-gradient(120deg,#e0ab3e,#fff0ba 55%,#dba53a)}#secretOpen:disabled{opacity:.6;cursor:default}
+#secret{position:relative;z-index:1;background:var(--plum)}#secret .d-in{min-height:0;padding-top:110px}
+.secretend{padding:0 max(5vw,(100vw - 1240px)/2) 60px}#secret .d-in{padding-bottom:40px}.secretno{position:absolute;z-index:1;top:52px;left:max(5vw,calc((100vw - 1240px)/2));font:700 24px var(--serif);color:var(--glow)}
+.won>*{transition:opacity 1.2s,transform 1.2s}.won.wait>*{opacity:0;transform:translateY(18px)}.won #ticket{transition:opacity 2.8s .1s,transform 2.8s .1s cubic-bezier(.2,.7,.2,1)}.won.wait #ticket{transform:translateY(60px) rotate(-3deg) scale(.94)}
+.won.wait.say h2,.won.wait.gold #ticket{opacity:1;transform:none}
+/* 보기 방식과 정렬 */
+.bar{position:sticky;top:0;z-index:5;background:#f4ede9eb;backdrop-filter:blur(10px)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-block:10px}
+.bar .wrap>div{display:flex;flex-wrap:wrap;gap:4px}
+.bar button{min-height:44px;padding:0 16px;border-radius:22px}.bar [data-view]{font-weight:600;font-size:17px}.bar small{margin-left:5px;font-size:14px;font-weight:400}
+.bar button:hover{background:#3a2d4414}.bar button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bar [data-sort]{padding:0 13px;font-size:15px}.bar [data-sort][aria-pressed=true]{background:none;color:var(--rose);font-weight:600;text-decoration:underline;text-underline-offset:7px}
+/* 목록 */
+.chapter{padding-bottom:clamp(70px,8vw,120px);scroll-margin-top:64px;overflow:clip}
+.chapter .pic::after{background:linear-gradient(180deg,var(--snow) 0,#f4ede900 12%),linear-gradient(0deg,var(--snow) 1%,#f4ede900 28%)}
+.title{min-height:min(29vw,460px);margin-bottom:28px;padding-top:clamp(40px,8vw,130px)}
+.title h2{font-size:clamp(32px,4vw,56px);max-width:min(13em,54vw)}.title p{max-width:min(29em,46vw);margin-top:10px;font-size:17px;color:var(--soft)}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 26px}.films.many{grid-template-columns:repeat(4,minmax(0,1fr))}
+.block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:32px 4vw;scroll-margin-top:90px}.block+.block{margin-top:clamp(56px,6vw,90px)}
+.age{font:700 42px/1.3 var(--serif);letter-spacing:-.045em}.intro h3{margin:0 0 10px;font:600 18px/1.6 var(--sans);letter-spacing:-.012em;color:var(--rose)}
+.state{grid-column:2;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.state strong{display:block;font-size:17px}
+/* 영화 카드 */
+.card{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.poster{position:relative;display:block;width:100%;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:#3a2d441f;box-shadow:0 22px 34px -16px #4a355099,0 3px 8px #4a355026;transition:transform .4s}
+button.poster:hover{transform:translateY(-6px)}
+.poster>span{position:absolute;inset:auto 0 0;padding:50px 12px 14px;color:#fff;font-weight:600;background:linear-gradient(#241c3400,#241c34e6);opacity:0;transition:opacity .25s}.poster:hover>span,.poster:focus-visible>span{opacity:1}
+.card h4{margin-top:18px;font-size:18px;font-weight:600;line-height:1.4}.tag{margin-top:16px;font-size:15px;font-weight:600;color:var(--rose)}.tag+h4{margin-top:0}
+.facts{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15px;color:var(--soft)}.facts b{font-weight:600;color:var(--rose)}
+.aka{font-size:15px;color:var(--soft)}.note{margin-top:8px}
+.arc{display:grid;gap:4px;margin-top:10px}.arc div{display:grid;grid-template-columns:44px 1fr}.arc dt{color:var(--soft)}.arc div:last-child{font-weight:600}
+.saw{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;padding-top:6px;font-weight:600;color:var(--soft)}
+.saw::before{content:"";width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;transition:.25s}.saw:hover{color:var(--ink)}
+.saw[aria-pressed=true]{color:var(--rose)}.saw[aria-pressed=true]::before{border-color:#f0b44e;background:#ffe9b8;box-shadow:0 0 10px 2px #f6c063}
+.stamp{position:absolute;right:10px;top:10px;display:none;align-items:center;gap:5px;padding:4px 11px;border-radius:15px;font-size:14px;font-style:normal;font-weight:600;color:#4b3410;background:#ffe9b8;box-shadow:0 0 22px #ffcf7dcc}.stamp svg{width:14px;height:14px}
+.card.seen .stamp{display:flex}.card.fresh .stamp{animation:lit .5s ease-out}@keyframes lit{from{opacity:0;box-shadow:0 0 70px 20px #ffdf9e}}
+.plain{display:grid;place-items:center;width:100%;height:100%;padding:12px;text-align:center;font:700 18px/1.35 var(--serif);color:#fff;background:linear-gradient(160deg,#866080,#3a2d44)}
+.poster.wait{animation:wait 1.3s ease-in-out infinite alternate}@keyframes wait{to{opacity:.45}}
+.fail{grid-column:1/-1;font-weight:600;color:var(--rose)}
+header,#family{--soft:#e8dad3;--rose:#ffdf9e}
+.ask .films{margin-top:24px;gap:26px 20px}.ask .card h4{font-size:17px}.ask .note,.ask .arc{font-size:15px}
+/* 가족: 촛불 켜진 방 */
+#family{color:#fff;background:var(--room)}
+#family .pic::after{background:linear-gradient(180deg,var(--snow) 0,#f4ede900 11%),linear-gradient(0deg,var(--room) 0,#2a1c1200 36%),linear-gradient(90deg,#2a1c1200 34%,#2a1c12a6 58%)}
+#family .title{margin-left:47%;min-height:min(42vw,660px);padding-top:clamp(70px,12vw,200px)}#family .title h2,#family .title p{max-width:none}
+#family .poster{box-shadow:0 22px 34px -14px #000000b3}
+/* 박스오피스: 별빛 번지는 초록 트리 */
+#box{z-index:6;padding-bottom:70px;color:#fff;background:var(--pine);--soft:#c9ceb9}
+#box .pic::after{background:linear-gradient(0deg,var(--pine) 12%,#141b10d9 30%,#141b1000 58%),linear-gradient(180deg,var(--pine) 0,#141b1000 14%),linear-gradient(90deg,#141b10b3 20%,#141b1000 70%)}
+.boxhead{min-height:min(38vw,600px);padding-top:clamp(60px,11vw,180px)}.boxhead h2{font-size:clamp(32px,4vw,56px)}.boxhead p{margin-top:8px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{padding:0 14px 10px 0;text-align:left;font-size:15px;font-weight:400;color:var(--soft)}td{padding:13px 14px 13px 0;border-top:1px solid #ffffff2e}
+td:first-child{white-space:nowrap}td:first-child b{display:inline-block;min-width:36px;font:700 24px var(--serif);color:var(--glow)}td:nth-child(2){font-size:17px;font-weight:600}
+.num{text-align:right}th.num:last-child,td.num:last-child{padding-right:0}
+/* 예매율: 물결 위에 뜬 3D 막대 */
+.bk{margin-top:clamp(56px,6vw,90px)}.bkhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px}
+.bkhead h3{font-size:clamp(26px,2.8vw,40px)}.bkhead p{margin-top:6px;color:var(--soft)}
+.bkgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px 40px;align-items:center;margin-top:14px}
+#bkChart{height:min(40vw,500px);cursor:grab}#bkChart:active{cursor:grabbing}.bkgrid.flat{grid-template-columns:1fr}
+#bkList{margin:0;padding:0;list-style:none}#bkList li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:8px 0}#bkList li+li{border-top:1px solid #ffffff2e}
+#bkList b{font:700 21px var(--serif);color:var(--glow)}#bkList a{padding:4px 0;margin:-4px 0;text-decoration-color:#ffffff66}#bkList a:hover{color:var(--glow);text-decoration-color:currentColor}#bkList strong{font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.bkgrid{grid-template-columns:1fr}#bkChart{height:min(78vw,440px)}}@media(pointer:coarse){#bkChart{pointer-events:none}}
+footer{padding:26px 0 56px;font-size:14px;color:#c9ceb9;background:var(--pine)}footer p+p{margin-top:4px}
+/* 상세 창 */
+dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#fff;background:var(--plum);--soft:#d8cbe0;--rose:#ffdf9e;overflow:hidden auto}
+.close{position:fixed;right:28px;top:20px;z-index:3}
+.d-in{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;min-height:100%;padding:96px max(5vw,(100vw - 1240px)/2) 90px}
+.scene{position:absolute;inset:0 0 auto;z-index:-1;height:min(100vh,860px);overflow:hidden}.scene img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}.scene.soft img{filter:blur(30px);transform:scale(1.15)}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--plum) 2%,#241c3480 70%),linear-gradient(90deg,#241c34d9,#241c3499)}
+.d-in>img,.d-in>.plain{width:100%;height:auto;aspect-ratio:2/3;border-radius:8px;box-shadow:0 24px 60px #000000a6}
+.d-in h2{font-size:clamp(34px,4.6vw,64px);line-height:1.18}.d-in h3{margin:38px 0 10px;font-size:23px}.meta{color:#efe6f1}.meta b{color:var(--glow)}
+.d-in p{max-width:44em}.video{display:block;width:100%;aspect-ratio:16/9;margin-bottom:10px;border:0;border-radius:8px;background:#000;box-shadow:0 24px 60px #00000080}
+.back blockquote{font:700 clamp(21px,2.1vw,28px)/1.5 var(--serif);letter-spacing:-.04em}.back q{display:block;margin:6px 0 10px;quotes:none;color:var(--soft)}.ln small{margin-right:10px;font-size:15px;color:var(--soft)}.back .ln{display:inline-block;margin-right:26px}.noq{color:var(--soft)}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.cast li{display:flex;align-items:center;gap:12px;line-height:1.4;font-weight:600}.cast small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.cast img,.cast i{flex:none;width:54px;height:66px;object-fit:cover;border-radius:8px;background:#ffffff24}
+.ott{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:12px}.ott li{display:flex;align-items:center;gap:9px}.ott li:first-child{min-width:3em;color:var(--soft)}.ott img{width:42px;height:42px;border-radius:9px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(max-width:1000px){.globe{width:150vw}.globe::after{background:linear-gradient(0deg,var(--globe) 14%,#2c203800 46%)}.won{width:auto;margin:0 5vw;padding:66vw 0 44px;justify-content:start}.drawrow{grid-template-columns:96px minmax(0,1fr);gap:18px}.ball,.ball img{width:96px}.ball img{height:96px}.drawn{grid-template-columns:76px minmax(0,1fr);gap:14px}.films.many{grid-template-columns:repeat(3,minmax(0,1fr))}.block{grid-template-columns:1fr}.state{grid-column:1}.greeting,.booth{width:66%}.ask .films{gap:22px 14px}.stage{grid-template-columns:200px minmax(0,320px)}.show .pic img{object-position:88% 40%}.show .pic::after{background:linear-gradient(0deg,var(--dusk) 0,#43363d00 20%),linear-gradient(90deg,#231c38e6 0,#231c38bf 52%,#231c3833 100%)}.slots{grid-template-columns:repeat(13,1fr)}.d-in{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:640px){
+.show .pic{height:min(112vw,62%)}.show .pic img{object-position:70% 60%}.show .pic::after{background:linear-gradient(0deg,var(--plum) 0,#241c3400 46%),linear-gradient(#231c3899,#231c3800 26%)}.show{background:linear-gradient(var(--plum) 70%,var(--dusk))}
+.brand{padding-top:16px;font-size:20px}.stage{grid-template-columns:118px minmax(0,1fr);gap:18px 16px;align-content:end;padding:46vw 0 34px}.spanel{display:contents}.sposter{grid-row:1/4}.spanel h2{align-self:end;font-size:25px}.smeta{margin:0;align-self:start}#sNote,.sacts,.spos{grid-column:1/-1;margin:0}.stage>.spanel>#sNote{font-size:16px}.sacts button{flex:1;padding:0 12px}.spos{justify-content:center}.sposter{grid-row:1/3}.rail{overflow:hidden}
+header{padding:84vw 0 60px;min-height:0}header .pic{height:92vw}header .pic img{object-position:85% 50%}header .pic::after{background:linear-gradient(180deg,var(--dusk) 0,#43363d00 14%),linear-gradient(0deg,var(--dusk) 2%,#43363d00 40%)}.greeting,.booth{width:100%}.greeting p{font-size:17px}
+.ask .films{grid-template-columns:1fr}.ask .card{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;align-content:start;justify-items:start}.ask .card .poster{grid-row:1/9}.ask .card h4{margin-top:0}.ask .stamp{right:5px;top:5px;padding:2px 7px;font-size:12px}
+.book{padding:80vw 0 64px}.book .pic{height:92vw}.book .pic img{object-position:6% 50%}.book .pic::after{background:linear-gradient(180deg,var(--dusk) 0,#43363d00 14%),linear-gradient(0deg,var(--globe) 2%,#2c203800 36%)}.book .wrap>section{margin-left:0}.drawrow{grid-template-columns:104px minmax(0,1fr);gap:18px}.ball,.ball img{width:104px}.ball img{height:104px}.drawn{grid-template-columns:76px minmax(0,1fr);gap:12px}
+.bar .wrap{padding-block:6px}.bar .wrap>div{flex-wrap:nowrap;width:100%;overflow-x:auto;scrollbar-width:none}.bar button{flex:none}.bar [data-view]{padding:0 14px;font-size:16px}
+.chapter{scroll-margin-top:104px}.chapter .pic{height:88vw}.chapter .pic img{object-position:100% 50%}.title{padding-top:76vw;min-height:0;margin-bottom:30px}.title h2,.title p{max-width:none}
+#family .pic img{object-position:6% 50%}#family .title{margin-left:0;padding-top:78vw;min-height:0}#family .pic::after{background:linear-gradient(180deg,var(--snow) 0,#f4ede900 11%),linear-gradient(0deg,var(--room) 2%,#2a1c1200 40%)}
+.films,.films.many{grid-template-columns:1fr 1fr;gap:32px 14px}.card h4{margin-top:14px;font-size:17px}.note,.arc{font-size:15px}.block .films{display:flex;gap:14px;margin-inline:-5vw;padding:4px 5vw 20px;overflow-x:auto;scroll-snap-type:x mandatory}.block .card{flex:0 0 62%;scroll-snap-align:center}.state{grid-template-columns:1fr;gap:16px}
+#box .pic{height:100vw}#box .pic img{object-position:62% 50%}.boxhead{padding-top:54vw;min-height:0;margin-bottom:24px}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}table,tbody{display:block}tr{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:0 10px;padding:12px 0;border-top:1px solid #ffffff2e}td{padding:0;border:0}td:first-child{grid-row:1/3}td:first-child b{min-width:0;margin-right:8px}td:nth-child(2){grid-column:2/4}td:nth-child(3){grid-column:2;font-size:14px;color:var(--soft)}td:nth-child(3)::after{content:" 개봉"}td:nth-child(4){grid-column:3;font-size:15px}td:nth-child(5){display:block;grid-column:2/4;text-align:left;font-size:14px;color:var(--soft)}td:nth-child(5)::before{content:"매출 "}
+.globe{width:250vw;left:-1.5vw}.globe::after{background:linear-gradient(0deg,var(--globe) 22%,#2c203800 48%)}.won{width:auto;margin:0 5vw;padding:98vw 0 44px;justify-content:start;gap:16px}.wonacts button{flex:1 1 40%;padding:0 12px}
+.secretno{top:26px;font-size:20px}#secret .d-in{padding-top:76px}
+.close{right:16px;top:14px}.d-in{grid-template-columns:1fr;padding:76px 5vw 60px}.d-in>img,.d-in>.plain{width:52vw}}
+</style>
+</head>
+<body>
+<section class="show" id="show" aria-roledescription="carousel" aria-label="전체 상영관">
+  <div class="pic"><img src="/images/park-night.jpg" alt="눈 내리는 밤, 불 켜진 크리스마스트리와 나란히 선 회전목마"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <p class="brand wrap">크리스마스 영화관</p>
+  <div class="stage">
+    <button type="button" class="sposter" id="sPoster" disabled></button>
+    <div class="spanel">
+      <h2 id="sTitle">상영 준비 중</h2><p class="smeta" id="sMeta"></p><p id="sNote">영화 정보를 불러오는 중입니다.</p>
+      <div class="sacts" id="sActs" hidden><button type="button" class="pill" id="sMore">이 영화 자세히 보기</button><button type="button" class="again" id="sStop">움직임 멈추기</button></div>
+      <div class="spos" id="sPos" hidden><button type="button" id="sPrev" aria-label="이전 영화">‹</button><span id="sNo"></span><button type="button" id="sNext" aria-label="다음 영화">›</button></div>
+    </div>
+    <div class="rail" id="sRail" hidden><p>다음 영화</p><div></div></div>
+  </div>
+</section>
+<header>
+  <div class="pic"><img src="/images/tree-snow.jpg" alt="눈 내리는 숲에 불 켜진 크리스마스트리" loading="lazy"></div>
+  <div class="wrap"><div class="greeting">
+    <div>
+      <h1><span>크리스마스</span><span>영화관</span></h1>
+      <p>첫사랑부터 평생의 동반자까지, 그리고 혼자였던 사람이 가족을 만나기까지.</p>
+      <nav class="tags" aria-label="챕터"><a class="taglink love" href="#love"><span>연인</span>영화 15편</a><a class="taglink home" href="#family"><span>가족</span>영화 6편</a></nav>
+    </div>
+  </div>
+  <div class="booth" id="booth">
+    <div class="ask" id="ask" role="group" aria-labelledby="askTitle"></div>
+  </div>
+  </div>
+</header>
+<section class="book" aria-label="한 편 뽑기와 도장판">
+  <div class="pic"><img src="/images/snowglobe.jpg" alt="눈 위에 놓인 스노우볼" loading="lazy"></div>
+  <div class="wrap">
+    <section aria-labelledby="drawT"><h2 id="drawT">오늘 밤 한 편 뽑기</h2><p>고르기 어려우면 오너먼트를 눌러 보세요. 전체보기 38편 가운데 한 편이 나옵니다.</p>
+      <div class="drawrow">
+        <button type="button" class="ball" id="ball" aria-label="영화 한 편 뽑기" disabled><img src="/images/bauble.jpg" alt="">뽑기</button>
+        <div><div id="drawn" aria-live="polite"><p id="drawMsg">영화 정보를 불러오는 중입니다.</p></div><button type="button" class="again" id="redraw" hidden>다시 뽑기</button></div>
+      </div></section>
+    <section aria-labelledby="seenT"><h2 id="seenT">봤어요 도장판</h2><p class="count"><b id="seenN">0</b>/ <span id="seenAll">38</span>편 봤어요 <span id="seenP">(0%)</span></p>
+      <div class="slots" id="slots" role="progressbar" aria-label="본 영화" aria-valuemin="0" aria-valuemax="38" aria-valuenow="0"></div>
+      <p class="small" id="seenNote">영화 카드의 ‘봤어요’를 누르면 도장이 찍힙니다. 이 브라우저에 저장됩니다. 진행률은 전체보기 38편 기준이라, 연인·가족 목록에만 있는 8편은 도장만 찍히고 세지 않습니다.</p><button type="button" class="pill" id="prizeOpen" hidden>황금 티켓 다시 보기</button></section>
+  </div></div>
+</section>
+<template id="star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.2 7.7.6-5.9 5 1.9 7.6L12 17.2 5.4 21.4l1.9-7.6-5.9-5 7.7-.6z" fill="currentColor"/></svg></template>
+<main>
+<div class="bar" id="list"><div class="wrap">
+  <div role="group" aria-label="보기 방식"><button type="button" data-view="all" aria-pressed="true">전체보기<small>38편</small></button><button type="button" data-view="love" aria-pressed="false">연인<small>15편</small></button><button type="button" data-view="family" aria-pressed="false">가족<small>6편</small></button></div>
+  <div role="group" aria-label="정렬"><button type="button" data-sort="base" aria-pressed="true">기본순</button><button type="button" data-sort="rating" aria-pressed="false">평점순</button><button type="button" data-sort="new" aria-pressed="false">최신순</button><button type="button" data-sort="old" aria-pressed="false">오래된 순</button><button type="button" id="retry" hidden>영화 다시 불러오기</button></div>
+</div></div>
+<section class="chapter" id="all">
+  <div class="pic"><img src="/images/crystal-white.jpg" alt="흰 벽에 걸린 크리스털 볼과 눈꽃 장식" loading="lazy"></div>
+  <div class="wrap">
+    <div class="title"><h2>크리스마스와 연말의 영화들</h2><p>주제를 나누지 않고 38편을 한자리에 모았습니다.</p></div>
+    <div class="films many" data-g="all"></div>
+  </div>
+</section>
+<section class="chapter" id="love" hidden>
+  <div class="pic"><img src="/images/crystal-white.jpg" alt="흰 벽에 걸린 크리스털 볼과 눈꽃 장식" loading="lazy"></div>
+  <div class="wrap">
+    <div class="title"><h2>나이마다 다른 크리스마스 사랑</h2><p>같은 크리스마스라도 열일곱의 고백과 일흔의 데이트는 온도가 다릅니다. 나이를 따라 넘겨 보세요.</p></div>
+    <div class="block"><div class="intro"><p class="age">10대</p><h3>첫사랑</h3><p>고백 한마디에 하루가 통째로 흔들립니다. 서툴러서 오래 남는 사랑입니다.</p></div><div class="films" data-g="10"></div></div>
+    <div class="block"><div class="intro"><p class="age">20대</p><h3>열병</h3><p>앞뒤 재지 않고 뛰어듭니다. 보고 싶다는 마음이 계획보다 빠릅니다.</p></div><div class="films" data-g="20"></div></div>
+    <div class="block"><div class="intro"><p class="age">30·40대</p><h3>안정과 전우애</h3><p>결혼했는지, 아이를 키우는지에 따라 사랑의 모습이 가장 크게 갈라지는 구간입니다.</p></div>
+      <div class="films" data-g="3040"></div>
+      <ul class="state"><li><strong>결혼 전이라면</strong>혼자서도 잘 돌아가던 생활에 상대의 자리를 내어 줄지 고민합니다.</li><li><strong>결혼했고 아이가 없다면</strong>둘의 일과 생활을 맞추며 편안한 리듬을 만듭니다.</li><li><strong>아이를 키운다면</strong>설렘보다 역할 분담이 먼저입니다. 같은 편이라는 믿음, 전우애가 사랑이 됩니다.</li></ul></div>
+    <div class="block"><div class="intro"><p class="age">50대</p><h3>편안함</h3><p>아이가 떠난 자리에 둘이 남거나, 새 사람을 만납니다. 잘 보이려 애쓰지 않아도 됩니다.</p></div><div class="films" data-g="50"></div></div>
+    <div class="block"><div class="intro"><p class="age">70대</p><h3>영원한 친구·동반자</h3><p>남은 시간을 누구와 보낼지가 가장 중요해집니다. 다투면서도 곁에 있는 사람입니다.</p></div><div class="films" data-g="70"></div></div>
+  </div>
+</section>
+<section class="chapter" id="family" hidden>
+  <div class="pic"><img src="/images/tree-room.jpg" alt="리본을 단 트리와 선물 상자, 촛불이 있는 방" loading="lazy"></div>
+  <div class="wrap">
+    <div class="title"><h2>식탁에 남겨 둔 내 자리</h2><p>혼자 남은 아이, 웃긴 소동, 다시 모인 가족. 세 가지를 모두 갖춘 영화만 골랐습니다. 카드의 ‘자리’에는 결말이 조금 담겨 있습니다.</p></div>
+    <div class="films seats" data-g="family"></div>
+  </div>
+</section>
+<section id="box">
+  <div class="pic"><img src="/images/tree-lights.jpg" alt="유리 장식과 전구가 빛나는 초록 트리" loading="lazy"></div><div class="wrap">
+  <div class="boxhead"><h2>지금 극장에서는</h2><p id="boxDate" role="status">KOBIS 일별 박스오피스를 불러오는 중입니다.</p></div>
+  <table id="boxTable" hidden><thead><tr><th scope="col">순위</th><th scope="col">영화 제목</th><th scope="col">개봉일</th><th scope="col" class="num">관객 수</th><th scope="col" class="num">매출액</th></tr></thead><tbody></tbody></table>
+  <section class="bk" id="booking" aria-labelledby="bkT">
+    <div class="bkhead"><div><h3 id="bkT">예매율 상위 10편</h3><p id="bkDate" role="status">실시간 예매율을 불러오는 중입니다.</p></div>
+      <button type="button" class="again" id="bkStop" hidden>파도 멈추기</button><button type="button" class="again" id="bkRetry" hidden>예매율 다시 불러오기</button></div>
+    <div class="bkgrid" id="bkGrid" hidden><div id="bkChart" role="img" aria-label="예매율 상위 10편을 비교한 3D 막대 차트. 같은 수치가 목록에 있습니다."></div><ol id="bkList"></ol></div>
+  </section>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>영화 정보와 포스터: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. 이 제품은 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다.</p>
+  <p>OTT 정보: <a href="https://www.justwatch.com/kr" target="_blank" rel="noopener">JustWatch</a>. 박스오피스: 영화진흥위원회 영화관입장권통합전산망(KOBIS).</p>
+  <p>카드의 개봉일은 TMDB에 등록된 최초 개봉일이며, 한국 개봉일은 상세 정보에 따로 표시합니다.</p>
+<p>명대사 원문은 서로 다른 자료 두 곳 이상에서 확인했고, 우리말은 직접 옮긴 것이라 국내 자막과 다를 수 있습니다.</p>
+<p>배경 그림은 AI로 만들었습니다.</p>
+</div></footer>
+<dialog id="detail" aria-labelledby="dTitle"><button type="button" class="pill close" id="dClose">닫기</button><div class="d-in" id="dBody"></div></dialog>
+<dialog id="prize" aria-labelledby="prizeT">
+  <div class="globe" id="globe" aria-hidden="true"><img src="/images/snowglobe.jpg" alt="" loading="lazy"><i style="left:18.65%;top:38.89%;--w:0.78%;--h:2.22%;--d:0.00s"></i><i style="left:24.01%;top:41.94%;--w:1.25%;--h:3.33%;--d:0.28s"></i><i style="left:19.90%;top:47.69%;--w:1.09%;--h:3.43%;--d:0.56s"></i><i style="left:22.76%;top:47.69%;--w:1.09%;--h:3.43%;--d:0.84s"></i><i style="left:24.06%;top:48.33%;--w:1.04%;--h:4.26%;--d:1.12s"></i><i style="left:25.36%;top:47.59%;--w:1.04%;--h:3.33%;--d:1.40s"></i><i style="left:28.65%;top:45.37%;--w:0.94%;--h:2.78%;--d:1.68s"></i></div>
+  <canvas id="prizeSnow" aria-hidden="true"></canvas>
+  <div class="won" id="won">
+    <h2 id="prizeT" tabindex="-1"><span>미션 성공!</span> <span>크리스마스 영화 38편을 모두 만났어요</span></h2>
+    <canvas id="ticket" width="1600" height="700" role="img"></canvas>
+    <button type="button" class="pill" id="secretOpen" aria-controls="secret">비밀 영화 열기</button>
+    <label for="who">티켓에 넣을 이름<input id="who" maxlength="20" autocomplete="off" placeholder="이름을 입력하세요"></label>
+    <p class="small">이름은 이 브라우저에만 저장됩니다.</p>
+    <div class="wonacts"><button type="button" class="pill" id="prizeSave">이미지로 저장</button><button type="button" class="again" id="prizeClose">닫기</button></div>
+    <p class="small" id="prizeSay" role="status"></p>
+  </div>
+  <section id="secret" aria-labelledby="secretT" hidden><p class="secretno" id="secretNo"></p><div class="d-in" id="secretBody"></div><p class="secretend"><button type="button" class="again" id="secretClose">닫고 도장판으로</button></p></section>
+</dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),IMG="https://image.tmdb.org/t/p/";
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const day=s=>s?s.replaceAll("-","."):"정보 없음",num=n=>n.toLocaleString("ko-KR");
+const image=(path,size,alt)=>{const i=el("img");i.src=IMG+size+path;i.alt=alt;return i};
+const link=(href,text,cls)=>{const a=el("a",text,cls);a.href=href;a.target="_blank";a.rel="noopener";return a};
+const score=m=>m.votes?"★ "+m.rating.toFixed(1):"정보 없음";
+async function get(url){const r=await fetch(url,{signal:AbortSignal.timeout(60000)});const b=await r.json().catch(()=>null);if(!r.ok||!b)throw Error(b&&b.error||"서버 응답 오류");return b}
+const why=e=>["TypeError","TimeoutError"].includes(e.name)?"서버에 연결하지 못했습니다. server.py가 켜져 있는지 확인하세요.":e.message;
+
+let films=[];
+/* 포스터가 없거나 열리지 않으면 제목 카드 */
+function posterOf(m,size,alt){const plain=()=>el("div",m.title,"plain");if(!m.poster)return plain();const i=image(m.poster,size,alt);i.onerror=()=>i.replaceWith(plain());return i}
+const lineOf=m=>m.note||m.arc&&m.arc[0]||"소개 정보 없음";
+const star=()=>$("star").content.cloneNode(true);
+
+/* 명대사: 두 곳 이상에서 원문과 화자를 확인한 것만. 나머지는 "명대사 정보 없음" [원문, 우리말, 화자] */
+const QUOTES={
+162:["Hold me. / I can’t.","안아 줘. / 그럴 수 없어.","킴과 에드워드"],
+1581:["You’re supposed to be the leading lady in your own life, for God’s sake!","내 인생에서는 내가 주인공이어야 하잖아요!","아이리스"],
+562:["Now I have a machine gun. Ho ho ho.","이제 나도 기관총이 있다. 호 호 호.","존 매클레인이 남긴 글"],
+13673:["You’re skipping Christmas?! Isn’t that against the law?","크리스마스를 건너뛴다고요? 그거 법에 걸리는 거 아니에요?","스파이크"],
+333348:["Such a fuss, when everything we want is right in front of us the whole time.","원하는 건 전부 내내 눈앞에 있는데, 참 요란들이지.","버키"],
+771:["Keep the change, ya filthy animal.","잔돈은 가져라, 이 더러운 짐승아.","영화 속 흑백 영화의 조니"],
+772:["Merry Christmas, ya filthy animal. And a happy New Year.","메리 크리스마스다, 이 더러운 짐승아. 새해 복도 많이 받고.","영화 속 흑백 영화의 조니"],
+10719:["The best way to spread Christmas cheer is singing loud for all to hear.","크리스마스 기운을 퍼뜨리는 가장 좋은 방법은 모두에게 들리게 크게 노래하는 거예요.","버디"],
+360920:["To kindness and love, the things we need most.","우리에게 가장 필요한 것, 친절과 사랑을 위하여.","그린치"],
+258480:["My angel. Flung out of space.","나의 천사. 우주에서 떨어져 나온 사람.","캐롤"],
+5994:["I choose us.","나는 우리를 택할래.","케이트와 잭"]};
+function quoteCard(m){
+  const q=QUOTES[m.id],c=el("div",null,"back"),l=el("div"),r=el("div"),line=(k,v)=>{const p=el("p",null,"ln");p.append(el("small",k),v);return p};
+  if(q){const o=el("q",q[0]);o.lang="en";l.append(el("blockquote",q[1]),o)}else l.append(el("p","명대사 정보 없음","noq"));
+  if(q)r.append(line("말한 이",q[2]));r.append(line("영화",m.title));c.append(l,r);return c;
+}
+
+/* 봤어요: 영화 번호만 이 브라우저에 저장 */
+const KEY="movie-lab-seen";let seen=new Set(),saved=true;
+try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(v))seen=new Set(v)}catch{saved=false}
+function sync(){
+  for(const c of document.querySelectorAll(".card[data-id]")){const on=seen.has(+c.dataset.id);c.classList.toggle("seen",on);if(!on)c.classList.remove("fresh");c.querySelector(".saw").setAttribute("aria-pressed",on)}
+  const base=films.filter(m=>m.all),all=base.length||38,n=base.filter(m=>seen.has(m.id)).length,p=$("slots");
+  $("seenN").textContent=n;$("seenAll").textContent=all;$("seenP").textContent=`(${Math.round(n/all*100)}%)`;
+  p.setAttribute("aria-valuemax",all);p.setAttribute("aria-valuenow",n);p.setAttribute("aria-valuetext",`${all}편 중 ${n}편`);
+  p.replaceChildren(...Array.from({length:all},(_,i)=>el("i",null,i<n?"on":"")));
+  $("prizeOpen").hidden=!complete();if(!complete())hideSecret();
+  if(!saved)$("seenNote").textContent="이 브라우저에서는 저장이 막혀 있어 새로고침하면 도장이 사라집니다.";
+}
+function mark(m,c){
+  const before=complete();
+  if(!seen.delete(m.id)){seen.add(m.id);c.classList.add("fresh")}
+  try{localStorage.setItem(KEY,JSON.stringify([...seen]));saved=true}catch{saved=false}
+  sync();if(!before&&complete()){prize.date=today();keepPrize();openPrize(true)}
+}
+addEventListener("storage",e=>{if(e.key===KEY){try{seen=new Set(JSON.parse(e.newValue||"[]"))}catch{}sync()}});
+
+/* ── 38편 완주: 마지막 도장이 찍히는 순간에만 이벤트, 그 뒤에는 "다시 보기" 버튼만 ── */
+const PRIZE="movie-lab-ticket";let prize={date:"",name:""};
+try{const v=JSON.parse(localStorage.getItem(PRIZE)||"{}");prize={date:String(v.date||""),name:String(v.name||"").slice(0,20)}}catch{}
+const complete=()=>{const all=films.filter(m=>m.all);return all.length>0&&all.every(m=>seen.has(m.id))};
+const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join(".")};
+const keepPrize=()=>{try{localStorage.setItem(PRIZE,JSON.stringify(prize))}catch{}};
+const calmly=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+let prizeSteps=[],flurry=0;
+async function drawTicket(){
+  const c=$("ticket"),x=c.getContext("2d"),W=1600,H=700,ink="#3b2208",name=prize.name.trim(),text=`크리스마스 영화관 황금 티켓 38 / 38편 완주 날짜 ${name}`;
+  const pic=$("globe").querySelector("img");pic.loading="eager";
+  await Promise.all([document.fonts.load('700 80px "Gowun Batang"',text),document.fonts.load("600 32px Pretendard",text),pic.decode()].map(p=>p.catch(()=>{})));
+  if(name!==prize.name.trim())return;
+  const serif='"Gowun Batang",serif',sans='Pretendard,"Malgun Gothic",sans-serif';
+  const fit=(s,size,max,face,weight)=>{do x.font=`${weight} ${size}px ${face}`;while(x.measureText(s).width>max&&(size-=2)>24)};
+  x.globalCompositeOperation="source-over";x.clearRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,W,H);[[0,"#d9a032"],[.22,"#fbe7a4"],[.45,"#e9bd55"],[.68,"#fff0ba"],[1,"#c98d25"]].forEach(s=>g.addColorStop(...s));
+  x.fillStyle=g;x.beginPath();x.roundRect(0,0,W,H,34);x.fill();
+  if(pic.naturalWidth){const k=pic.naturalWidth/1920;x.save();x.beginPath();x.roundRect(44,44,420,612,16);x.clip();x.drawImage(pic,190*k,90*k,460*k,670*k,44,44,420,612);x.restore()}
+  x.strokeStyle="#8a5a14";x.lineWidth=3;x.beginPath();x.roundRect(22,22,W-44,H-44,22);x.stroke();
+  x.setLineDash([4,16]);x.lineCap="round";x.lineWidth=6;x.beginPath();x.moveTo(508,60);x.lineTo(508,H-60);x.stroke();x.setLineDash([]);
+  x.globalCompositeOperation="destination-out";for(const y of[0,H]){x.beginPath();x.arc(508,y,34,0,7);x.fill()}x.globalCompositeOperation="source-over";
+  x.fillStyle=ink;x.textBaseline="alphabetic";
+  fit("크리스마스 영화관 황금 티켓",86,950,serif,700);x.fillText("크리스마스 영화관 황금 티켓",570,170);
+  x.fillStyle="#6b430d";x.font=`600 32px ${sans}`;x.fillText("이름",570,280);x.fillText("완주 날짜",570,498);x.fillText("완주 기록",1010,498);
+  if(name){x.fillStyle=ink;fit(name,92,930,serif,700);x.fillText(name,570,382)}
+  x.fillStyle="#8a5a14";x.fillRect(570,414,950,3);
+  x.fillStyle=ink;x.font=`700 58px ${serif}`;x.fillText(prize.date||"정보 없음",570,576);x.fillText("38 / 38편 완주",1010,576);
+  c.setAttribute("aria-label",`크리스마스 영화관 황금 티켓. 이름 ${prize.name.trim()||"없음"}, 완주 날짜 ${prize.date||"정보 없음"}, 38 / 38편 완주`);
+}
+/* 쏟아지는 눈: 7초 동안 퍼붓고 그친다 */
+function pour(){
+  const c=$("prizeSnow"),x=c.getContext("2d"),fl=[],start=performance.now();let prev=start;c.width=innerWidth;c.height=innerHeight;
+  const step=now=>{
+    const s=Math.min(3,(now-prev)/16.7),on=now-start<7000;prev=now;x.clearRect(0,0,c.width,c.height);x.fillStyle="#fff";
+    if(on)for(let i=0;i<Math.ceil(c.width/150*s);i++)fl.push({x:Math.random()*c.width*1.1,y:-20,r:Math.random()**2*6+1.4,v:Math.random()*4+3,p:Math.random()*6});
+    for(let i=fl.length;i--;){const f=fl[i];f.y+=f.v*s;f.x+=Math.sin(f.p+=.03*s)*1.1*s-.5*s;if(f.y>c.height+10){fl.splice(i,1);continue}x.globalAlpha=f.r>5?.55:.88;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}
+    if($("prize").open&&(on||fl.length))flurry=requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height);
+  };
+  cancelAnimationFrame(flurry);flurry=requestAnimationFrame(step);
+}
+function openPrize(party){
+  const d=$("prize"),won=$("won"),globe=$("globe"),show=party&&!calmly();if(d.open)return;
+  prizeSteps.forEach(clearTimeout);prizeSteps=[];$("who").value=prize.name;$("prizeSay").textContent="";drawTicket();
+  won.className=show?"won wait":"won";globe.classList.toggle("lit",!show);d.showModal();d.scrollTop=0;$("prizeT").focus({preventScroll:true});
+  history.pushState({prize:1},"");
+  if(show){pour();const at=(ms,f)=>prizeSteps.push(setTimeout(f,ms));at(700,()=>globe.classList.add("lit"));at(2400,()=>won.classList.add("say"));at(3600,()=>won.classList.add("gold"));at(6200,()=>won.className="won")}
+}
+/* 숨은 39번째 영화: 38편을 모두 봤을 때만 서버에 묻고, 도장판 진행률에는 넣지 않는다 */
+let secretTurn=0;
+function hideSecret(){secretTurn++;$("secret").hidden=true;$("secretBody").replaceChildren();const b=$("secretOpen");b.hidden=false;b.disabled=false;b.textContent="비밀 영화 열기"}
+$("secretOpen").onclick=async()=>{
+  if(!complete())return;const b=$("secretOpen"),mine=++secretTurn;b.disabled=true;b.textContent="비밀 영화를 여는 중";$("prizeSay").textContent="";
+  try{
+    const m=(await get("/api/secret")).movie;if(mine!==secretTurn)return;
+    fill(m,$("secretBody"),"secretT");$("secretT").tabIndex=-1;$("secretNo").textContent="숨은 39번째 영화, 개봉연도 "+(m.released?m.released.slice(0,4)+"년":"정보 없음");
+    $("secret").hidden=false;b.hidden=true;
+    if(!calmly())$("secret").animate([{opacity:0},{opacity:1}],{duration:1200,easing:"ease-out"});
+    $("secret").scrollIntoView({block:"start",behavior:calmly()?"instant":"smooth"});$("secretT").focus({preventScroll:true});
+  }catch(e){if(mine!==secretTurn)return;b.disabled=false;b.textContent="비밀 영화 다시 열기";$("prizeSay").textContent="비밀 영화를 불러오지 못했습니다. "+why(e)}
+};
+$("who").oninput=()=>{prize.name=$("who").value;keepPrize();drawTicket()};
+$("prizeOpen").onclick=()=>openPrize(false);
+$("secretClose").onclick=$("prizeClose").onclick=()=>$("prize").close();
+$("prizeSave").onclick=async()=>{
+  await drawTicket();
+  $("ticket").toBlob(b=>{if(!b){$("prizeSay").textContent="이미지를 만들지 못했습니다. 다시 눌러 주세요.";return}
+    const a=el("a");a.href=URL.createObjectURL(b);a.download="크리스마스-영화관-황금-티켓.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);$("prizeSay").textContent="황금 티켓 이미지를 저장했습니다. 다운로드 폴더를 확인하세요."},"image/png");
+};
+/* 닫으면 도장판으로 돌아온다. 뒤로 가기도 같다 */
+const toBoard=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{$("seenT").scrollIntoView({block:"center",behavior:"instant"});if(!$("prizeOpen").hidden)$("prizeOpen").focus({preventScroll:true})}));
+$("prize").onclose=()=>{hideSecret();prizeSteps.forEach(clearTimeout);cancelAnimationFrame(flurry);if(history.state&&history.state.prize){addEventListener("popstate",toBoard,{once:true});history.back()}else toBoard()};
+addEventListener("popstate",e=>{if($("prize").open&&!(e.state&&e.state.prize))$("prize").close()});
+
+/* 랜덤 뽑기: 바로 전에 나온 영화는 다시 나오지 않는다 */
+let last=null;
+function draw(){
+  const pool=films.filter(m=>m.all&&!m.error&&m.id!==last);if(!pool.length)return;
+  const m=pool[Math.floor(Math.random()*pool.length)],fam=m.group==="family",b=el("button",null,"drawn"),t=el("span");last=m.id;
+  b.type="button";b.dataset.film=m.id;t.append(el("small",fam?"가족 챕터":m.group?"연인 챕터, "+AGES.find(a=>a[0]===m.group)[1]:"전체보기"),el("b",m.title),el("u","상세 정보 보기"));
+  b.append(posterOf(m,"w342",""),t);b.onclick=()=>open(m);$("drawn").replaceChildren(b);$("redraw").hidden=false;
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){$("ball").animate([{rotate:"0deg"},{rotate:"13deg"},{rotate:"-9deg"},{rotate:"4deg"},{rotate:"0deg"}],{duration:750,easing:"ease-out"});b.animate([{opacity:0,transform:"translateY(-14px)"},{opacity:1,transform:"none"}],{duration:380,easing:"ease-out"})}
+}
+$("ball").onclick=$("redraw").onclick=draw;
+
+function card(m,brief){
+  const c=el("article",null,"card");
+  if(m.error){c.append(el("p",m.error,"fail"));return c}
+  const b=el("button",null,"poster");b.type="button";b.setAttribute("aria-label",m.title+" 상세 정보 열기");
+  b.append(posterOf(m,"w500",""),el("span","자세히 보기"));const s=el("i","봤어요","stamp");s.setAttribute("aria-hidden","true");s.prepend(star());b.append(s);b.onclick=()=>open(m);c.append(b);
+  if(m.tag&&!brief)c.append(el("p",m.tag,"tag"));
+  const f=el("p",null,"facts");f.append(el("span",m.released?day(m.released)+" 개봉":"개봉일 정보 없음"),el("b",score(m)));
+  c.append(el("h4",m.title),f);
+  if(m.aka&&brief)c.append(el("p","다른 이름: "+m.aka,"aka"));
+  if(m.note||brief)c.append(el("p",lineOf(m),"note"));
+  if(m.arc&&!brief){const d=el("dl",null,"arc");["혼자","소동","자리"].forEach((k,i)=>{const r=el("div");r.append(el("dt",k),el("dd",m.arc[i]));d.append(r)});c.append(d)}
+  const w=el("button","봤어요","saw");w.type="button";w.setAttribute("aria-label",m.title+" 봤어요");w.onclick=()=>mark(m,c);c.dataset.id=m.id;c.append(w);
+  return c;
+}
+function fill(m,box,titleId){
+  const info=el("div"),t=el("h2",m.title);t.id=titleId;
+  const bg=el("div",null,"scene"+(m.backdrop?"":" soft"));bg.setAttribute("aria-hidden","true");if(m.backdrop||m.poster)bg.append(image(m.backdrop||m.poster,"w1280",""));
+  const part=(name,...nodes)=>info.append(el("h3",name),...nodes);
+  const meta=el("p",null,"meta");meta.append(el("b",m.votes?score(m):"평점 정보 없음"),(m.votes?` (${num(m.votes)}명 평가)`:"")+`, 최초 개봉 ${day(m.released)}`+(m.releasedKr?`, 한국 극장 ${day(m.releasedKr)}`:"")+(m.runtime?`, ${m.runtime}분`:"")+(m.grade?`, 국내 등급 ${m.grade}`:""));
+  info.append(t,el("p",m.original,"meta"),meta);
+  if(m.trailer){
+    const url="https://www.youtube.com/watch?v="+encodeURIComponent(m.trailer.key),nodes=[];
+    if(m.trailer.embed){const v=el("iframe",null,"video");v.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(m.trailer.key)+"?rel=0";v.title=m.title+" 예고편";v.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";v.allowFullscreen=true;v.referrerPolicy="strict-origin-when-cross-origin";nodes.push(v)}
+    const p=el("p",(m.trailer.lang==="ko"?"한국어 예고편":"영어 예고편")+". "+(m.trailer.embed?"재생되지 않으면 ":"페이지 안에서는 재생할 수 없습니다. "),"small");p.append(link(url,"YouTube에서 보기"));part("예고편",...nodes,p);
+  }else part("예고편",el("p","예고편 정보 없음 (한국어·영어 모두 없음)"));
+  part("줄거리",el("p",m.overview||"줄거리 정보 없음"));
+  if(m.overview&&m.overviewLang==="en")info.append(el("p","한국어 줄거리가 없어 영어 원문을 보여 줍니다.","small"));
+  if(titleId==="dTitle")part("명대사",quoteCard(m));
+  part("감독",el("p",m.directors.join(", ")||"정보 없음"));
+  const cast=el("ul",null,"cast");for(const a of m.cast){const li=el("li"),n=el("span",a.name);if(a.role)n.append(el("small",a.role));li.append(a.photo?image(a.photo,"w185",""):el("i"),n);cast.append(li)}part("배우",m.cast.length?cast:el("p","정보 없음"));
+  const kinds=Object.entries(m.ott),otts=kinds.map(([k,list])=>{const u=el("ul",null,"ott");u.append(el("li",k));for(const p of list){const li=el("li");li.append(image(p.logo,"w92",""),el("span",p.name));u.append(li)}return u});
+  if(m.ottLink)otts.push(link(m.ottLink,"보는 곳 자세히 (TMDB)"));
+  part("한국에서 볼 수 있는 OTT",...(kinds.length?otts:[el("p","OTT 정보 없음 (TMDB 한국 기준)")]));
+  box.replaceChildren(bg,posterOf(m,"w500",m.title+" 포스터"),info);
+}
+function show(m){const d=$("detail");fill(m,$("dBody"),"dTitle");d.showModal();d.scrollTop=0}
+/* 브라우저의 뒤로 가기로도 닫힌다 */
+function open(m){show(m);history.pushState({film:m.id},"")}
+if(history.state)history.replaceState(null,"");
+addEventListener("popstate",e=>{const id=e.state&&e.state.film,d=$("detail");if(!id&&d.open)d.close();else if(id&&!d.open){const m=films.find(x=>x.id===id);if(m&&!m.error)show(m)}});
+$("dClose").onclick=()=>$("detail").close();
+$("detail").onclick=e=>{if(e.target===$("detail"))$("detail").close()};
+$("detail").onclose=()=>{$("dBody").replaceChildren();if(history.state&&history.state.film)history.back();arm()};  /* 예고편 소리도 함께 멈춤 */
+
+const rows=[...document.querySelectorAll("[data-g]")];
+/* ── 보기 방식과 정렬 ── */
+const SORT={rating:(a,b)=>(b.votes?b.rating:-1)-(a.votes?a.rating:-1),new:(a,b)=>(b.released||"").localeCompare(a.released||""),old:(a,b)=>(a.released||"9999").localeCompare(b.released||"9999")};
+let sorted="base";
+const press=(key,v)=>document.querySelectorAll(`[data-${key}]`).forEach(b=>b.setAttribute("aria-pressed",b.dataset[key]===v));
+function lists(){
+  for(const r of rows){
+    const g=r.dataset.g,all=g==="all",list=films.filter(m=>all?m.all:m.group===g);
+    if(all)list.sort((a,b)=>a.all-b.all);if(SORT[sorted])list.sort(SORT[sorted]);
+    r.replaceChildren(...(loadFail&&(all||!list.length)?[el("p",loadFail,"fail")]:list.map(m=>card(m,all))));
+    r.querySelectorAll("img").forEach(i=>i.loading="lazy");
+  }
+}
+function view(v){for(const id of["all","love","family"])$(id).hidden=id!==v;press("view",v)}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view(b.dataset.view);if($("list").getBoundingClientRect().top<=0)$(b.dataset.view).scrollIntoView({block:"start"})});
+document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{sorted=b.dataset.sort;press("sort",sorted);lists();sync()});
+document.querySelectorAll(".taglink").forEach(a=>a.addEventListener("click",()=>view(a.hash.slice(1))));
+if(["#love","#family"].includes(location.hash))view(location.hash.slice(1));
+$("retry").onclick=()=>loadMovies();
+
+/* ── 전체 상영관: 6초마다 다음 영화 ── */
+let reel=[],at=0,timer=0,near=true,stopped=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function arm(){clearTimeout(timer);if(!stopped&&reel.length>1)timer=setTimeout(()=>!document.hidden&&near&&!$("detail").open?go(at+1):arm(),6000)}
+function go(i){at=(i+reel.length)%reel.length;paint();arm()}
+function paint(){
+  const m=reel[at],move=!matchMedia("(prefers-reduced-motion:reduce)").matches,p=$("sPoster");
+  p.replaceChildren(posterOf(m,"w500",""));p.setAttribute("aria-label",m.title+" 상세 정보 열기");
+  $("sTitle").textContent=m.title;$("sMeta").replaceChildren(m.released?m.released.slice(0,4)+"년":"개봉연도 정보 없음",el("b",m.votes?score(m):"평점 정보 없음"));$("sNote").textContent=lineOf(m);$("sNo").textContent=`${at+1} / ${reel.length}`;
+  $("sRail").lastElementChild.replaceChildren(...[1,2,3,4].filter(k=>k<reel.length).map(k=>{const i=(at+k)%reel.length,x=reel[i],b=el("button");b.type="button";b.dataset.film=x.id;b.setAttribute("aria-label",x.title+" 상세 정보 열기");b.append(posterOf(x,"w342",""),el("span",x.title));b.onclick=()=>{go(i);p.focus({preventScroll:true});open(x)};return b}));
+  if(move){p.animate([{opacity:.2,transform:"translateX(46px)"},{opacity:1,transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.8,.3,1)"});$("sRail").lastElementChild.animate([{transform:"translateX(90px)"},{transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.8,.3,1)"})}
+}
+function still(){$("sStop").textContent=stopped?"움직임 다시 시작":"움직임 멈추기";document.body.classList.toggle("still",stopped);arm()}
+function startShow(){
+  reel=films.filter(m=>m.show&&!m.error).sort((a,b)=>a.show-b.show);at=0;
+  for(const id of["sActs","sPos","sRail"])$(id).hidden=!reel.length;$("sPoster").disabled=!reel.length;
+  if(reel.length){paint();still()}else{clearTimeout(timer);$("sTitle").textContent="상영 준비 중";$("sNote").textContent=loadFail||"영화 정보를 불러오지 못했습니다."}
+}
+$("sPoster").onclick=$("sMore").onclick=()=>open(reel[at]);
+$("sPrev").onclick=()=>go(at-1);$("sNext").onclick=()=>go(at+1);
+$("sStop").onclick=()=>{stopped=!stopped;still()};
+new IntersectionObserver(e=>near=e[0].isIntersecting).observe($("show"));
+
+async function loadMovies(){
+  for(const r of rows)r.replaceChildren(...Array.from({length:{all:8,family:6}[r.dataset.g]||3},()=>{const c=el("div",null,"card");c.append(el("div",null,"poster wait"));return c}));
+  let list=[],fail="";films=[];$("ball").disabled=true;
+  try{list=(await get("/api/movies")).movies}catch(e){fail=why(e)}
+  if(!fail&&!list.some(m=>m.all))fail="서버가 예전 영화 목록으로 켜져 있습니다. 서버를 껐다가 다시 켜 주세요.";
+  films=list;loadFail=fail;lists();startShow();$("retry").hidden=!(fail||list.some(m=>m.error));
+  const ok=films.some(m=>m.all&&!m.error);$("ball").disabled=!ok;
+  if($("drawMsg"))$("drawMsg").textContent=ok?"아직 뽑은 영화가 없습니다.":fail||"영화 정보를 불러오지 못했습니다.";
+  if(!turning&&finished())$("ask").replaceChildren(...face());sync();
+}
+async function loadBox(){
+  const p=$("boxDate"),t=$("boxTable");
+  try{
+    const d=await get("/api/boxoffice");p.textContent=day(d.date)+" 하루 집계 (KOBIS)";
+    t.tBodies[0].replaceChildren(...d.rows.map(r=>{
+      const tr=el("tr"),k=el("td"),cell=(l,v,c)=>{const n=el("td",v,c);n.dataset.l=l;return n};
+      k.append(el("b",r.rank),el("span",r.isNew?"신규":r.change>0?"▲ "+r.change:r.change<0?"▼ "+-r.change:"유지","small"));
+      tr.append(k,cell("",r.title),cell("개봉일",day(r.opened)),cell("관객 수",num(r.audience)+"명","num"),cell("매출액",num(r.sales)+"원","num"));return tr}));
+    t.hidden=false;
+  }catch(e){t.hidden=true;p.textContent="박스오피스를 불러오지 못했습니다. "+why(e)}
+}
+/* ── 예매율 3D 막대: 막대 길이는 실제 예매율 그대로 두고, 뜬 높이만 물결친다 ── */
+{
+  const CDN="https://cdn.jsdelivr.net/npm/",LIBS=[["echarts@6.1.0/dist/echarts.min.js","sha384-C2iskrW/uPW46KzOjrvJIQo4YkV8lkD+QS0CrDN18IIPIpT/g2USu8bTP3nvmIAD"],["echarts-gl@2.1.0/dist/echarts-gl.min.js","sha384-RSPZ3vSNVFJnUBsUVMnD0qizvywfxO1bcpIeS9dg5sseJ+Daf08BIyMCZMX+rmLl"]];
+  const script=([src,hash])=>new Promise((ok,no)=>{const s=el("script");s.src=CDN+src;s.integrity=hash;s.crossOrigin="anonymous";s.onload=ok;s.onerror=()=>{s.remove();no(Error("차트 도구를 불러오지 못했습니다."))};document.head.append(s)});
+  let chart=null,data=[],calm=matchMedia("(prefers-reduced-motion:reduce)").matches,seenNow=false,t=0,prev=0,level=0;
+  const top=()=>data[0].rate,small=()=>$("bkChart").clientWidth<560;  /* 좁은 화면은 1·2위 숫자만 막대 위에, 나머지는 목록에 */
+  /* 받침(투명)의 높이만 움직인다. level이 0이면 모두 바닥에 놓인다 */
+  const lift=()=>data.map((_,i)=>[i,0,level*top()*.1*(1+Math.sin(t*1.7-i*.72))]);
+  const base=()=>({name:"물결",data:lift()});
+  function build(){
+    const box=$("bkChart"),clear={lineStyle:{color:"#c9ceb9",opacity:0}},axis={axisLine:{show:true,...clear},axisTick:{show:false},splitLine:{show:false},splitArea:{show:false},axisPointer:{show:false},name:""},bar={type:"bar3D",stack:"rate",shading:"lambert",barSize:[11,11],bevelSize:.12,bevelSmoothness:3,animation:false};
+    chart=echarts.init(box);
+    chart.setOption({
+      tooltip:{backgroundColor:"#241c34f2",borderWidth:0,textStyle:{color:"#fff",fontFamily:"Pretendard,sans-serif",fontSize:15},formatter:p=>{const r=data[p.dataIndex];return r?`${r.rank}위 ${echarts.format.encodeHTML(r.title)}<br>예매율 ${r.rate.toFixed(1)}%`:""}},
+      xAxis3D:{...axis,type:"category",data:data.map(r=>String(r.rank)),axisLabel:{interval:0,margin:5,textStyle:{color:"#c9ceb9",fontSize:15,fontFamily:"Pretendard,sans-serif"}}},
+      yAxis3D:{...axis,type:"category",data:[""],axisLabel:{show:false}},
+      zAxis3D:{...axis,type:"value",min:0,max:top()*1.2,axisLabel:{show:false}},
+      grid3D:{boxWidth:200,boxDepth:20,boxHeight:108,environment:"none",viewControl:{alpha:10,beta:small()?7:12,distance:small()?205:172,center:[0,-4,0],minAlpha:4,maxAlpha:40,minBeta:-40,maxBeta:40,zoomSensitivity:0,panSensitivity:0,rotateSensitivity:1.2},
+        light:{main:{intensity:.75,alpha:32,beta:28},ambient:{intensity:.38}}},
+      series:[{...bar,...base(),silent:true,itemStyle:{color:"#ffdf9e",opacity:0},label:{show:false},emphasis:{label:{show:false},itemStyle:{opacity:0}}},
+        {...bar,name:"예매율",data:data.map((r,i)=>[i,0,r.rate]),itemStyle:{color:"#f3c063"},label:{show:true,distance:3,formatter:p=>small()&&p.dataIndex>1?"\u00a0":data[p.dataIndex].rate.toFixed(1)+"%",textStyle:{color:"#fff",fontSize:15,fontWeight:600,fontFamily:"Pretendard,sans-serif",backgroundColor:"transparent"}},emphasis:{itemStyle:{color:"#fff3d6"},label:{show:true}}}]});
+    new ResizeObserver(()=>chart.resize()).observe(box);requestAnimationFrame(wave);
+  }
+  /* 멈추면 뚝 끊기지 않고 바닥으로 가라앉는다 */
+  function wave(now){
+    requestAnimationFrame(wave);
+    if(!seenNow||document.hidden||$("detail").open||now-prev<33)return;
+    const dt=Math.min(.1,(now-prev)/1000),goal=calm?0:1;prev=now;if(calm&&!level)return;
+    t+=dt;level+=(goal-level)*Math.min(1,dt*3);if(calm&&level<.01)level=0;chart.setOption({series:[base()]});
+  }
+  const name=()=>$("bkStop").textContent=calm?"파도 다시 시작":"파도 멈추기";
+  $("bkStop").onclick=()=>{calm=!calm;name()};
+  async function load(){
+    const say=$("bkDate");$("bkRetry").hidden=true;say.textContent="실시간 예매율을 불러오는 중입니다.";
+    try{const d=await get("/api/booking");data=d.rows;say.textContent=`${d.when} 기준 실시간 예매율 (KOBIS)`}catch(e){say.textContent="예매율을 불러오지 못했습니다. "+why(e);$("bkRetry").hidden=false;return}
+    $("bkList").replaceChildren(...data.map(r=>{const li=el("li");li.append(el("b",r.rank),r.code?Object.assign(el("a",r.title),{href:"/movie?code="+encodeURIComponent(r.code)}):el("span",r.title),el("strong",r.rate.toFixed(1)+"%"));return li}));$("bkGrid").hidden=false;
+    try{for(const l of LIBS)await script(l);build();$("bkStop").hidden=false;name()}
+    catch{$("bkChart").hidden=true;$("bkGrid").classList.add("flat");say.textContent+=". 3D 차트를 그릴 수 없어 목록만 보여 줍니다."}
+  }
+  $("bkRetry").onclick=load;
+  const wake=new IntersectionObserver(e=>{if(e[0].isIntersecting){wake.disconnect();load()}},{rootMargin:"700px"});wake.observe($("booking"));
+  new IntersectionObserver(e=>seenNow=e[0].isIntersecting).observe($("booking"));
+}
+
+/* ── 선택형 추천 (1단계: 질문 화면) ── */
+const AGES=[["10","10대","첫사랑"],["20","20대","열병"],["3040","30·40대","안정과 전우애"],["50","50대","편안함"],["70","70대","친구·동반자"]];
+const HOMES=[["single","결혼 전"],["couple","결혼했고 아이 없음"],["kids","아이를 키우는 중"]];
+/* 30·40대 답마다 먼저 보여 줄 순서 */
+const ORDER={single:[1581,5994,562],couple:[5994,1581,562],kids:[562,5994,1581]};
+let pick={},turning=false,loadFail="";
+const finished=()=>pick.who==="family"||pick.age&&(pick.age!=="3040"||pick.home);
+function choice(cls,title,sub,go){const b=el("button",null,cls);b.type="button";b.append(el("b",title));if(sub)b.append(el("small",sub));b.onclick=go;return b}
+function question(step,title,lead,buttons){
+  const head=el("div",null,"qhead"),h=el("h2",title),row=el("div",null,"choices"),out=[head];h.id="askTitle";h.tabIndex=-1;
+  if(step){const s=el("span",step,"stepstamp");s.setAttribute("aria-label","단계 "+step);head.append(s)}
+  head.append(h);if(lead)out.push(el("p",lead,"lead"));row.append(...buttons);out.push(row);return out;
+}
+const again=()=>{const b=el("button","다시 고르기","again");b.type="button";b.onclick=()=>{pick={};turn()};return b};
+function face(){
+  if(!pick.who){
+    const make=(who,t)=>choice(null,t,null,()=>{pick={who};turn()});
+    return question("1/2","누구와 보나요?",null,[make("love","연인"),make("family","가족")]);
+  }
+  if(pick.who==="love"&&!pick.age)return [...question("2/2","지금 어떤 나이의 사랑인가요?",null,AGES.map(([k,t,s])=>choice(null,t,s,()=>{pick.age=k;turn()}))),again()];
+  if(pick.age==="3040"&&!pick.home)return [...question("2/2","두 사람은 지금 어떤 모습인가요?","30·40대는 결혼과 육아에 따라 사랑의 모습이 달라집니다.",HOMES.map(([k,t])=>choice(null,t,null,()=>{pick.home=k;turn()}))),again()];
+  const fam=pick.who==="family",a=AGES.find(x=>x[0]===pick.age),home=HOMES.find(x=>x[0]===pick.home);
+  let list=films.filter(m=>!m.error&&m.group===(fam?"family":pick.age));if(home)list=ORDER[pick.home].map(id=>list.find(m=>m.id===id)).filter(Boolean);
+  const lead=pick.home==="couple"?"목록에 딱 맞는 영화가 없어, 결혼을 택한 삶과 택하지 않은 삶을 함께 그린 작품을 먼저 보여 드립니다.":(home?home[1]+". ":"")+"포스터를 누르면 예고편과 상세 정보가 열립니다.";
+  const out=el("div",null,"films");out.append(...(list.length?list.map(m=>card(m)):[el("p",loadFail||(films.length?"이 영화들의 정보를 불러오지 못했습니다.":"영화 정보를 불러오는 중입니다."),"fail")]));
+  return [...question(null,fam?"가족, 내 자리를 찾는 이야기":a[1]+", "+a[2],lead,[]).slice(0,2),out,again()];
+}
+async function turn(){
+  if(turning)return;turning=true;
+  const box=$("ask"),move=!matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(move)await box.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-in",fill:"forwards"}).finished;
+  box.replaceChildren(...face());sync();box.getAnimations().forEach(a=>a.cancel());
+  if(move)await box.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.8,.3,1)"}).finished;
+  turning=false;$("askTitle").focus({preventScroll:true});
+  const top=$("booth").getBoundingClientRect().top;if(top<0)$("booth").scrollIntoView({block:"start"});
+}
+for(const r of rows)if(r.closest(".block"))r.closest(".block").id="age"+r.dataset.g;
+$("ask").replaceChildren(...face());
+
+/* 눈: 움직임을 멈추거나 줄이기 설정이면 그대로 멈춘다 */
+{
+  const c=$("snow"),x=c.getContext("2d");let w=0,h=0,fl=[];
+  const paint=()=>{x.clearRect(0,0,w,h);x.fillStyle="#fff";for(const f of fl){x.globalAlpha=f.r>2.4?.4:.8;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}};
+  const size=()=>{w=c.width=c.clientWidth;h=c.height=c.clientHeight;fl=Array.from({length:Math.round(w/11)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()**3*3.4+.7,v:Math.random()*.35+.18,p:Math.random()*6}));paint()};
+  const tick=()=>{if(near&&!stopped){for(const f of fl){f.y+=f.v*(1+f.r*.3);f.x+=Math.sin(f.p+=.008)*.22;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}}paint()}requestAnimationFrame(tick)};
+  addEventListener("resize",()=>{if(c.clientWidth!==w)size()});size();tick();
+}
+
+/* 상세 페이지에서 돌아오면 위쪽 목록이 채워지는 동안에도 차트 위치를 지킨다. 직접 움직이면 멈춘다 */
+if(location.hash==="#booking"){
+  const go=()=>$("booking").scrollIntoView({block:"start",behavior:"instant"}),watch=new ResizeObserver(go),stop=()=>watch.disconnect();
+  watch.observe(document.body);for(const e of["wheel","touchstart","keydown","pointerdown"])addEventListener(e,stop,{once:true,passive:true});setTimeout(stop,15000);
+}
+sync();loadMovies();loadBox();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* 최신 뉴스: 머핀 쟁반에 올린 둥근 카드. 기존 화면과 겹치지 않게 모두 .news 아래에 둔다 */
+.news { --cream: #fff4dc; --card: #fffdf6; --butter: #f8d37c; --crust: #c98f4e; --choco: #54301f; --cocoa: #7d5641; margin-top: 28px; padding: 28px 32px 24px; color: var(--choco); background: var(--cream); border-radius: 40px; }
+/* 쟁반: 양옆 손잡이와 도톰한 테두리 */
+#news-list { position: relative; margin: 16px 26px 18px; padding: 20px; background: #dba765; border: 7px solid #b87b40; border-radius: 48px; box-shadow: inset 0 5px 0 #c48f4f, 0 6px 0 #8f5a2e; }
+#news-list::before, #news-list::after { content: ""; position: absolute; top: calc(50% - 46px); width: 26px; height: 92px; border: 9px solid #b87b40; }
+#news-list::before { right: calc(100% + 5px); border-right: 0; border-radius: 26px 0 0 26px; }
+#news-list::after { left: calc(100% + 5px); border-left: 0; border-radius: 0 26px 26px 0; }
+.news ol { list-style: none; display: grid; gap: 14px; margin: 0; padding: 0; }
+.news li { display: grid; grid-template-columns: 140px 1fr; gap: 22px; align-items: center; padding: 14px 28px 14px 20px; background: var(--card); border-radius: 36px; box-shadow: 0 5px 0 #b07a41; }
+/* 썸네일이 머핀 윗부분이 되고, 아래는 주름 종이컵 */
+.news-muffin { position: relative; padding-bottom: 24px; }
+.news-muffin::after { content: ""; position: absolute; z-index: 0; left: 12%; right: 12%; bottom: 0; height: 40px; background: repeating-linear-gradient(90deg, var(--butter) 0 8px, #e6b451 8px 12px); clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%); }
+.news-top { position: relative; z-index: 1; height: 94px; overflow: hidden; border: 4px solid var(--crust); border-radius: 46px 46px 22px 22px; background: #e9b56c; }
+.news-top img, .news-top svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.news a { color: var(--choco); font: 400 20px/1.35 Jua, "Malgun Gothic", sans-serif; text-decoration: none; }
+.news a:hover { text-decoration: underline; text-decoration-color: var(--crust); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.news a:focus-visible { outline: 3px solid var(--choco); outline-offset: 3px; border-radius: 8px; }
+.news-sum { margin: 4px 0; font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.news-meta, .news-src { margin: 0; color: var(--cocoa); font-size: 14px; }
+.news-src { text-align: center; }
+.news-msg { display: grid; place-items: center; min-height: 150px; margin: 0; padding: 16px; text-align: center; color: var(--cocoa); background: var(--card); border-radius: 36px; }
+.news-msg.bad { color: #b3261e; }
+@media (max-width: 600px) {
+  .news { padding: 22px 10px 18px; border-radius: 30px; }
+  .news h2 { padding-left: 8px; }
+  #news-list { margin: 12px 12px 16px; padding: 9px; border-width: 5px; border-radius: 34px; }
+  #news-list::before, #news-list::after { width: 13px; height: 70px; top: calc(50% - 35px); border-width: 6px; }
+  #news-list::before { right: calc(100% + 3px); } #news-list::after { left: calc(100% + 3px); }
+  .news li { grid-template-columns: 88px 1fr; gap: 12px; align-items: start; padding: 12px; border-radius: 26px; }
+  .news-muffin { padding-bottom: 16px; } .news-muffin::after { height: 28px; }
+  .news-top { height: 66px; border-width: 3px; border-radius: 32px 32px 16px 16px; }
+  .news a { font-size: 16px; } .news-sum { font-size: 14px; }
+}

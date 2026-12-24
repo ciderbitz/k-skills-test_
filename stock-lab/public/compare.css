@@ -1,0 +1,42 @@
+/* 5거래일 비교: 포근한 베이커리. 기존 화면과 겹치지 않게 모두 .cmp 아래에 둔다 */
+.cmp { --cream: #fff4dc; --card: #fffdf6; --butter: #f8d37c; --crust: #c98f4e; --choco: #54301f; --cocoa: #7d5641; position: relative; margin-top: 28px; padding: 76px 32px 30px; color: var(--choco); border-radius: 40px; overflow: hidden;
+  /* 위에서 흘러내리는 초콜릿 */
+  background: var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60'%3E%3Cpath fill='%2354301f' d='M0 0h240v24c-10 0-10 10-20 10s-10-8-20-8-8 28-20 28-9-24-22-24-10 10-22 10-10-16-22-16-9 18-20 18-10-20-22-20-8 32-20 32-9-28-20-28-10 6-18 6-8-8-16-8z'/%3E%3Cpath d='M20 9h46M84 9h14M150 9h30' stroke='%23a5735a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x top center; }
+.cmp h2 { font: 400 32px/1.2 Jua, "Malgun Gothic", sans-serif; text-align: center; margin: 0; }
+.cmp-treats { display: block; width: 190px; margin: 8px auto 6px; }
+.cmp-lead { margin: 0 auto 18px; text-align: center; color: var(--cocoa); font-size: 15px; }
+.cmp-form { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 14px 20px; background: var(--card); border-radius: 28px; box-shadow: 0 4px 0 #efd6a6; }
+.cmp-form label { font-size: 16px; }
+.cmp-form input { width: 150px; height: 46px; padding: 0 18px; font: 18px "Gowun Dodum", sans-serif; letter-spacing: .06em; color: var(--choco); background: #fff4dc; border: 2px solid #b98a5a; border-radius: 23px; }
+.cmp-form input::placeholder { color: #8d6a52; }
+.cmp-form input[aria-invalid=true] { border-color: #b3261e; }
+.cmp button { font-family: Jua, "Malgun Gothic", sans-serif; cursor: pointer; }
+.cmp-form button { height: 46px; padding: 0 24px; font-size: 18px; color: var(--choco); background: var(--butter); border: 0; border-radius: 23px; box-shadow: 0 4px 0 var(--crust); }
+.cmp :is(.cmp-form, .cmp-tools) button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--crust); }
+.cmp-form button:disabled { opacity: .6; cursor: progress; }
+.cmp :is(input, button, .cmp-stage):focus-visible { outline: 3px solid var(--choco); outline-offset: 2px; }
+.cmp-msg { min-height: 24px; margin: 12px 0 6px; text-align: center; font-size: 15px; color: var(--cocoa); }
+.cmp-msg.bad { color: #b3261e; }
+.cmp-stage { position: relative; height: 520px; cursor: grab; border-radius: 28px; }
+.cmp-stage:active { cursor: grabbing; }
+.cmp-stage canvas { display: block; width: 100%; height: 100%; }
+.cmp-empty { display: grid; place-items: center; height: 100%; margin: 0; text-align: center; color: var(--cocoa); }
+.cmp-tip { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 14px; line-height: 1.45; color: #fff4dc; background: var(--choco); border-radius: 16px; padding: 7px 14px; }
+.cmp-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 20px; }
+.cmp-tools button { min-width: 46px; height: 42px; padding: 0 16px; font-size: 17px; color: var(--choco); background: var(--card); border: 0; border-radius: 21px; box-shadow: 0 4px 0 #e3bf86; }
+.cmp-tools button:hover { background: #ffe9b0; }
+.cmp-tools p { flex-basis: 100%; margin: 4px 0 0; text-align: center; color: var(--cocoa); font-size: 14px; }
+.cmp-scroll { overflow-x: auto; padding: 8px 16px; background: var(--card); border-radius: 28px; }
+.cmp table { min-width: 620px; }
+.cmp th, .cmp td { color: var(--choco); padding: 7px 4px; border-top: 2px dotted #e8cfa2; }
+.cmp thead th { color: var(--cocoa); border: 0; }
+.cmp tr > :first-child { width: 170px; }
+.cmp td small { display: block; font-size: 13px; color: var(--cocoa); }
+.cmp tbody th i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 50%; vertical-align: -1px; }
+.cmp tr > :last-child { width: 58px; }
+.cmp-del { padding: 4px 11px; font-size: 14px; color: var(--choco); background: #ffe9b0; border: 0; border-radius: 14px; }
+@media (max-width: 600px) {
+  .cmp { padding: 68px 14px 22px; border-radius: 30px; }
+  .cmp h2 { font-size: 26px; } .cmp-stage { height: 320px; } .cmp-form { padding: 14px 12px; }
+  .cmp table { min-width: 580px; } .cmp tr > :first-child { width: 112px; } .cmp td small { font-size: 12px; }
+}

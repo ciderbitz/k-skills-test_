@@ -1,0 +1,5 @@
+*.backup.html
+blog-posts.json
+naver-results.json
+review.json
+__pycache__/

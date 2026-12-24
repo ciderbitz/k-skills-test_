@@ -1,0 +1,7 @@
+/* 맨 위 날씨 영상(Remotion Player). 그림은 video/src/Weather.jsx에 있다 */
+#sky { position: relative; aspect-ratio: 1920 / 420; overflow: hidden; background: linear-gradient(#7d9db8, #d3e0e8); }
+.sky-read { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.sky-ask { position: absolute; right: 20px; top: 16px; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; font-size: 14px; color: #12304a; background: rgb(255 255 255 / .62); border: 1px solid rgb(255 255 255 / .8); border-radius: 24px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.sky-ask button { padding: 7px 16px; font: 15px Jua, "Malgun Gothic", sans-serif; color: #fff; background: #12304a; border: 0; border-radius: 18px; cursor: pointer; white-space: nowrap; }
+.sky-ask button:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+@media (max-width: 600px) { #sky { aspect-ratio: auto; min-height: 75vw; } .sky-ask { position: static; justify-content: space-between; border: 0; border-radius: 0; padding: 8px 12px; } }

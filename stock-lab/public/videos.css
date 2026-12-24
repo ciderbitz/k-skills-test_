@@ -1,0 +1,30 @@
+/* 관련 영상: 초콜릿 글레이즈를 얹은 카드. 뉴스와 같은 색을 쓰고 모두 .clips 아래에 둔다 */
+.clips { --cream: #fff4dc; --card: #fffdf6; --butter: #f8d37c; --crust: #c98f4e; --choco: #54301f; --cocoa: #7d5641; margin-top: 28px; padding: 28px 32px 24px; color: var(--choco); background: var(--cream); border-radius: 40px; }
+#clips-list { margin: 16px 0 18px; }
+.clips ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; }
+.clip { display: flex; flex-direction: column; overflow: hidden; background: var(--card); border-radius: 30px; box-shadow: 0 6px 0 #dba765; }
+/* 위에서 흘러내리는 글레이즈. 플레이어를 가리지 않게 썸네일 위쪽에만 둔다 */
+.clip::before { content: ""; flex: none; height: 30px; background: radial-gradient(circle at 50% 0, #7d4a30 13px, transparent 13.5px) 0 14px / 30px 16px repeat-x, linear-gradient(#7d4a30 15px, transparent 15px); }
+/* 유튜브 플레이어 최소 크기(200px)를 지킨다 */
+.clip-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; background: #e9b56c; }
+.clip-frame > iframe, .clip-frame > .clip-go { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.clip-go { display: block; padding: 0; background: none; cursor: pointer; }
+.clip-go img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.clip-go i { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border: 4px solid var(--choco); border-radius: 50%; background: var(--butter); transition: transform .2s; }
+.clip-go i::after { content: ""; position: absolute; left: 21px; top: 15px; border: solid transparent; border-width: 13px 0 13px 20px; border-left-color: var(--choco); }
+.clip-go:hover i { transform: scale(1.1); }
+.clip-go[aria-busy=true] i { opacity: .55; }
+.clip-go:focus-visible { outline: 4px solid var(--choco); outline-offset: -4px; }
+.clip-text { display: flex; flex-direction: column; flex: 1; gap: 4px; padding: 14px 20px 18px; }
+.clip-text h3 { margin: 0; font: 400 18px/1.35 Jua, "Malgun Gothic", sans-serif; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.clip-text p { margin: 0; color: var(--cocoa); font-size: 14px; overflow-wrap: anywhere; }
+.clip-text .bad { color: #b3261e; }
+.clips a { color: var(--choco); text-decoration: underline; text-decoration-color: var(--crust); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.clip-text a { margin-top: auto; padding-top: 4px; align-self: flex-start; font-size: 14px; }
+.clips a:focus-visible { outline: 3px solid var(--choco); outline-offset: 3px; border-radius: 8px; }
+.clips-src { margin: 0; color: var(--cocoa); font-size: 14px; text-align: center; }
+.clips-msg { display: grid; place-content: center; justify-items: center; gap: 8px; min-height: 150px; padding: 16px; text-align: center; color: var(--cocoa); background: var(--card); border-radius: 36px; }
+.clips-msg p { margin: 0; } .clips-msg.bad p { color: #b3261e; }
+@media (max-width: 860px) { .clips ul { grid-template-columns: minmax(0, 480px); justify-content: center; } }
+@media (max-width: 600px) { .clips { padding: 22px 14px 18px; border-radius: 30px; } .clips h2 { padding-left: 4px; } }
+@media (prefers-reduced-motion: reduce) { .clip-go i { transition: none; } }

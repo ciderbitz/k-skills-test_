@@ -1,0 +1,22 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "law-oc",
+      "description": "법제처 Open API 인증키(OC)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "korean-law": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "korean-law-mcp"
+      ],
+      "env": {
+        "LAW_OC": "${input:law-oc}"
+      }
+    }
+  }
+}

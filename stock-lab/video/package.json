@@ -1,0 +1,17 @@
+{
+  "name": "garland-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx wide ../public/garland-wide.mp4 --crf=20 && remotion render src/index.jsx narrow ../public/garland-narrow.mp4 --crf=20",
+    "poster": "remotion still src/index.jsx wide ../public/garland-wide.jpg --frame=122 --image-format=jpeg && remotion still src/index.jsx narrow ../public/garland-narrow.jpg --frame=122 --image-format=jpeg",
+    "weather": "esbuild src/weather-page.jsx --bundle --minify --format=esm --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../public/weather.js"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/player": "4.0.551",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551"
+  }
+}

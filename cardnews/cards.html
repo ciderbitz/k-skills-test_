@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>부재중 전화와 스토킹: 판례 2건 비교</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; background: #ddd; word-break: keep-all; }
+  .card { width: 1080px; height: 1080px; margin: 0 auto 40px; padding: 90px 90px 70px; display: flex; flex-direction: column; background: #f5f1e8; color: #17233b; }
+  .dark { background: #17233b; color: #f5f1e8; }
+  .top { display: flex; justify-content: space-between; font-size: 30px; font-weight: 700; letter-spacing: 1px; }
+  .page { opacity: .6; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: 100px; line-height: 1.25; letter-spacing: -3px; }
+  .lead { font-size: 58px; line-height: 1.55; font-weight: 700; letter-spacing: -1.5px; }
+  .sub { font-size: 40px; margin-top: 44px; line-height: 1.5; }
+  mark { background: linear-gradient(transparent 62%, #ffc94a 62%); color: inherit; }
+  .dark mark { background: none; color: #ffc94a; }
+  .tag { align-self: flex-start; font-size: 34px; font-weight: 700; border: 4px solid currentColor; border-radius: 50px; padding: 8px 34px; margin-bottom: 40px; }
+  .case { font-size: 38px; margin-bottom: 36px; font-weight: 700; color: #a23b2a; }
+  .row { border-top: 4px solid #ffc94a; padding: 36px 0; }
+  .row b { display: block; font-size: 32px; color: #ffc94a; margin-bottom: 14px; }
+  .row p { font-size: 46px; line-height: 1.5; font-weight: 700; }
+  footer { border-top: 2px solid currentColor; padding-top: 22px; font-size: 23px; line-height: 1.7; }
+  /* ?n=3 으로 열면 3번 카드만 표시 (이미지 저장용) */
+  body.single { background: none; overflow: hidden; }
+  body.single .card { display: none; margin: 0; }
+  body.single .card.on { display: flex; }
+</style>
+</head>
+<body>
+
+<section class="card dark">
+  <div class="top"><span>판례 비교 카드뉴스</span><span class="page">1 / 5</span></div>
+  <main>
+    <h1>받지 않은 전화도<br><mark>스토킹</mark>일까?</h1>
+    <p class="sub">부재중 전화를 다룬 대법원 판결 2건</p>
+  </main>
+  <footer>대법원 2023. 5. 18. 선고 2022도12037 · 2024. 9. 27. 선고 2024도7832<br>원문 출처: 국가법령정보센터(law.go.kr)</footer>
+</section>
+
+<section class="card">
+  <div class="top"><span>쟁점</span><span class="page">2 / 5</span></div>
+  <main>
+    <p class="lead">전화를 받지 않아<br>벨소리나 <mark>부재중 표시</mark>만 남았습니다.</p>
+    <p class="lead" style="margin-top:50px">그래도 상대방에게<br>무언가를 <mark>보낸 것</mark>일까요?</p>
+  </main>
+  <footer>관련 판결: 2022도12037, 2024도7832<br>원문 출처: 국가법령정보센터(law.go.kr)</footer>
+</section>
+
+<section class="card">
+  <div class="top"><span>판례 A · 스토킹행위</span><span class="page">3 / 5</span></div>
+  <main>
+    <div class="case">대법원 2023. 5. 18. 선고 2022도12037</div>
+    <p class="lead">벨소리나 부재중 표시로 불안감·공포심을 일으켰다면, <mark>통화가 없어도 스토킹행위</mark>입니다.</p>
+    <p class="sub">무죄로 본 원심은 파기환송됐습니다.</p>
+  </main>
+  <footer>원문 출처: 국가법령정보센터<br>https://www.law.go.kr/LSW/precInfoP.do?precSeq=234933</footer>
+</section>
+
+<section class="card">
+  <div class="top"><span>판례 B · 잠정조치 위반</span><span class="page">4 / 5</span></div>
+  <main>
+    <div class="case">대법원 2024. 9. 27. 선고 2024도7832</div>
+    <p class="lead">송신이 금지된 상태에서 전화를 걸어 부재중·수신차단 표시가 남았다면, <mark>잠정조치 위반</mark>입니다.</p>
+    <p class="sub">이 부분을 무죄로 본 원심은 파기환송됐습니다.</p>
+  </main>
+  <footer>원문 출처: 국가법령정보센터<br>https://www.law.go.kr/LSW/precInfoP.do?precSeq=241631</footer>
+</section>
+
+<section class="card dark">
+  <div class="top"><span>핵심 비교</span><span class="page">5 / 5</span></div>
+  <main>
+    <div class="row"><b>공통점</b><p>통화가 연결되지 않아도<br>책임을 물을 수 있습니다.</p></div>
+    <div class="row"><b>차이점</b><p>A는 <mark>스토킹행위</mark>인지,<br>B는 <mark>법원 명령 위반</mark>인지를 판단했습니다.</p></div>
+  </main>
+  <footer>2022도12037: law.go.kr/LSW/precInfoP.do?precSeq=234933<br>2024도7832: law.go.kr/LSW/precInfoP.do?precSeq=241631<br>2023. 7. 11. 개정 전 법이 적용된 사건입니다.</footer>
+</section>
+
+<script>
+  const n = Number(new URLSearchParams(location.search).get("n"));
+  if (n) {
+    document.body.classList.add("single");
+    document.querySelectorAll(".card")[n - 1].classList.add("on");
+  }
+</script>
+</body>
+</html>

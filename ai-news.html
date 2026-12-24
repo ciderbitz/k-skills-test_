@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인공지능 뉴스 대시보드</title>
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#171a22;--sub:#5c6373;--line:#e2e5ec;--accent:#3b4fd8}
+@media (max-width:600px){main{padding:20px 14px 32px}h1{font-size:23px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.tools input{flex-basis:100%}}
+@media (prefers-color-scheme:dark){:root{--bg:#10121a;--card:#1a1d28;--ink:#eceef4;--sub:#9ca3b4;--line:#2b2f3d;--accent:#93a0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 48px}
+h1{margin:0 0 4px;font-size:28px}
+.sub{color:var(--sub);margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:20px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.stat{padding:12px 14px}.stat b{display:block;font-size:24px}.stat span{color:var(--sub);font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tools input,.tools button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.tools input{flex:1;min-width:200px}
+.tools button{cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:14px}
+.card{padding:18px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+.card[hidden]{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--sub)}
+.tag{color:var(--accent);font-weight:700}.press{font-weight:700;color:var(--ink)}
+h2{margin:0;font-size:17px;line-height:1.45}
+.card p{margin:0;color:var(--sub);flex:1}
+a{color:var(--accent);font-weight:700;text-decoration:none}a:hover{text-decoration:underline}
+footer{margin-top:24px;color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>인공지능 뉴스 대시보드</h1>
+<p class="sub">네이버 뉴스 검색 "인공지능" · 2026-12-22 15:46 KST 조회 · 최신 40건 중 10건 선별</p>
+<section class="stats"><div class="stat"><b>10</b><span>전체 기사</span></div><div class="stat"><b>9</b><span>언론사</span></div><div class="stat"><b>4</b><span>산업·기업</span></div><div class="stat"><b>3</b><span>정책·공공</span></div><div class="stat"><b>1</b><span>경제·시장</span></div><div class="stat"><b>2</b><span>사회·교육</span></div></section>
+<div class="tools">
+<input id="q" type="search" placeholder="제목·언론사·요약 검색" aria-label="기사 검색">
+<button type="button" data-f="전체" aria-pressed="true">전체</button>
+<button type="button" data-f="산업·기업" aria-pressed="false">산업·기업</button>
+<button type="button" data-f="정책·공공" aria-pressed="false">정책·공공</button>
+<button type="button" data-f="경제·시장" aria-pressed="false">경제·시장</button>
+<button type="button" data-f="사회·교육" aria-pressed="false">사회·교육</button>
+</div>
+<section class="grid">
+<article class="card" data-cat="산업·기업">
+<div class="meta"><span class="tag">산업·기업</span><span class="press">머니투데이</span><time datetime="2026-12-22T06:45:00.000Z">2026-12-22 15:45</time></div>
+<h2>&quot;AI가 건 전화, AI가 대신 받는다&quot;…KAT, 에이전트 전용 통신망 구축</h2>
+<p>AI(인공지능) 전화 통신 인프라 스타트업 한국에이아이통신(KAT)이 AI 비서와 AI 고객센터 간 직접 통신을 지원하는 전화망 구축에 나선다고 22일 밝혔다. 지난달 피클과 전략적 파트너십을 체결한 KAT는 자체 통신...</p>
+<a href="https://www.mt.co.kr/future/2026/12/22/2026122210290084622" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="산업·기업">
+<div class="meta"><span class="tag">산업·기업</span><span class="press">이데일리</span><time datetime="2026-12-22T06:45:00.000Z">2026-12-22 15:45</time></div>
+<h2>12시간 뒤 인구 변화 예측…화이트스캔, CES 혁신상</h2>
+<p>공간인공지능 전문기업 화이트스캔은 도시 인공지능(AI) 플랫폼 ‘화이트OS’가 CES 2027 스마트 커뮤니티 부문 혁신상을 받았다고 22일 밝혔다. CES 혁신상은 세계 최대 IT·가전 전시회 CES를 주관하는...</p>
+<a href="https://www.edaily.co.kr/News/Read?newsId=04487046645681144&amp;mediaCodeNo=257&amp;utm_source=naver&amp;utm_medium=referral&amp;utm_campaign=news_syndication&amp;utm_content=original_article" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="산업·기업">
+<div class="meta"><span class="tag">산업·기업</span><span class="press">매일일보</span><time datetime="2026-12-22T06:44:00.000Z">2026-12-22 15:44</time></div>
+<h2>LS일렉트릭, 네이버클라우드와 맞손…DC 운영 고도화</h2>
+<p>매일일보 = 안종열 기자 | LS일렉트릭이 인공지능(AI)을 활용한 데이터센터 냉각설비 운영 효율화에 나선다. LS일렉트릭은 자회사 LS사우타가 네이버클라우드와 AI 기반 냉각설비 운영 기술검증(PoC)을 완료했다고 23일...</p>
+<a href="https://www.m-i.kr/news/articleView.html?idxno=2034192" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="정책·공공">
+<div class="meta"><span class="tag">정책·공공</span><span class="press">더파워</span><time datetime="2026-12-22T06:44:00.000Z">2026-12-22 15:44</time></div>
+<h2>[2027 경제 청사진] 반도체·AI 초격차 굳힌다…7대 미래산업에 4조 투입</h2>
+<p>정부가 반도체와 피지컬 인공지능(AI), AI 데이터센터를 중심으로 첨단산업 육성에 속도를 내고 원자력·핵융합·양자·첨단바이오 등 7대 미래산업에 4조원의 재정을 투입한다. 주력 제조업의 경쟁력을 강화하는...</p>
+<a href="https://www.thepowernews.co.kr/view.php?ud=202612221514273831de3f0aa1be_7" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="사회·교육">
+<div class="meta"><span class="tag">사회·교육</span><span class="press">경북도민일보</span><time datetime="2026-12-22T06:44:00.000Z">2026-12-22 15:44</time></div>
+<h2>국립경국대 AX대학원 출범…197억 투입, 경북 산업·공공 AI 전환 이끈다</h2>
+<p>국립경국대학교가 197억원 규모의 인공지능 전환(AX) 전문인재 양성사업을 본격화하면서 경북의 제조업과 공공서비스 혁신을 뒷받침할 거점으로 나선다. 22일 경북도에 따르면 국립경국대학교는 과학기술정보통신부의...</p>
+<a href="https://www.hidomin.com/news/articleView.html?idxno=734965" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="정책·공공">
+<div class="meta"><span class="tag">정책·공공</span><span class="press">디지털데일리</span><time datetime="2026-12-22T06:43:00.000Z">2026-12-22 15:43</time></div>
+<h2>“AIDC, 건설보다 연산수요가 핵심”…피지컬AI ‘정량평가’ 도입 제안</h2>
+<p>피지컬AI 집중 육성 산업 선정 기준 마련…기존·신규 공장 AX 전략 차별화 “인공지능(AI) 데이터센터(AIDC)를 건설하는 게 목적이 아닙니다. AIDC를 만듦으로써 소위 말하는 ‘토큰 팩토리’를 만드는 것이고 전 세계와...</p>
+<a href="https://www.ddaily.co.kr/page/view/2026122215413188730" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="산업·기업">
+<div class="meta"><span class="tag">산업·기업</span><span class="press">이데일리</span><time datetime="2026-12-22T06:42:00.000Z">2026-12-22 15:42</time></div>
+<h2>“일 대신하는 AI” 피클, 1000억 투자 유치…KT·LG유플도 손잡았다</h2>
+<p>젊은 한국인 창업자들이 만든 개인용 인공지능(AI) 에이전트 ‘피클(Pickle)’이 약 1000억원의 누적 투자를 유치했다. 국내 월간 활성 이용자 수(MAU)가 두 달 만에 100만명으로 늘어난 데 이어 KT와 LG유플러스도 잇따라...</p>
+<a href="https://www.edaily.co.kr/News/Read?newsId=04441126645681144&amp;mediaCodeNo=257&amp;utm_source=naver&amp;utm_medium=referral&amp;utm_campaign=news_syndication&amp;utm_content=original_article" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="정책·공공">
+<div class="meta"><span class="tag">정책·공공</span><span class="press">메트로신문</span><time datetime="2026-12-22T06:42:00.000Z">2026-12-22 15:42</time></div>
+<h2>고용노동부, 취업·기업정보에 AI 입힌다</h2>
+<p>고용노동부가 인공지능(AI)을 활용한 취업 지원과 기업정보 탐색 등 고용노동행정 혁신에 나선다. 관련 분야의 데이터 구성 정보도 국민에게 공개한다. 고용노동부는 지난 18일 서울 중구 페럼타워 페럼홀에서...</p>
+<a href="https://www.metroseoul.co.kr/article/20261222500692" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="경제·시장">
+<div class="meta"><span class="tag">경제·시장</span><span class="press">SBS Biz</span><time datetime="2026-12-22T06:42:00.000Z">2026-12-22 15:42</time></div>
+<h2>美 &#39;중국 반도체 통제&#39; 삼전닉스 털썩…코스피 5100선 후퇴</h2>
+<p>미국 상원에 이어 하원도 첨단 인공지능(AI) 반도체의 대중국 수출통제를 강화하는 법안을 가결한 영향입니다. [앵커] 덩달아 국내 반도체주도 영향을 받은 것이군요? [기자] 네, 동맹국에서 생산한 반도체 장비의...</p>
+<a href="https://biz.sbs.co.kr/article_hub/20000354410?division=NAVER" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+<article class="card" data-cat="사회·교육">
+<div class="meta"><span class="tag">사회·교육</span><span class="press">뉴시스</span><time datetime="2026-12-22T06:42:00.000Z">2026-12-22 15:42</time></div>
+<h2>고령화·기후변화부터 AI 중독까지…미래 건강위험 대응 모색</h2>
+<p>보건복지부와 한국건강증진개발원은 22일 보코 서울 강남에서 &#39;제16차 미래 건강전략 포럼&#39;을 열고 인구구조와 기후변화, 인공지능(AI) 확산 등에 따른 새로운 건강위험을 예방하기 위한 과제를 논의했다. &#39;모두의 건강...</p>
+<a href="https://www.newsis.com/view/NISX20261222_0003919221" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+</article>
+</section>
+<p id="count" aria-live="polite" class="sub"></p>
+<p id="empty" hidden>조건에 맞는 기사가 없습니다.</p>
+<footer>요약은 네이버 검색 API가 제공한 기사 발췌문이며 문장이 중간에 끊길 수 있습니다. 분류는 대시보드 작성 시 임의로 나눈 것입니다. 저장 시점의 결과로, 자동 갱신되지 않습니다.</footer>
+</main>
+<script>
+let f='전체';
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')],btns=[...document.querySelectorAll('[data-f]')];
+function apply(){const k=q.value.trim().toLowerCase();let n=0;
+cards.forEach(c=>{const ok=(f==='전체'||c.dataset.cat===f)&&c.textContent.toLowerCase().includes(k);c.hidden=!ok;n+=ok});
+document.getElementById('empty').hidden=n>0;
+document.getElementById('count').textContent=n+'건 표시 중'}
+q.addEventListener('input',apply);apply();
+btns.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
+</script>
+</body>
+</html>
