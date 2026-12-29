@@ -1,0 +1,15 @@
+.top{padding:44px var(--pad) 64px}.top h1{font-size:clamp(40px,5vw,72px);letter-spacing:.06em;line-height:1.4;margin-top:clamp(48px,9vh,100px)}
+main{padding:0 var(--pad)}
+details.day{margin:0;font-size:15px;color:var(--ivory);border-top:1px solid rgba(194,162,102,.6)}details.day:last-child{border-bottom:1px solid rgba(194,162,102,.6)}
+.day>summary{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:baseline;padding:28px 0}.date{font:300 27px var(--serif);letter-spacing:.05em;color:var(--gold);font-variant-numeric:lining-nums}.topic{font:300 23px/1.6 var(--serif);letter-spacing:.04em}
+section{padding:26px 0 72px}section h2{font-size:30px;letter-spacing:.05em;margin-bottom:34px}
+.day ul{list-style:none}
+.map{display:grid;grid-template-columns:230px 1fr;align-items:center}.root{font:300 27px/1.55 var(--serif);letter-spacing:.04em;padding-right:24px;position:relative}.root:after{content:'';position:absolute;right:0;top:50%;width:26px;height:1px;background:var(--gold)}
+.branches>li{position:relative;display:grid;grid-template-columns:210px 1fr;align-items:baseline;gap:20px;padding:17px 0 17px 46px}.branches>li:before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--gold)}.branches>li:first-child:before{top:35px}.branches>li:last-child:before{bottom:auto;height:35px}.branches>li:after{content:'';position:absolute;left:0;top:35px;width:30px;height:1px;background:var(--gold)}
+h3{font:300 22px/1.6 var(--serif);letter-spacing:.04em}.branches ul{display:flex;flex-wrap:wrap;gap:2px 34px;color:var(--mute)}
+.shot{display:block;max-width:1200px}.shot img{width:100%;height:auto}.hint{margin-top:12px;font-size:14px;color:var(--mute)}
+.learn{max-width:44em;color:var(--mute)}.learn li{padding:13px 0;border-bottom:1px solid rgba(241,234,219,.14)}
+@media (max-width:900px){.branches>li{grid-template-columns:1fr;gap:4px}.map{grid-template-columns:1fr}.root{padding:0 0 18px}.root:after{display:none}.branches>li:first-child:before{top:0}.branches ul{display:block}}
+@media (max-width:640px){.day>summary{grid-template-columns:1fr auto;gap:4px 16px}.topic{grid-column:1;font-size:20px}.day>summary:after{grid-column:2;grid-row:1}.branches>li{padding-left:34px}.branches>li:after{width:20px}}
+.branches ul li,.learn li{padding-left:0}.branches ul li:before,.learn li:before{content:none}
+.learn li{position:static}
