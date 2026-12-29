@@ -1,4 +1,8 @@
 (function(){
+  /* 방 그림이 다 준비되면 한 번에 보여 준다 */
+  var room=document.querySelector('.roomimg'),st=document.getElementById('stage');
+  if(!room.complete){st.classList.add('wait');var show=function(){st.classList.remove('wait')};room.addEventListener('load',show);room.addEventListener('error',show);setTimeout(show,8000)}
+
   /* 창밖의 눈 */
   var c=document.getElementById('snow'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)'),W,H,F=[],on=true,raf=0,last=0;
   function size(){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);var n=Math.round(Math.min(230,W*H/1700));F=[];for(var i=0;i<n;i++){var z=Math.pow(Math.random(),2.2);F.push({x:Math.random()*W,y:Math.random()*H,r:.7+z*3,v:14+z*46,s:Math.random()*6.3,o:.45+z*.5})}draw(0)}
