@@ -17,6 +17,7 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 /* 제목: 그림 속 제목을 지운 자리에 투명하게 만든 로고를 얹는다. --u는 그림의 1픽셀이다 */
 .caption{--u:calc(100cqw/973);position:absolute;z-index:1;left:0;top:0;width:calc(400*var(--u));height:calc(402*var(--u));pointer-events:none}
 .caption>*{position:absolute}
+.brand{position:absolute;z-index:1;left:calc(100cqw*34/973);top:calc(100cqw*6/973);width:calc(100cqw*228/973);height:auto;pointer-events:none}
 .crest{left:calc(12*var(--u));top:calc(160*var(--u));width:calc(372*var(--u));height:auto}
 .caption small{left:calc(47*var(--u));top:calc(388*var(--u));font:400 calc(8*var(--u))/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:.09em;color:#e6ebf7;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 calc(3*var(--u)) rgba(10,20,48,.9)}
 .spot b{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -78,6 +79,7 @@ dialog::backdrop{background:rgba(5,9,20,.84)}dialog video{display:block;width:10
  .label{padding:14px var(--pad) 40px}.label h2{margin:8px 0 2px}.go .btn,.back{padding:0 18px}
 }
 @media (min-width:901px) and (min-height:560px) and (min-aspect-ratio:1/1){.name{font-size:clamp(13px,.98cqw,15.5px)}.menu{font-size:clamp(13.5px,1.1cqw,17px)}.copy p{font-size:clamp(14.5px,1.2cqw,19px)}.cta{font-size:clamp(13.5px,1.1cqw,17px)}}
+@media (max-width:1200px) and (min-aspect-ratio:1/1){.crest{top:calc(174*var(--u));width:calc(350*var(--u))}}
 /* 세로 화면: 메뉴, 제목, 설명, 궤도 순서로 쌓는다. 제목과 궤도는 같은 그림의 두 부분이다 */
 @media (max-aspect-ratio:1/1){
  .stage{--w:min(100vw,calc((100svh - 244px)/1.067))}
@@ -85,8 +87,8 @@ dialog::backdrop{background:rgba(5,9,20,.84)}dialog video{display:block;width:10
  .board{width:100vw;display:flex;flex-direction:column;align-items:center;container-type:normal}
  .menu{position:relative;inset:auto;width:100%;height:auto;padding:0 16px;display:grid;grid-template-columns:auto auto;justify-content:space-around;gap:0 12px;font-size:15.5px;letter-spacing:.05em}.menu>*{min-height:40px}
  
- .caption{--u:calc(var(--w)/340);position:relative;flex:none;width:var(--w);height:auto;aspect-ratio:340/216;background:url(infinity-clean.webp?4) no-repeat,url(infinity-sample.png) no-repeat;background-size:calc(973/340*100%) auto;background-position:calc(36/(973 - 340)*100%) calc(183/(546 - 216)*100%);-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
- .crest{left:0;top:0;width:100%}.caption small{display:none}
+ .caption{--u:calc(var(--w)/340);position:relative;flex:none;width:var(--w);height:auto;aspect-ratio:340/216;background:url(infinity-clean.webp?5) no-repeat,url(infinity-sample.png) no-repeat;background-size:calc(973/340*100%) auto;background-position:calc(36/(973 - 340)*100%) calc(183/(546 - 216)*100%);-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+ .brand{display:none}.crest{left:0;top:0;width:100%}.caption small{display:none}
  .copy{position:relative;inset:auto;width:var(--w);padding:0 14px 12px}
  .copy p{font-size:clamp(13px,min(3.75vw,2.3svh),18px);line-height:1.55}.cta{margin-top:10px;min-height:46px;padding:0 20px;font-size:15px}
  .view{flex:none;width:var(--w);aspect-ratio:561/460;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
