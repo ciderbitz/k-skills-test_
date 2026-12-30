@@ -51,7 +51,7 @@
   window.openRoom=function(id,instead){if(instead){history.replaceState({room:id,deep:deep()},'','#'+id);show(id,false)}else show(id,true)};
   function route(){show(location.hash.slice(1),false)}
   all('[data-room]').forEach(function(b){b.addEventListener('click',function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(b.dataset.room,true)})});
-  all('.piece').forEach(function(a){a.inert=true;a.querySelector('.back').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(this.hash==='#rooms'||this.hash==='#menu')home(this.hash);else back()})});
+  all('.piece').forEach(function(a){a.inert=true;var b=a.querySelector('.back');if(b)b.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(this.hash==='#rooms'||this.hash==='#menu')home(this.hash);else back()})});
   addEventListener('popstate',route);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&open&&!$('dialog[open]'))back()});
 

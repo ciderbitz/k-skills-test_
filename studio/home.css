@@ -39,7 +39,6 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 .menu span{font-family:Cinzel,var(--noel);font-size:max(9.5px,.62em);letter-spacing:.1em;color:#e8d3a2;transform:translateY(-.8em)}
 
 .menu>*{display:flex;gap:.2em;align-items:center;min-height:44px;transition:color .5s}.menu>*:hover{color:#f6dfa8}
-.intro .cta{display:inline-flex;align-items:center;border:1px solid #cdab68;color:#f0e2c2;font:400 clamp(15px,1.2vw,19px)/1.2 var(--deco);letter-spacing:.02em;min-height:52px;padding:0 28px;margin-top:30px;transition:background .5s}.intro .cta:hover{background:rgba(241,234,219,.14)}
 
 
 .piece.intro{grid-template-columns:1fr 1fr;align-items:center;background:linear-gradient(100deg,rgba(10,18,37,.86) 20%,rgba(10,18,37,.35)),url(winter-window-wide.webp) center/cover #0a1225}
@@ -64,8 +63,8 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 
 /* 소개 페이지(Soft Blur In): 흐린 글이 아래에서 떠오르며 또렷해진다 */
 .intro .label h2{background:none;color:inherit}.intro .label h2 span{width:fit-content;background:linear-gradient(160deg,#fff,#cfd6ea 22%,#f7f9ff 38%,#a3aeca 54%,#f1f4fd 68%,#bcc5de 84%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro.open h2 span,.intro.open .label p,.intro.open .cta{animation:soft 1.3s calc(.45s + var(--i,0)*.22s) cubic-bezier(.165,.84,.44,1) backwards}
-.intro h2 span+span{--i:1}.intro .label p{--i:2}.intro .cta{--i:3}
+.intro.open h2 span,.intro.open .label p{animation:soft 1.3s calc(.45s + var(--i,0)*.22s) cubic-bezier(.165,.84,.44,1) backwards}
+.intro h2 span+span{--i:1}.intro .label p{--i:2}
 @keyframes soft{0%{opacity:0;transform:translate3d(0,28px,0);filter:blur(18px)}}
 .intro.open .intro-fairy{animation:haze 1.5s .3s cubic-bezier(.165,.84,.44,1) backwards}.flying .intro-fairy{animation:none!important}
 @keyframes haze{0%{opacity:0;filter:blur(18px)}}
@@ -84,8 +83,15 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 .works .go{position:absolute;z-index:200;right:var(--pad);top:clamp(12px,4svh,40px);margin:0}.halt{min-height:46px;padding:0 12px;font-size:14.5px;letter-spacing:.06em;color:var(--mute)}.halt:hover{color:var(--ivory)}
 html:not(.js) .works .label{position:static}html:not(.js) .works h2,html:not(.js) .works .go{position:static}html:not(.js) .card{display:inline-block;width:240px;margin:0 16px 48px 0;position:relative}html:not(.js) .halt,html:not(.js) .now{display:none}
 /* 눈송이 잡기 */
-.to-play{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0 24px;font:400 clamp(15px,1.15vw,18px)/1.3 var(--noel);color:#ead9b4;border-bottom:1px solid rgba(205,171,104,.55);transition:color .5s}.to-play:hover{color:#fff3d2}
-.intro.open .to-play{animation:soft 1.3s 1.33s cubic-bezier(.165,.84,.44,1) backwards}
+@property --run{syntax:'<angle>';inherits:false;initial-value:0deg}
+.to-play{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:62px;margin-top:34px;padding:0 42px;font:400 clamp(18px,1.45vw,23px)/1.3 var(--deco);letter-spacing:.03em;color:#f3e3bd;border:1px solid rgba(214,178,108,.85);background:linear-gradient(180deg,rgba(236,205,140,.13),rgba(20,32,64,.5));box-shadow:0 0 18px rgba(236,200,122,.26),inset 0 0 18px rgba(236,200,122,.1);transition:color .5s,text-shadow .5s,box-shadow .5s;-webkit-tap-highlight-color:transparent}
+.to-play:before{content:'';position:absolute;inset:-2px;padding:2px;background:conic-gradient(from var(--run),transparent 0 62%,rgba(255,214,120,.55) 76%,#fff4cf 86%,rgba(255,214,120,.55) 93%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .5s;pointer-events:none;filter:drop-shadow(0 0 5px rgba(255,214,120,.95))}
+.to-play:hover,.to-play:focus-visible,.to-play:active{color:#fffaf0;text-shadow:0 0 14px rgba(255,224,150,.75);box-shadow:0 0 30px rgba(245,208,125,.48),inset 0 0 24px rgba(245,208,125,.18)}
+.to-play:hover:before,.to-play:focus-visible:before,.to-play:active:before{opacity:1;animation:run 2.6s linear infinite}@keyframes run{to{--run:360deg}}
+.to-play i{position:absolute;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff6dc%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%202v20M3.300%207l17.400%2010M20.700%207%203.300%2017M9.500%203.800%2012%206l2.500-2.200M9.500%2020.200%2012%2018l2.500%202.200M3.700%2010.200%206.800%209%206.300%205.700M20.300%2013.800%2017.200%2015l.5%203.300M20.300%2010.200%2017.200%209l.5-3.300M3.700%2013.800%206.800%2015l-.5%203.300%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px #ffe3a0);opacity:.25;pointer-events:none;animation:wink 3.6s ease-in-out infinite}
+.to-play i:nth-of-type(1){left:14px;top:11px}.to-play i:nth-of-type(2){right:16px;bottom:10px;width:18px;height:18px;animation-delay:.9s}.to-play i:nth-of-type(3){right:-7px;top:-8px;animation-delay:1.8s}.to-play i:nth-of-type(4){left:24%;bottom:-8px;width:12px;height:12px;animation-delay:2.7s}
+@keyframes wink{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.1) rotate(60deg)}}
+.intro.open .to-play{animation:soft 1.3s .95s cubic-bezier(.165,.84,.44,1) backwards}
 .menu.gold>*,.menu.gold>* span{animation:gild 1.5s calc(var(--g,0)*.16s) ease-in-out 2}.menu>:nth-child(2){--g:1}.menu>:nth-child(3){--g:2}.menu>:nth-child(4){--g:3}
 @keyframes gild{45%,60%{color:#ffd978;text-shadow:0 0 6px rgba(120,76,10,.9),0 0 16px rgba(255,205,95,.95),0 0 34px rgba(255,190,70,.75)}}
 .piece.play{display:block;background:radial-gradient(ellipse at 50% 55%,rgba(10,18,37,.3),rgba(10,18,37,.8) 85%),url(winter-window-wide.webp) center/cover #0a1225}
@@ -172,7 +178,7 @@ dialog::backdrop{background:rgba(5,9,20,.84)}dialog video{display:block;width:10
  .foot{display:flex;align-items:center;gap:14px;width:var(--w);height:100px;padding:0 14px}
  .pixie,.vol{position:relative;inset:auto}.pixie{width:80px;flex:none}.vol{transform:none;font-size:clamp(11px,3.4vw,18px)}
  .piece.intro{grid-template-columns:1fr;background:linear-gradient(rgba(10,18,37,.3),rgba(10,18,37,.55) 50%,rgba(10,18,37,.93) 72%),url(winter-window-tall.webp) center/cover #0a1225;grid-template-rows:minmax(0,1fr) auto}.intro .label{order:0;padding:0 var(--pad) max(48px,9svh)}.intro-fairy{height:100%;max-height:52svh;align-self:end}.intro .label h2{font-size:min(5.7vw,3.6svh,40px);letter-spacing:.02em}
- .to-play{display:flex;width:fit-content;margin:8px 0 0}.tally{flex-wrap:wrap;gap:2px 10px;font-size:17px}.tray{gap:3px}.tray svg{width:16px;height:16px}.piece.play,.piece.secret{background:linear-gradient(rgba(10,18,37,.45),rgba(10,18,37,.8)),url(winter-window-tall.webp) center/cover #0a1225}.tally{left:var(--pad);right:auto;top:calc(clamp(14px,4svh,40px) + 74px)}.gifts{grid-template-columns:1fr 1fr;gap:12px 16px}.fold>div{grid-template-columns:1fr;gap:0}.ways .btn{padding:0 18px}
+ .to-play{display:flex;width:100%;max-width:420px;min-height:64px;margin-top:26px;padding:0 20px;font-size:19px}.tally{flex-wrap:wrap;gap:2px 10px;font-size:17px}.tray{gap:3px}.tray svg{width:16px;height:16px}.piece.play,.piece.secret{background:linear-gradient(rgba(10,18,37,.45),rgba(10,18,37,.8)),url(winter-window-tall.webp) center/cover #0a1225}.tally{left:var(--pad);right:auto;top:calc(clamp(14px,4svh,40px) + 74px)}.gifts{grid-template-columns:1fr 1fr;gap:12px 16px}.fold>div{grid-template-columns:1fr;gap:0}.ways .btn{padding:0 18px}
  .piece.works{background:linear-gradient(rgba(10,18,37,.5),rgba(10,18,37,.86) 74%),url(winter-window-tall.webp) center/cover #0a1225}.now{top:76svh;width:calc(100vw - 48px)}.works .go{top:auto;bottom:max(20px,3svh);right:0;left:0;justify-content:center}
  .view{flex:none;width:var(--w);aspect-ratio:561/460;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
  .scene{width:calc(var(--w)*973/561);margin:calc(var(--w)*-60/561) 0 0 calc(var(--w)*-385/561)}
