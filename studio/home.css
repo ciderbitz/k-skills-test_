@@ -84,7 +84,7 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 .works .go{position:absolute;z-index:200;right:var(--pad);top:clamp(12px,4svh,40px);margin:0}.halt{min-height:46px;padding:0 12px;font-size:14.5px;letter-spacing:.06em;color:var(--mute)}.halt:hover{color:var(--ivory)}
 html:not(.js) .works .label{position:static}html:not(.js) .works h2,html:not(.js) .works .go{position:static}html:not(.js) .card{display:inline-block;width:240px;margin:0 16px 48px 0;position:relative}html:not(.js) .halt,html:not(.js) .now{display:none}
 /* 주소가 #rooms여도 그림이 밀리지 않게 한다 */
-.stage,.view{overflow:clip!important}.view{display:flow-root}.scene:focus{outline:0}
+.stage,.view{overflow:clip!important}.view{display:flow-root;min-height:0}.scene:focus{outline:0}
 .glow .spot i{animation:call 1.5s ease-in-out}
 @keyframes call{40%{opacity:1}}
 .btn{display:inline-flex;align-items:center;min-height:44px;font-size:14px;letter-spacing:.06em}
