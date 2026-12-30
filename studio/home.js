@@ -15,6 +15,10 @@
   }
   spots.forEach(function(o){o.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();choose(o)})});
 
+  /* 안내 버튼과 작업실 메뉴: 구슬 여덟 개를 차례로 반짝여 누를 곳을 알려 준다 */
+  var calm=0;
+  all('[data-glow]').forEach(function(b){b.addEventListener('click',function(){clearTimeout(calm);scene.classList.remove('glow');scene.offsetWidth;spots.forEach(function(o,i){o.querySelector('i').style.animationDelay=i*.14+'s'});scene.classList.add('glow');calm=setTimeout(function(){scene.classList.remove('glow')},2900)})});
+
   /* 상세 화면: 주소의 #이름으로도 바로 열리고, 뒤로 가기로 닫힌다 */
   function show(id,push){
     var a=id&&document.getElementById(id);if(a&&!a.classList.contains('piece'))a=null;

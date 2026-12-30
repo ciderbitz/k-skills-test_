@@ -10,13 +10,27 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 /* 첫 화면: 완성된 그림(973×546)을 자르지 않고 놓고, 남는 자리는 같은 그림을 흐려 채운다 */
 .stage{position:relative;height:100vh;height:100svh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .haze{position:absolute;inset:-60px;z-index:-1;background:url(infinity-sample.png) center/cover;filter:blur(26px)}
-.scene{position:relative;width:min(100vw,calc(100svh*973/546));aspect-ratio:973/546}
+.board{position:relative;width:min(100vw,calc(100svh*973/546));container-type:inline-size}
+.scene{position:relative;width:100%;aspect-ratio:973/546}
 .scene h1,.scene h1 img{width:100%;height:100%}.scene h1 img{clip-path:inset(0 0 0 .42% round 4%/7.2%);-webkit-mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
 .caption{display:none}
-.spot b,.menu{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.spot b{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .spot i{position:absolute;width:7.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(90deg,transparent 8%,rgba(255,255,255,.95) 50%,transparent 92%) center/100% 1px no-repeat,linear-gradient(transparent 8%,rgba(255,255,255,.95) 50%,transparent 92%) center/1px 100% no-repeat,radial-gradient(circle,rgba(255,240,205,.6),transparent 52%)}
 .spot:hover i,.spot:focus-visible i,.spot.sel i{opacity:1}
 .spot:focus-visible{outline:0}.spot:focus-visible b:first-child{outline:1px solid #f3ddab;border-radius:50%}
+/* 그림 속 작은 글자는 옅은 막으로 흐리고, 읽기 좋은 크기의 글자를 얹는다 */
+.veils b{position:absolute;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);background:rgba(26,42,80,.06);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 22%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 22%,#000 80%,transparent);mask-composite:intersect}
+.name{position:absolute;left:var(--x);top:var(--y);transform:translate(var(--t),-50%);white-space:nowrap;cursor:pointer;font:400 clamp(12px,1.6cqw,17.5px)/1.3 var(--serif);letter-spacing:.03em;color:#fffaf0;text-shadow:0 0 3px rgba(8,16,40,.95),0 0 8px rgba(8,16,40,.85),0 0 16px rgba(8,16,40,.6);padding:4px 0}
+.spot:hover .name,.spot:focus-visible .name,.spot.sel .name{color:#f6dfa8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.menu{position:absolute;z-index:2;top:1.7cqw;right:0;display:flex;gap:clamp(12px,2.5cqw,38px);align-items:center;height:max(2.9cqw,30px);padding:0 3cqw 0 6cqw;font:300 clamp(12px,1.8cqw,19px)/1.2 var(--serif);letter-spacing:.1em;white-space:nowrap;text-shadow:0 0 6px rgba(8,16,40,.8)}
+.menu:before{content:'';position:absolute;inset:-4px 0;z-index:-1;background:rgba(16,29,62,.46);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
+.menu>*{display:flex;gap:.45em;align-items:center;min-height:44px;transition:color .5s}.menu>*:hover{color:#f6dfa8}
+.copy{position:absolute;z-index:2;left:4.6cqw;top:41.2cqw}
+.copy:before{content:'';position:absolute;z-index:-1;left:-1.6cqw;right:-2.6cqw;top:-.6cqw;bottom:-1.2cqw;min-height:14.4cqw;background:rgba(18,32,66,.34);-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 82%,transparent),linear-gradient(transparent,#000 7%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 82%,transparent),linear-gradient(transparent,#000 7%,#000 94%,transparent);mask-composite:intersect}
+.copy p{font-size:clamp(13px,1.95cqw,20px);line-height:1.65;letter-spacing:.02em;text-shadow:0 0 8px rgba(8,16,40,.7)}
+.cta{margin-top:clamp(8px,1.3cqw,20px);min-height:clamp(40px,3.9cqw,56px);padding:0 clamp(16px,2.2cqw,32px);border:1px solid #d3b271;font:400 clamp(13px,1.85cqw,19px)/1.2 var(--serif);letter-spacing:.05em;color:var(--ivory);transition:background .5s}.cta:hover{background:rgba(241,234,219,.14)}
+.glow .spot i{animation:call 1.5s ease-in-out}
+@keyframes call{40%{opacity:1}}
 .btn{display:inline-flex;align-items:center;min-height:44px;font-size:14px;letter-spacing:.06em}
 
 /* 눈송이 요정: 작업을 눌렀을 때만 나타난다 */
@@ -56,13 +70,23 @@ dialog::backdrop{background:rgba(5,9,20,.84)}dialog video{display:block;width:10
  .piece{grid-template-columns:1fr;grid-template-rows:36svh minmax(0,1fr)}.frame:after{background:linear-gradient(transparent 60%,var(--navy) 98%)}
  .label{padding:14px var(--pad) 40px}.label h2{margin:8px 0 2px}.go .btn,.back{padding:0 18px}
 }
-/* 세로 화면: 같은 그림에서 제목 부분과 궤도 부분을 위아래로 나눠 보여 준다 */
+/* 세로 화면: 메뉴, 제목, 설명, 궤도 순서로 쌓는다. 제목과 궤도는 같은 그림의 두 부분이다 */
 @media (max-aspect-ratio:1/1){
- .stage{--w:min(100vw,69svh);justify-content:flex-start;padding-top:calc((100svh - var(--w)*1.409)*.3)}
+ .stage{--w:min(100vw,calc((100svh - 244px)/1.067))}
  .haze{filter:blur(26px) brightness(.72)}
- .caption{display:block;flex:none;width:var(--w);aspect-ratio:340/148;background:url(infinity-sample.png) no-repeat;background-size:calc(973/340*100%) auto;background-position:calc(36/(973 - 340)*100%) calc(308/(546 - 148)*100%);-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 94%,transparent)}
- .view{flex:none;width:var(--w);aspect-ratio:561/546;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
- .scene{width:calc(var(--w)*973/561);margin-left:calc(var(--w)*-385/561)}
+ .board{width:100vw;display:flex;flex-direction:column;align-items:center;container-type:normal}
+ .menu{position:relative;inset:auto;width:100%;height:auto;padding:0 16px;display:grid;grid-template-columns:auto auto;justify-content:space-around;gap:0 12px;font-size:18px;letter-spacing:.05em}.menu>*{min-height:40px}
+ .menu:before{inset:0;-webkit-mask-image:none;mask-image:none}
+ .caption{display:block;flex:none;width:var(--w);aspect-ratio:340/84;background:url(infinity-sample.png) no-repeat;background-size:calc(973/340*100%) auto;background-position:calc(36/(973 - 340)*100%) calc(315/(546 - 84)*100%);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+ .copy{position:relative;inset:auto;width:var(--w);padding:0 14px 12px}.copy:before{display:none}
+ .copy p{font-size:clamp(14px,min(4.3vw,2.6svh),20px);line-height:1.55}.cta{margin-top:10px;min-height:46px;padding:0 22px;font-size:17px}
+ .view{flex:none;width:var(--w);aspect-ratio:561/460;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
+ .scene{width:calc(var(--w)*973/561);margin:calc(var(--w)*-60/561) 0 0 calc(var(--w)*-385/561)}
+ .name{left:var(--mx);top:var(--my);transform:translate(var(--mt),-50%);font-size:16px;letter-spacing:0;padding:2px 0}
+ .spot[data-id=cinema] .name:after{content:'';position:absolute;left:46%;top:100%;width:1px;height:calc(var(--w)*.075);background:rgba(222,190,124,.8)}
 }
+@media (min-height:780px) and (max-aspect-ratio:1/1){.view{aspect-ratio:561/478}.scene{margin-top:calc(var(--w)*-42/561)}}
+@media (max-width:350px) and (max-aspect-ratio:1/1){.name{font-size:14px}.menu{font-size:16px}}
+@media (min-width:760px) and (max-aspect-ratio:1/1){.menu{grid-template-columns:repeat(4,auto)}.name{font-size:18px}}
 html:not(.js) .label{overflow:visible}html:not(.js) #about{display:block;position:static}html:not(.js) .close{display:none}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.orb.first i:after{opacity:.8}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.glow .spot i{opacity:1}.orb.first i:after{opacity:.8}}
