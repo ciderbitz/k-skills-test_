@@ -47,6 +47,7 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 .intro .label h2{font-size:clamp(25px,3vw,46px);line-height:1.5}.intro h2 span{display:block}
 .intro .label p{margin-top:18px;font:400 clamp(16px,1.3vw,20px)/1.7 var(--noel);color:#ead9b4}
 .intro-fairy{justify-self:center;width:auto;height:min(76svh,56vw);max-width:90%;object-fit:contain;transform:scaleX(-1);filter:drop-shadow(0 0 26px rgba(200,224,255,.4))}
+.fairy-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}.intro .label{position:relative;z-index:1}.flying .fairy-sky{visibility:visible}.flying .intro-fairy{opacity:0}
 .glow .spot i{animation:call 1.5s ease-in-out}
 @keyframes call{40%{opacity:1}}
 .btn{display:inline-flex;align-items:center;min-height:44px;font-size:14px;letter-spacing:.06em}
