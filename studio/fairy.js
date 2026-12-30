@@ -62,7 +62,7 @@
   function sleep(){raf=0;T=0;rate=0;bits=[];room.classList.remove('flying');cv.dataset.pose='rest'}
   function draw(now){
     if(!room.classList.contains('open'))return sleep();
-    var dt=Math.min(.05,(now-last)/1000),calm=still.matches;last=now;clock+=dt;
+    var dt=Math.min(.12,(now-last)/1000),calm=still.matches;last=now;clock+=dt;
     rate+=((near?1:-.9)-rate)*Math.min(1,dt*5);T=Math.min(END,Math.max(0,T+rate*dt));
     if(T===0&&!near&&!bits.length)return sleep();
     var p=ease(0,2.3,T)*3,i=Math.min(2,Math.floor(p)),t=p-i,smile=ease(2.1,2.9,T),fly=ease(3.4,END,T),front=ease(2.4,3,p),live=ease(0,.6,T);
