@@ -39,16 +39,19 @@
     var a=id&&document.getElementById(id);if(a&&!a.classList.contains('piece'))a=null;
     if(open&&open!==a)open.classList.remove('open');
     var before=open;open=a;stage.inert=!!a;
-    if(a){a.classList.add('open');a.inert=false;a.querySelector('.label').scrollTop=0;if(push)history.pushState({room:id,deep:deep()+1},'','#'+id);var c=before&&before!==a&&a.querySelector('[data-room="'+before.id+'"]');var f=c||a.querySelector('h2');f.focus({preventScroll:true});setTimeout(function(){if(open===a&&document.activeElement===document.body)f.focus({preventScroll:true})},60)}
+    if(a){a.classList.add('open');a.inert=false;a.querySelector('.label').scrollTop=0;if(push)history.pushState({room:id,deep:deep()+1},'','#'+id);var c=before&&before!==a&&id!=='secret'&&a.querySelector('[data-room="'+before.id+'"]');var f=c||a.querySelector('h2');f.focus({preventScroll:true});setTimeout(function(){if(open===a&&document.activeElement===document.body)f.focus({preventScroll:true})},60)}
     else if(before){before.inert=true;rest();var o=spots.filter(function(x){return x.dataset.id===before.id})[0]||$('.menu [data-room="'+before.id+'"]')||pixie;o.focus({preventScroll:true})}
   }
   function deep(){return history.state&&history.state.deep||0}
   function back(){if(deep())history.back();else{history.replaceState(null,'',location.pathname+location.search);show(null)}}
   /* 소개 페이지의 버튼: 지나온 길과 상관없이 첫 화면의 궤도(#rooms)로 곧장 간다 */
-  function rooms(){history.pushState({deep:deep()+1},'','#rooms');show(null);scene.focus({preventScroll:true})}
+  function home(hash){history.pushState({deep:deep()+1},'',hash);show(null);if(hash==='#menu'){$('.menu>*').focus({preventScroll:true});setTimeout(gold,500)}else scene.focus({preventScroll:true})}
+  /* 상단 작업 메뉴를 잠깐 금빛으로 */
+  var dim=0;function gold(){var m=$('.menu');clearTimeout(dim);m.classList.remove('gold');m.offsetWidth;m.classList.add('gold');dim=setTimeout(function(){m.classList.remove('gold')},3400)}
+  window.openRoom=function(id,instead){if(instead){history.replaceState({room:id,deep:deep()},'','#'+id);show(id,false)}else show(id,true)};
   function route(){show(location.hash.slice(1),false)}
   all('[data-room]').forEach(function(b){b.addEventListener('click',function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(b.dataset.room,true)})});
-  all('.piece').forEach(function(a){a.inert=true;a.querySelector('.back').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(this.hash==='#rooms')rooms();else back()})});
+  all('.piece').forEach(function(a){a.inert=true;a.querySelector('.back').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(this.hash==='#rooms'||this.hash==='#menu')home(this.hash);else back()})});
   addEventListener('popstate',route);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&open&&!$('dialog[open]'))back()});
 
