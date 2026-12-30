@@ -1,4 +1,4 @@
-:root{--navy:#0a1225;--ivory:#f1eadb;--gold:#c2a266;--sky:#cfdcea;--mute:rgba(222,230,240,.86);--serif:'Cormorant Garamond','Noto Serif KR','Batang',serif;--sans:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--pad:clamp(24px,4.4vw,76px);--slow:1.8s cubic-bezier(.4,0,.2,1)}
+:root{--navy:#0a1225;--ivory:#f1eadb;--gold:#c2a266;--sky:#cfdcea;--mute:rgba(222,230,240,.86);--serif:'Cormorant Garamond','Noto Serif KR','Batang',serif;--deco:'Diphylleia','Gowun Batang','Batang',serif;--sans:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--pad:clamp(24px,4.4vw,76px);--slow:1.8s cubic-bezier(.4,0,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--navy);-webkit-text-size-adjust:100%}
 body{font:300 15px/1.85 var(--sans);letter-spacing:.02em;color:var(--ivory);background:var(--navy);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
@@ -13,7 +13,9 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 .board{position:relative;width:min(100vw,calc(100svh*973/546));container-type:inline-size}
 .scene{position:relative;width:100%;aspect-ratio:973/546}
 .scene h1,.scene h1 img{width:100%;height:100%}.scene h1 img{clip-path:inset(0 0 0 .42% round 4%/7.2%);-webkit-mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
-.caption{display:none}
+/* 제목: 그림 속 제목 자리에 같은 크기의 장식 글꼴을 얹는다. --u는 그림의 1픽셀이다 */
+.caption{--u:calc(100cqw/973);position:absolute;z-index:1;left:calc(36*var(--u));top:calc(315*var(--u));width:calc(340*var(--u));height:calc(84*var(--u));pointer-events:none}
+.caption span{position:absolute;left:calc(9*var(--u));top:calc(46.6*var(--u));transform:translateY(-50%);white-space:nowrap;font:400 calc(41.6*var(--u))/1 var(--deco);letter-spacing:0;color:#f3e9d6;text-shadow:0 0 calc(5*var(--u)) rgba(10,20,48,.45)}
 .spot b{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .spot i{position:absolute;width:7.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(90deg,transparent 8%,rgba(255,255,255,.95) 50%,transparent 92%) center/100% 1px no-repeat,linear-gradient(transparent 8%,rgba(255,255,255,.95) 50%,transparent 92%) center/1px 100% no-repeat,radial-gradient(circle,rgba(255,240,205,.6),transparent 52%)}
 .spot:hover i,.spot:focus-visible i,.spot.sel i{opacity:1}
@@ -30,7 +32,7 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 .copy{position:absolute;z-index:2;left:4.8cqw;top:41.8cqw;font-family:var(--noel);color:var(--beige)}
 
 .copy p{font-size:clamp(12px,1.2cqw,19px);font-weight:400;line-height:1.8;letter-spacing:.04em;text-shadow:0 0 8px rgba(8,16,40,.7)}
-.cta{margin-top:clamp(8px,1.4cqw,22px);min-height:clamp(36px,3.1cqw,50px);padding:0 clamp(16px,1.9cqw,30px);border:1px solid #cdab68;background:transparent;font:400 clamp(12px,1.1cqw,17px)/1.2 var(--noel);letter-spacing:.06em;color:#f0e2c2;transition:background .5s}.cta:hover{background:rgba(241,234,219,.14)}
+.cta{margin-top:clamp(8px,1.4cqw,22px);min-height:clamp(36px,3.1cqw,50px);padding:0 clamp(16px,1.9cqw,30px);border:1px solid #cdab68;background:transparent;font:400 clamp(12px,1.1cqw,17px)/1.2 var(--deco);letter-spacing:.02em;color:#f0e2c2;transition:background .5s}.cta:hover{background:rgba(241,234,219,.14)}
 .glow .spot i{animation:call 1.5s ease-in-out}
 @keyframes call{40%{opacity:1}}
 .btn{display:inline-flex;align-items:center;min-height:44px;font-size:14px;letter-spacing:.06em}
@@ -51,7 +53,7 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 .frame:after{content:'';position:absolute;inset:0 -1px -1px 0;background:linear-gradient(to right,transparent 72%,var(--navy) 99%)}
 .label{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(40px,11svh,120px) var(--pad) 48px clamp(20px,2.4vw,44px);scrollbar-width:thin;scrollbar-color:rgba(194,162,102,.5) transparent}
 .no{font-variant-numeric:lining-nums;font-size:22px;line-height:1;color:var(--gold)}
-.label h2{font-size:clamp(32px,3.2vw,50px);font-weight:200;line-height:1.4;letter-spacing:.05em;margin:14px 0 4px}
+.label h2{font-family:var(--deco);font-size:clamp(32px,3.2vw,50px);font-weight:400;line-height:1.4;letter-spacing:.05em;margin:14px 0 4px}
 .work{font-size:18px;line-height:1.7}.desc{margin-top:16px;color:var(--mute)}
 dl{margin-top:20px;padding-top:18px;border-top:1px solid rgba(194,162,102,.5);font-size:14px;color:var(--mute)}dl div{display:grid;grid-template-columns:52px 1fr}dt{color:var(--gold)}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -80,7 +82,7 @@ dialog::backdrop{background:rgba(5,9,20,.84)}dialog video{display:block;width:10
  .board{width:100vw;display:flex;flex-direction:column;align-items:center;container-type:normal}
  .menu{position:relative;inset:auto;width:100%;height:auto;padding:0 16px;display:grid;grid-template-columns:auto auto;justify-content:space-around;gap:0 12px;font-size:15.5px;letter-spacing:.05em}.menu>*{min-height:40px}
  
- .caption{display:block;flex:none;width:var(--w);aspect-ratio:340/84;background:url(infinity-sample.png) no-repeat;background-size:calc(973/340*100%) auto;background-position:calc(36/(973 - 340)*100%) calc(315/(546 - 84)*100%);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+ .caption{--u:calc(var(--w)/340);position:relative;inset:auto;flex:none;width:var(--w);height:auto;aspect-ratio:340/84;background:url(infinity-clean.webp?2) no-repeat,url(infinity-sample.png) no-repeat;background-size:calc(973/340*100%) auto;background-position:calc(36/(973 - 340)*100%) calc(315/(546 - 84)*100%);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
  .copy{position:relative;inset:auto;width:var(--w);padding:0 14px 12px}
  .copy p{font-size:clamp(13px,min(3.75vw,2.3svh),18px);line-height:1.55}.cta{margin-top:10px;min-height:46px;padding:0 20px;font-size:15px}
  .view{flex:none;width:var(--w);aspect-ratio:561/460;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
