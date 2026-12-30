@@ -12,31 +12,50 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a1225'/%3E%3Cpath d='M8 22h16' stroke='%23c2a266'/%3E%3Cpath d='M12 8v10M20 8l-8 6 8 4' fill='none' stroke='%23f1eadb'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+KR:wght@300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+KR:wght@200;300&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preload" as="image" href="studio/winter-window-wide.webp" media="(min-aspect-ratio:4/5)">
-<link rel="preload" as="image" href="studio/winter-window-tall.webp" media="(max-aspect-ratio:4/5)">
-<link rel="stylesheet" href="studio/studio.css?4">
+<link rel="preload" as="image" href="studio/bg-window.webp" media="(min-width:901px)">
+<link rel="preload" as="image" href="studio/bg-windowtall.webp" media="(max-width:900px)">
+<link rel="preload" as="image" href="studio/duke-scene.webp">
+<link rel="stylesheet" href="studio/home.css?1">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
-<header class="hero" id="top">
- <div class="photo"><picture><source media="(max-aspect-ratio:4/5)" srcset="studio/winter-window-tall.webp" width="960" height="1832"><img src="studio/winter-window-wide.webp" width="2400" height="1500" alt="눈 덮인 창가에 매달린 크리스탈 눈송이 장식이 겨울 햇빛에 반짝인다"></picture></div>
+<div class="stage" id="top">
+ <div class="sky" aria-hidden="true"><div class="bg window on"></div></div>
+ <div class="duke" role="img" aria-label="눈 내리는 성 앞에 선 북부대공. 남색 왕실 코트에 작은 루비 문장 브로치를 달았다"></div>
+ <div class="veil" aria-hidden="true"></div>
  <canvas id="snow" aria-hidden="true"></canvas>
- <div class="title"><h1>켠의 겨울 작업실</h1><p>이야기를 데이터로, <span>데이터를 영상으로 만드는 중</span></p></div>
-</header>
+ <header class="title"><h1>켠의 겨울 작업실</h1><p>이야기를 데이터로, 데이터를 영상으로 만드는 중. <span>궁금한 작업을 눌러보세요.</span></p></header>
+ <nav class="orbit" id="rooms" aria-label="작업 고르기">
+  <svg class="path" aria-hidden="true"><defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#c2a266"/><stop offset=".5" stop-color="#f1e2bd"/><stop offset="1" stop-color="#c2a266"/></linearGradient><radialGradient id="gap" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="hollow" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><circle id="gapc" fill="url(#gap)"/></mask></defs><g mask="url(#hollow)"><path id="loop" fill="none" stroke="url(#gold)"/></g><path id="thread" fill="none" stroke="#d9bd84"/></svg>
+  <!-- 엔딩 자리: 수업이 끝나면 이 교차점에 장면을 넣는다. 지금은 비워 둔다. -->
+  <div id="ending-slot" data-slot="ending" hidden></div>
+  <ol>
+   <li><a class="orb" href="#atelier" data-id="atelier"><i style="background-image:url(studio/orb-atelier.webp)"></i><span>향수 아틀리에</span></a></li>
+   <li><a class="orb" href="#cinema" data-id="cinema"><i style="background-image:url(studio/orb-cinema.webp)"></i><span>크리스마스 영화관</span></a></li>
+   <li><a class="orb" href="#data" data-id="data"><i style="background-image:url(studio/orb-data.webp)"></i><span>데이터 방</span></a></li>
+   <li><a class="orb" href="#law" data-id="law"><i style="background-image:url(studio/orb-law.webp)"></i><span>법령 서재</span></a></li>
+   <li><a class="orb" href="#map" data-id="map"><i style="background-image:url(studio/orb-map.webp)"></i><span>지도 창가</span></a></li>
+   <li><a class="orb" href="#weather" data-id="weather"><i style="background-image:url(studio/orb-weather.webp)"></i><span>날씨 릴스</span></a></li>
+   <li><a class="orb" href="#town" data-id="town"><i style="background-image:url(studio/orb-town.webp)"></i><span>동네 지도</span></a></li>
+   <li><a class="orb" href="#yard" data-id="yard"><i style="background-image:url(studio/orb-yard.webp)"></i><span>눈 오는 마당</span></a></li>
+  </ol>
+  <div class="fairy" id="fairy" aria-hidden="true"><svg viewBox="0 0 64 72"><defs><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#bfe0f7" stop-opacity=".4"/><stop offset="1" stop-color="#e3d2ff" stop-opacity=".22"/></linearGradient><linearGradient id="gown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bcd8ef" stop-opacity=".1"/></linearGradient></defs><g class="wings" fill="url(#wing)" stroke="#eef7ff" stroke-width=".5" stroke-linejoin="round"><g class="wl"><path d="M31 27 22 9 9 2l1 15 8 9Z"/><path d="M31 28 17 31 7 43l12 1 10-9Z"/><path d="M31 27 9 2M31 27 10 17M31 28 7 43" stroke-width=".35"/></g><g class="wr"><path d="M33 27 42 9 55 2l-1 15-8 9Z"/><path d="M33 28 47 31 57 43l-12 1-10-9Z"/><path d="M33 27 55 2M33 27 54 17M33 28 57 43" stroke-width=".35"/></g></g><path d="M32 23c-2 0-2.600 3-2.200 6C29 38 25 50 27 62c2-3 3 4 6 7 0-5 4-3 5-8 0-11-3-23-3.800-32 .4-3-.2-6-2.200-6Z" fill="url(#gown)"/><path d="M30.500 26 24 34M33.500 26 41 31" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><circle cx="32" cy="18.800" r="2.900" fill="#fff"/><path d="M29 18c0-5 6-5 6 0 1 4-1 6 1 9-4-1-3-5-4-8-1 0-2 0-3-1Z" fill="#d8e6f4"/></svg></div>
+  <div class="note" id="note" aria-live="polite"><p class="note-work"></p><p class="note-desc"></p><button type="button" class="btn" id="open">자세히 보기</button></div>
+ </nav>
+ <div class="corner"><a href="class-log/">수업 기록</a><button type="button" id="about-open">안내</button></div>
+</div>
 <main>
- <nav class="index" id="rooms" aria-labelledby="ix"><h2 id="ix">작업실 둘러보기</h2><ol><li><a href="#atelier"><span class="n">01</span><span class="t">향수 아틀리에</span><span class="w">AUBÉPINE 오베핀 광고영상</span></a></li><li><a href="#cinema"><span class="n">02</span><span class="t">크리스마스 영화관</span><span class="w">누구와 볼지 고르면 찾아 주는 영화</span></a></li><li><a href="#data"><span class="n">03</span><span class="t">데이터 방</span><span class="w">포근한 주가 뜨개방</span></a></li><li><a href="#law"><span class="n">04</span><span class="t">법령 서재</span><span class="w">법령검토 대시보드와 판례 카드뉴스</span></a></li><li><a href="#map"><span class="n">05</span><span class="t">지도 창가</span><span class="w">강남역에서 반포한강공원까지</span></a></li><li><a href="#weather"><span class="n">06</span><span class="t">날씨 릴스</span><span class="w">서울 날씨 세로 영상</span></a></li><li><a href="#town"><span class="n">07</span><span class="t">동네 지도</span><span class="w">관악구 경매 지도, 여의도역 카페 지도</span></a></li><li><a href="#yard"><span class="n">08</span><span class="t">눈 오는 마당</span><span class="w">눈이 옵니다</span></a></li></ol></nav>
- 
 <article class="piece" id="atelier" aria-labelledby="atelier-t">
- <a class="frame" href="media/aubepine.mp4" data-video="media/aubepine.mp4" data-title="AUBÉPINE 오베핀 광고영상" tabindex="-1" aria-hidden="true"><img src="studio/w-atelier.webp" width="1800" height="1200" alt="눈 내리는 성과 벽난로 앞, 두 온도 사이에 놓인 오베핀 향수병" loading="lazy"></a>
+ <a class="frame" href="media/aubepine.mp4" data-video="media/aubepine.mp4" data-title="AUBÉPINE 오베핀 광고영상" tabindex="-1" aria-hidden="true"><img src="studio/duke-scene.webp" width="2400" height="1600" alt="눈 내리는 성 앞에서 오베핀 향수병을 든 북부대공" loading="lazy"></a>
  <div class="label">
   <p class="no">01</p>
-  <h2 id="atelier-t">향수 아틀리에</h2>
+  <h2 tabindex="-1" id="atelier-t">향수 아틀리에</h2>
   <p class="work">AUBÉPINE 오베핀 광고영상</p>
   <p class="desc">차갑게 시작해, 따뜻하게 기억되는 향</p>
   <dl><div><dt>도구</dt><dd>Remotion, React, AI 이미지</dd></div><div><dt>상태</dt><dd>영상</dd></div></dl>
-  <div class="go"><a class="btn" href="media/aubepine.mp4" data-video="media/aubepine.mp4" data-title="AUBÉPINE 오베핀 광고영상">해보기</a></div>
+  <div class="go"><a class="btn" href="media/aubepine.mp4" data-video="media/aubepine.mp4" data-title="AUBÉPINE 오베핀 광고영상">해보기</a><a class="back" href="#top">돌아가기</a></div>
   <details><summary>만든 과정과 안내</summary><p>겨울 성의 푸른 공기에서 벽난로 앞의 온기로 옮겨 가는 36초 광고입니다.</p><ol><li>향수병, 문장, 인물 이미지를 먼저 갖추고 ‘차가움에서 따뜻함으로’라는 한 줄을 정했습니다.</li><li>남색 화면에서 아이보리 화면으로 넘어가며 온도가 바뀌도록 장면 순서를 짰습니다.</li><li>Remotion으로 글자와 사진의 움직임, 향의 곡선을 만들었습니다.</li><li>1920×1080으로 완성한 뒤 이 페이지에서 바로 볼 수 있게 용량을 줄였습니다.</li></ol><p>브랜드와 제품, 향 그래프, 주문과 선물 안내는 모두 가상 예시입니다. 실제로 판매하지 않습니다.</p></details>
   <p class="fine">가상 브랜드의 예시 광고입니다.</p>
  </div>
@@ -45,72 +64,72 @@
  <a class="frame" href="movie-lab/" tabindex="-1" aria-hidden="true"><img src="studio/w-cinema.webp" width="1800" height="1200" alt="눈 내리는 밤 불을 밝힌 크리스마스트리와 회전목마" loading="lazy"></a>
  <div class="label">
   <p class="no">02</p>
-  <h2 id="cinema-t">크리스마스 영화관</h2>
+  <h2 tabindex="-1" id="cinema-t">크리스마스 영화관</h2>
   <p class="work">누구와 볼지 고르면 찾아 주는 영화</p>
   <p class="desc">누구와, 어떤 나이로 볼지 고르면 크리스마스 영화를 추천하는 웹사이트입니다.</p>
   <dl><div><dt>도구</dt><dd>HTML, JavaScript, Python, TMDB, KOBIS</dd></div><div><dt>상태</dt><dd>바로 열림</dd></div></dl>
-  <div class="go"><a class="btn" href="movie-lab/">해보기</a></div>
+  <div class="go"><a class="btn" href="movie-lab/">해보기</a><a class="back" href="#top">돌아가기</a></div>
   <details><summary>만든 과정과 안내</summary><ol><li>크리스마스 영화 38편을 고르고 연인, 가족처럼 함께 볼 사람에 맞춰 나눴습니다.</li><li>TMDB에서 영화 정보를, KOBIS에서 박스오피스를 가져왔습니다.</li><li>한 편 뽑기, 봤어요 도장판, 포스터 맞히기 게임을 더했습니다.</li><li>서버가 없는 GitHub Pages에서도 열리도록 자료를 파일로 저장했습니다.</li></ol><p>이 주소에서는 저장해 둔 기록으로 보여 줍니다. 박스오피스와 예매율은 실시간 값이 아닙니다.</p></details>
  </div>
 </article>
 <article class="piece" id="data" aria-labelledby="data-t">
- <a class="frame" href="stock-lab/public/index.html" tabindex="-1" aria-hidden="true"><img src="studio/w-data.webp" width="1800" height="1200" alt="삼성전자, SK하이닉스, 네이버의 2026년 7월부터 12월까지 종가 흐름을 그린 가는 선 세 줄" loading="lazy"></a>
+ <a class="frame" href="stock-lab/public/index.html" tabindex="-1" aria-hidden="true"><img src="studio/bg-data.webp" width="1920" height="1200" alt="푸른 겨울 창가에 매달린 크리스탈 눈송이" loading="lazy"></a>
  <div class="label">
   <p class="no">03</p>
-  <h2 id="data-t">데이터 방</h2>
+  <h2 tabindex="-1" id="data-t">데이터 방</h2>
   <p class="work">포근한 주가 뜨개방</p>
   <p class="desc">삼성전자, SK하이닉스, 네이버의 주가와 차트, 뉴스, 유튜브 영상을 한 화면에 연결한 페이지입니다.</p>
   <dl><div><dt>도구</dt><dd>Node.js, Python, 네이버 금융, YouTube API</dd></div><div><dt>상태</dt><dd>서버 필요</dd></div></dl>
-  <div class="go"><a class="btn" href="stock-lab/public/index.html">해보기</a></div>
-  <details><summary>만든 과정과 안내</summary><ol><li>세 종목의 시세와 최근 거래일 값을 받아 오는 작은 서버를 만들었습니다.</li><li>종목을 고르면 차트, 뉴스, 유튜브 영상이 함께 바뀌도록 연결했습니다.</li><li>어려운 숫자가 덜 차갑게 보이도록 털모자와 뜨개 무늬를 입혔습니다.</li><li>API 키는 서버에만 두고 공개 저장소에는 올리지 않았습니다.</li></ol><p>시세, 뉴스, 영상은 내 컴퓨터에서 서버를 켜야 나옵니다. 여기서는 화면 모양만 볼 수 있습니다. 투자 권유가 아닙니다.</p></details>
+  <div class="go"><a class="btn" href="stock-lab/public/index.html">해보기</a><a class="back" href="#top">돌아가기</a></div>
+  <details><summary>만든 과정과 안내</summary><ol><li>세 종목의 시세와 최근 거래일 값을 받아 오는 작은 서버를 만들었습니다.</li><li>종목을 고르면 차트, 뉴스, 유튜브 영상이 함께 바뀌도록 연결했습니다.</li><li>어려운 숫자가 덜 차갑게 보이도록 털모자와 뜨개 무늬를 입혔습니다.</li><li>API 키는 서버에만 두고 공개 저장소에는 올리지 않았습니다.</li></ol><p>시세, 뉴스, 영상은 내 컴퓨터에서 서버를 켜야 나옵니다. 여기서는 화면 모양만 볼 수 있습니다. 투자 권유가 아닙니다.</p><img class="shot" src="studio/w-data.webp" width="1800" height="1200" alt="삼성전자, SK하이닉스, 네이버의 2026년 7월부터 12월까지 종가 흐름을 그린 가는 선 세 줄" loading="lazy"></details>
  </div>
 </article>
 <article class="piece" id="law" aria-labelledby="law-t">
- <a class="frame" href="korea_law/%ED%95%9C%EA%B5%AD%EB%B2%95%EB%A0%B9_%EB%B8%94%EB%A1%9C%EA%B7%B8_%EC%9D%91%EC%9A%A9_%EC%98%88%EC%8B%9C.html" tabindex="-1" aria-hidden="true"><img src="studio/w-law.webp" width="1800" height="1200" alt="스토킹 판례를 설명하는 카드뉴스 두 장" loading="lazy"></a>
+ <a class="frame" href="korea_law/%ED%95%9C%EA%B5%AD%EB%B2%95%EB%A0%B9_%EB%B8%94%EB%A1%9C%EA%B7%B8_%EC%9D%91%EC%9A%A9_%EC%98%88%EC%8B%9C.html" tabindex="-1" aria-hidden="true"><img src="studio/bg-law.webp" width="1920" height="1200" alt="따뜻한 빛이 번지는 겨울 창가의 크리스탈 장식" loading="lazy"></a>
  <div class="label">
   <p class="no">04</p>
-  <h2 id="law-t">법령 서재</h2>
+  <h2 tabindex="-1" id="law-t">법령 서재</h2>
   <p class="work">법령검토 대시보드와 판례 카드뉴스</p>
   <p class="desc">블로그 글을 법령에 비춰 보는 대시보드와, 스토킹 판례 2건을 비교한 카드뉴스입니다.</p>
   <dl><div><dt>도구</dt><dd>Python, korean-law MCP, HTML, PowerPoint</dd></div><div><dt>상태</dt><dd>서버 필요</dd></div></dl>
-  <div class="go"><a class="btn" href="korea_law/%ED%95%9C%EA%B5%AD%EB%B2%95%EB%A0%B9_%EB%B8%94%EB%A1%9C%EA%B7%B8_%EC%9D%91%EC%9A%A9_%EC%98%88%EC%8B%9C.html">대시보드 해보기</a><a class="btn" href="cardnews/cards.html">카드뉴스 해보기</a></div>
-  <details><summary>만든 과정과 안내</summary><ol><li>블로그 글을 고르고, 도입글을 쓰고, 법령을 검토하는 순서로 화면을 나눴습니다.</li><li>법령과 판례는 korean-law MCP로 원문을 찾아 확인하게 했습니다.</li><li>받지 않은 전화도 스토킹이 되는지 다룬 대법원 판결 2건을 카드 5장으로 정리했습니다.</li></ol><p>법률 자문이 아닌 일반 정보입니다. 카드뉴스는 바로 열리고, 대시보드의 검토 실행은 서버가 필요합니다. 대시보드의 학습용 글은 가상 예시입니다.</p></details>
+  <div class="go"><a class="btn" href="korea_law/%ED%95%9C%EA%B5%AD%EB%B2%95%EB%A0%B9_%EB%B8%94%EB%A1%9C%EA%B7%B8_%EC%9D%91%EC%9A%A9_%EC%98%88%EC%8B%9C.html">대시보드 해보기</a><a class="btn" href="cardnews/cards.html">카드뉴스 해보기</a><a class="back" href="#top">돌아가기</a></div>
+  <details><summary>만든 과정과 안내</summary><ol><li>블로그 글을 고르고, 도입글을 쓰고, 법령을 검토하는 순서로 화면을 나눴습니다.</li><li>법령과 판례는 korean-law MCP로 원문을 찾아 확인하게 했습니다.</li><li>받지 않은 전화도 스토킹이 되는지 다룬 대법원 판결 2건을 카드 5장으로 정리했습니다.</li></ol><p>법률 자문이 아닌 일반 정보입니다. 카드뉴스는 바로 열리고, 대시보드의 검토 실행은 서버가 필요합니다. 대시보드의 학습용 글은 가상 예시입니다.</p><img class="shot" src="studio/w-law.webp" width="1800" height="1200" alt="스토킹 판례를 설명하는 카드뉴스 두 장" loading="lazy"></details>
   <p class="fine">법률 자문이 아닌 일반 정보입니다.</p>
  </div>
 </article>
 <article class="piece" id="map" aria-labelledby="map-t">
- <a class="frame" href="media/gangnam-banpo-3d.mp4" data-video="media/gangnam-banpo-3d.mp4" data-title="강남역에서 반포한강공원까지" tabindex="-1" aria-hidden="true"><img src="studio/w-map.webp" width="1800" height="1200" alt="강남역 거리를 1인칭으로 본 3D 장면과 반포한강공원까지의 경로" loading="lazy"></a>
+ <a class="frame" href="media/gangnam-banpo-3d.mp4" data-video="media/gangnam-banpo-3d.mp4" data-title="강남역에서 반포한강공원까지" tabindex="-1" aria-hidden="true"><img src="studio/bg-map.webp" width="1920" height="1200" alt="강남역 거리를 1인칭으로 본 3D 장면" loading="lazy"></a>
  <div class="label">
   <p class="no">05</p>
-  <h2 id="map-t">지도 창가</h2>
+  <h2 tabindex="-1" id="map-t">지도 창가</h2>
   <p class="work">강남역에서 반포한강공원까지</p>
   <p class="desc">GIS 건물 높이와 이동 경로를 따라, 달리는 사람의 눈으로 보는 3D 지도 영상입니다.</p>
   <dl><div><dt>도구</dt><dd>GIS건물통합정보, Three.js, Remotion</dd></div><div><dt>상태</dt><dd>영상</dd></div></dl>
-  <div class="go"><a class="btn" href="media/gangnam-banpo-3d.mp4" data-video="media/gangnam-banpo-3d.mp4" data-title="강남역에서 반포한강공원까지">해보기</a></div>
-  <details><summary>만든 과정과 안내</summary><p>건물 3,732채의 실제 위치와 높이로 도시를 세웠습니다. 길이는 1분 24초입니다.</p><ol><li>경로 주변 건물만 골라 높이를 넣었습니다. 높이가 없으면 층수×3m, 둘 다 없으면 5m로 했습니다.</li><li>건물, 길, 강을 하나의 3D 공간에 세우고 노을빛과 그림자를 넣었습니다.</li><li>처음 만든 버스 창가 시점을, 달리는 사람의 눈높이로 바꿨습니다.</li><li>출발과 도착에는 전체 경로 지도를, 이동 중에는 진행선만 보여 줍니다.</li></ol><p>자료: 국토교통부 GIS건물통합정보, © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap. 상점 간판, 가로수, 표지판, 건물 색은 가상 예시입니다.</p></details>
+  <div class="go"><a class="btn" href="media/gangnam-banpo-3d.mp4" data-video="media/gangnam-banpo-3d.mp4" data-title="강남역에서 반포한강공원까지">해보기</a><a class="back" href="#top">돌아가기</a></div>
+  <details><summary>만든 과정과 안내</summary><p>건물 3,732채의 실제 위치와 높이로 도시를 세웠습니다. 길이는 1분 24초입니다.</p><ol><li>경로 주변 건물만 골라 높이를 넣었습니다. 높이가 없으면 층수×3m, 둘 다 없으면 5m로 했습니다.</li><li>건물, 길, 강을 하나의 3D 공간에 세우고 노을빛과 그림자를 넣었습니다.</li><li>처음 만든 버스 창가 시점을, 달리는 사람의 눈높이로 바꿨습니다.</li><li>출발과 도착에는 전체 경로 지도를, 이동 중에는 진행선만 보여 줍니다.</li></ol><p>자료: 국토교통부 GIS건물통합정보, © OpenStreetMap contributors · OpenMapTiles · OpenFreeMap. 상점 간판, 가로수, 표지판, 건물 색은 가상 예시입니다.</p><img class="shot" src="studio/w-map.webp" width="1800" height="1200" alt="강남역 거리를 1인칭으로 본 3D 장면과 반포한강공원까지의 경로" loading="lazy"></details>
  </div>
 </article>
 <article class="piece" id="weather" aria-labelledby="weather-t">
- <a class="frame" href="media/weather-reel.mp4" data-video="media/weather-reel.mp4" data-title="서울 날씨 세로 영상" data-tall tabindex="-1" aria-hidden="true"><img src="studio/w-weather.webp" width="1800" height="1200" alt="서울의 현재 날씨와 일주일 예보를 담은 세로 영상 두 장면" loading="lazy"></a>
+ <a class="frame" href="media/weather-reel.mp4" data-video="media/weather-reel.mp4" data-title="서울 날씨 세로 영상" data-tall tabindex="-1" aria-hidden="true"><img src="studio/bg-weather.webp" width="1920" height="1200" alt="눈밭이 내다보이는 창가의 크리스탈 눈송이" loading="lazy"></a>
  <div class="label">
   <p class="no">06</p>
-  <h2 id="weather-t">날씨 릴스</h2>
+  <h2 tabindex="-1" id="weather-t">날씨 릴스</h2>
   <p class="work">서울 날씨 세로 영상</p>
   <p class="desc">날씨 데이터와 자막을 연결한 Remotion 세로 영상입니다.</p>
   <dl><div><dt>도구</dt><dd>Remotion, OpenWeatherMap, Open-Meteo</dd></div><div><dt>상태</dt><dd>영상</dd></div></dl>
-  <div class="go"><a class="btn" href="media/weather-reel.mp4" data-video="media/weather-reel.mp4" data-title="서울 날씨 세로 영상" data-tall>해보기</a></div>
-  <details><summary>만든 과정과 안내</summary><ol><li>OpenWeatherMap과 Open-Meteo에서 현재 날씨와 일주일 예보를 받았습니다.</li><li>기온과 눈 소식이 자막 문장과 카드에 자동으로 들어가게 연결했습니다.</li><li>날씨에 맞는 캐릭터가 화면을 돌아다니도록 움직임을 넣었습니다.</li></ol><p>2026년 12월 29일에 받은 자료로 만든 영상이라 지금 날씨와 다릅니다. 비행 경로 장면은 가상 예시입니다.</p></details>
+  <div class="go"><a class="btn" href="media/weather-reel.mp4" data-video="media/weather-reel.mp4" data-title="서울 날씨 세로 영상" data-tall>해보기</a><a class="back" href="#top">돌아가기</a></div>
+  <details><summary>만든 과정과 안내</summary><ol><li>OpenWeatherMap과 Open-Meteo에서 현재 날씨와 일주일 예보를 받았습니다.</li><li>기온과 눈 소식이 자막 문장과 카드에 자동으로 들어가게 연결했습니다.</li><li>날씨에 맞는 캐릭터가 화면을 돌아다니도록 움직임을 넣었습니다.</li></ol><p>2026년 12월 29일에 받은 자료로 만든 영상이라 지금 날씨와 다릅니다. 비행 경로 장면은 가상 예시입니다.</p><img class="shot" src="studio/w-weather.webp" width="1800" height="1200" alt="서울의 현재 날씨와 일주일 예보를 담은 세로 영상 두 장면" loading="lazy"></details>
  </div>
 </article>
 <article class="piece" id="town" aria-labelledby="town-t">
  <a class="frame" href="auction.html" tabindex="-1" aria-hidden="true"><img src="studio/w-town.webp" width="1800" height="1200" alt="관악구 도로 지도와 카페 다섯 곳을 금색 점으로 찍은 여의도역 지도" loading="lazy"></a>
  <div class="label">
   <p class="no">07</p>
-  <h2 id="town-t">동네 지도</h2>
+  <h2 tabindex="-1" id="town-t">동네 지도</h2>
   <p class="work">관악구 경매 지도, 여의도역 카페 지도</p>
   <p class="desc">관악구 경매 물건과 여의도역 근처 카페를 지도와 로드뷰로 둘러봅니다.</p>
   <dl><div><dt>도구</dt><dd>카카오맵 API, JavaScript</dd></div><div><dt>상태</dt><dd>바로 열림</dd></div></dl>
-  <div class="go"><a class="btn" href="auction.html">경매 지도 해보기</a><a class="btn" href="cafe.html">카페 지도 해보기</a></div>
+  <div class="go"><a class="btn" href="auction.html">경매 지도 해보기</a><a class="btn" href="cafe.html">카페 지도 해보기</a><a class="back" href="#top">돌아가기</a></div>
   <details><summary>만든 과정과 안내</summary><ol><li>관악구 경매 물건 5건과 여의도역 반경 500m 카페 5곳을 정리했습니다.</li><li>목록을 누르면 지도와 로드뷰가 그 자리로 옮겨 가게 했습니다.</li><li>경매 지도에는 은행, 마트, 약국처럼 주변 시설을 찾는 버튼을 넣었습니다.</li></ol><p>경매 정보는 2026년 12월 20일 기준입니다. 실제 입찰 전에는 법원 공고를 확인하세요.</p></details>
  </div>
 </article>
@@ -118,23 +137,22 @@
  <a class="frame" href="https://ciderbitz.github.io/my-site/" tabindex="-1" aria-hidden="true"><img src="studio/w-yard.webp" width="1800" height="1200" alt="눈 덮인 나무와 집이 있는 겨울 마을" loading="lazy"></a>
  <div class="label">
   <p class="no">08</p>
-  <h2 id="yard-t">눈 오는 마당</h2>
+  <h2 tabindex="-1" id="yard-t">눈 오는 마당</h2>
   <p class="work">눈이 옵니다</p>
   <p class="desc">GitHub Pages 수동 배포로 만든 겨울 풍경 페이지입니다. 함박눈부터 눈보라까지 골라 봅니다.</p>
   <dl><div><dt>도구</dt><dd>HTML, Canvas, GitHub Pages</dd></div><div><dt>상태</dt><dd>연습용</dd></div></dl>
-  <div class="go"><a class="btn" href="https://ciderbitz.github.io/my-site/">해보기</a></div>
+  <div class="go"><a class="btn" href="https://ciderbitz.github.io/my-site/">해보기</a><a class="back" href="#top">돌아가기</a></div>
   <details><summary>만든 과정과 안내</summary><ol><li>빨간 글자 위에 눈이 쌓이고, 마우스로 쓸어 낼 수 있게 만들었습니다.</li><li>함박눈, 가루눈, 싸락눈, 진눈깨비, 눈보라의 차이를 글과 움직임으로 보여 줍니다.</li><li>저장소에 직접 올리고 GitHub Pages를 켜서 배포했습니다.</li></ol><p>배포를 익히려고 만든 연습 페이지입니다.</p></details>
  </div>
 </article>
 </main>
-<footer>
+<dialog id="about" aria-label="안내"><button class="close" type="button">닫기</button><footer>
  <p class="sign">켠의 겨울 작업실</p>
  <p>서버가 필요한 기능은 GitHub Pages에서 작동하지 않을 수 있습니다. 예시 수치와 가상 설정에는 ‘가상 예시’라고 적었습니다.</p>
  <p>서랍 속 다른 페이지: <a href="ai-news.html">인공지능 뉴스</a>, <a href="genai-news.html">생성형 AI 뉴스</a></p>
  <p><a href="class-log/">수업 기록</a></p>
- <p><a href="#top">처음으로 돌아가기</a></p>
-</footer>
+</footer></dialog>
 <dialog id="box" aria-label="영상 보기"><button class="close" type="button">닫기</button><div id="inside"></div></dialog>
-<script src="studio/studio.js?4"></script>
+<script src="studio/home.js?1"></script>
 </body>
 </html>
