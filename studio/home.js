@@ -1,7 +1,7 @@
 (function(){
   var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
   var still=matchMedia('(prefers-reduced-motion:reduce)');
-  var stage=$('.stage'),scene=$('.scene'),spots=all('.spot'),fairy=$('#fairy'),open=null,opened=false,flight=null;
+  var stage=$('.stage'),scene=$('.scene'),spots=all('.spot'),fairy=$('#fairy'),open=null,flight=null;
 
   /* 구슬을 누르면 요정이 그 곁으로 날아간 뒤 상세 화면이 열린다 */
   function rest(){if(flight){flight.onfinish=null;flight.cancel();flight=null}fairy.classList.remove('on');spots.forEach(function(x){x.classList.remove('sel')})}
@@ -26,9 +26,9 @@
     if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(waiting)return;
     if(still.matches)return show('intro',true);
     var r=pixie.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.45;pixie.classList.add('on');
-    for(var i=0;i<26;i++)(function(i){
-      var s=document.createElement('i'),z=8+Math.random()*20,a=i/26*6.283+Math.random()*.4,d=r.width*(.45+Math.random()*1.1);
-      s.className='spark';s.style.cssText='left:'+(x-z/2)+'px;top:'+(y-z/2)+'px;width:'+z+'px;height:'+z+'px';document.body.appendChild(s);
+    for(var i=0;i<44;i++)(function(i){
+      var s=document.createElement('i'),z=8+Math.random()*20,a=i/44*6.283+Math.random()*.4,d=r.width*(.45+Math.random()*1.5);
+      s.className=i%3?'spark':'spark gold';s.style.cssText='left:'+(x-z/2)+'px;top:'+(y-z/2)+'px;width:'+z+'px;height:'+z+'px';document.body.appendChild(s);
       s.animate([{transform:'scale(0)',opacity:0},{opacity:1,transform:'translate('+Math.cos(a)*d*.6+'px,'+Math.sin(a)*d*.6+'px) scale(1) rotate(40deg)',offset:.45},{opacity:0,transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d+18)+'px) scale(.2) rotate(90deg)'}],{duration:900+Math.random()*400,delay:Math.random()*160,easing:'ease-out',fill:'both'}).onfinish=function(){s.remove()};
     })(i);
     waiting=setTimeout(function(){waiting=0;pixie.classList.remove('on');if(!open)show('intro',true)},850);
@@ -39,11 +39,13 @@
     var a=id&&document.getElementById(id);if(a&&!a.classList.contains('piece'))a=null;
     if(open&&open!==a)open.classList.remove('open');
     var before=open;open=a;stage.inert=!!a;
-    if(a){a.classList.add('open');a.inert=false;a.querySelector('.label').scrollTop=0;if(push){history.pushState({room:id},'','#'+id);opened=true}a.querySelector('h2').focus({preventScroll:true})}
-    else if(before){before.inert=true;rest();var o=spots.filter(function(x){return x.dataset.id===before.id})[0]||pixie;o.focus({preventScroll:true})}
+    if(a){a.classList.add('open');a.inert=false;a.querySelector('.label').scrollTop=0;if(push)history.pushState({room:id,deep:deep()+1},'','#'+id);var c=before&&before!==a&&a.querySelector('[data-room="'+before.id+'"]');var f=c||a.querySelector('h2');f.focus({preventScroll:true});setTimeout(function(){if(open===a&&document.activeElement===document.body)f.focus({preventScroll:true})},60)}
+    else if(before){before.inert=true;rest();var o=spots.filter(function(x){return x.dataset.id===before.id})[0]||$('.menu [data-room="'+before.id+'"]')||pixie;o.focus({preventScroll:true})}
   }
-  function back(){if(opened){opened=false;show(null);history.back()}else{history.replaceState(null,'',location.pathname+location.search);show(null)}}
-  function route(){show(location.hash.slice(1),false);if(!open)opened=false}
+  function deep(){return history.state&&history.state.deep||0}
+  function back(){if(deep())history.back();else{history.replaceState(null,'',location.pathname+location.search);show(null)}}
+  function route(){show(location.hash.slice(1),false)}
+  all('[data-room]').forEach(function(b){b.addEventListener('click',function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(b.dataset.room,true)})});
   all('.piece').forEach(function(a){a.inert=true;a.querySelector('.back').addEventListener('click',function(e){e.preventDefault();back()})});
   addEventListener('popstate',route);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&open&&!$('dialog[open]'))back()});

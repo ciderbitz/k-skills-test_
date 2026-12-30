@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&family=Cinzel:wght@400&family=Gowun+Batang&family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+KR:wght@200;300;400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="studio/infinity-sample.png">
-<link rel="stylesheet" href="studio/home.css?12">
+<link rel="stylesheet" href="studio/home.css?13">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
@@ -23,7 +23,7 @@
  <div class="haze" aria-hidden="true"></div>
  <div class="board">
  <img class="brand" src="studio/title-logo-en-winter-banner-clear.webp" width="1000" height="204" alt="KYEON'S WINTER STUDIO">
- <nav class="menu" aria-label="메뉴"><button type="button" data-glow>작업실 <span lang="en">STUDIO</span></button><button type="button" id="about-open">소개 <span lang="en">ABOUT</span></button><a href="class-log/">아카이브 <span lang="en">ARCHIVE</span></a><a href="https://github.com/ciderbitz">문의 <span lang="en">CONTACT</span></a></nav>
+ <nav class="menu" aria-label="메뉴"><button type="button" data-room="works">작업실 <span lang="en">STUDIO</span></button><button type="button" id="about-open">소개 <span lang="en">ABOUT</span></button><a href="class-log/">아카이브 <span lang="en">ARCHIVE</span></a><a href="https://github.com/ciderbitz">문의 <span lang="en">CONTACT</span></a></nav>
  <div class="caption" aria-hidden="true"><img class="crest" src="studio/title-logo-clear.webp" width="1240" height="784" alt=""></div>
  <div class="foot"><a class="pixie" id="pixie" href="#intro" aria-label="겨울요정, 소개 페이지 열기" title="소개 페이지 열기"><img src="studio/winter-fairy-clear.webp" width="500" height="590" alt=""></a><small class="vol" lang="en">Winter Portfolio — Vol. 01</small></div>
  <div class="view"><nav class="scene" id="rooms" aria-label="작업 고르기">
@@ -147,9 +147,26 @@
 <article class="piece intro" id="intro" aria-labelledby="intro-t">
  <img class="intro-fairy" src="studio/winter-fairy-clear.webp" width="500" height="590" alt="눈꽃 날개를 단 겨울요정" loading="lazy">
  <div class="label">
-  <h2 tabindex="-1" id="intro-t">이야기를 데이터로, <span>데이터를 영상으로 만드는 중.</span></h2>
+  <h2 tabindex="-1" id="intro-t"><span>이야기를 데이터로, </span><span>데이터를 영상으로 만드는 중.</span></h2>
   <p>궁금한 작업을 눌러보세요.</p>
   <a class="cta back" href="#top" data-glow>궁금한 작업을 눌러보세요 →</a>
+ </div>
+</article>
+<article class="piece works" id="works" aria-labelledby="works-t">
+ <div class="label">
+  <h2 tabindex="-1" id="works-t">작업실</h2>
+  <div class="ring" role="group" aria-label="작업 카드 여덟 장">
+   <a class="card" href="#atelier" data-room="atelier" data-work="AUBÉPINE 오베핀 광고영상" draggable="false"><img src="studio/card-atelier.webp" width="660" height="440" alt="" loading="lazy" draggable="false"><span>향수 아틀리에</span></a>
+   <a class="card" href="#cinema" data-room="cinema" data-work="누구와 볼지 고르면 찾아 주는 영화" draggable="false"><img src="studio/card-cinema.webp" width="660" height="440" alt="" loading="lazy" draggable="false"><span>크리스마스 영화관</span></a>
+   <a class="card" href="#data" data-room="data" data-work="포근한 주가 뜨개방" draggable="false"><img src="studio/card-data.webp" width="660" height="440" alt="" loading="lazy" draggable="false"><span>데이터 방</span></a>
+   <a class="card" href="#law" data-room="law" data-work="법령검토 대시보드와 판례 카드뉴스" draggable="false"><img src="studio/card-law.webp" width="660" height="440" alt="" loading="lazy" draggable="false"><span>법령 서재</span></a>
+   <a class="card" href="#map" data-room="map" data-work="강남역에서 반포한강공원까지" draggable="false"><img src="studio/card-map.webp" width="660" height="440" alt="" loading="lazy" draggable="false"><span>지도 창가</span></a>
+   <a class="card" href="#weather" data-room="weather" data-work="서울 날씨 세로 영상" draggable="false"><img src="studio/card-weather.webp" width="660" height="440" alt="" loading="lazy" draggable="false"><span>날씨 릴스</span></a>
+   <a class="card" href="#town" data-room="town" data-work="관악구 경매 지도, 여의도역 카페 지도" draggable="false"><img src="studio/card-town.webp" width="660" height="440" alt="" loading="lazy" draggable="false"><span>동네 지도</span></a>
+   <a class="card" href="#yard" data-room="yard" data-work="눈이 옵니다" draggable="false"><img src="studio/card-yard.webp" width="660" height="440" alt="" loading="lazy" draggable="false"><span>눈 오는 마당</span></a>
+  </div>
+  <p class="now" aria-hidden="true"><strong></strong><span></span></p>
+  <div class="go"><button class="halt" type="button">움직임 멈추기</button><a class="back" href="#top" data-glow>돌아가기</a></div>
  </div>
 </article>
 </main>
@@ -160,7 +177,8 @@
  <p><a href="class-log/">수업 기록</a></p>
 </footer></dialog>
 <dialog id="box" aria-label="영상 보기"><button class="close" type="button">닫기</button><div id="inside"></div></dialog>
-<script src="studio/home.js?5"></script>
+<script src="studio/home.js?6"></script>
 <script src="studio/fairy.js?2"></script>
+<script src="studio/seoul.js?1"></script>
 </body>
 </html>

@@ -48,6 +48,41 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 .intro .label p{margin-top:18px;font:400 clamp(16px,1.3vw,20px)/1.7 var(--noel);color:#ead9b4}
 .intro-fairy{justify-self:center;width:auto;height:min(76svh,56vw);max-width:90%;object-fit:contain;transform:scaleX(-1);filter:drop-shadow(0 0 26px rgba(200,224,255,.4))}
 .fairy-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}.intro .label{position:relative;z-index:1}.flying .fairy-sky{visibility:visible}.flying .intro-fairy{opacity:0}
+.spark.gold{background:radial-gradient(circle,#fffaf0 0 14%,rgba(240,205,130,.9) 34%,transparent 68%)}
+/* 제목 입체 글자(Extruded Logo): 은빛 앞면 뒤로 금빛 옆면을 겹겹이 세운다 */
+.js .crest{opacity:0}.crest.flat{opacity:1}
+.crest.solid{opacity:1;aspect-ratio:1240/784;perspective:calc(1000*var(--u))}
+.solid div,.solid img{position:absolute;transform-style:preserve-3d}.solid img{inset:0;width:100%;height:100%;backface-visibility:visible}
+.tilt,.sway{inset:0}.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sway{transform:rotateX(12deg) rotateY(-21deg);animation:sway 11s 2.6s ease-in-out infinite alternate}
+@keyframes sway{0%{transform:rotateX(12deg) rotateY(-21deg)}100%{transform:rotateX(9deg) rotateY(18deg)}}
+.solid.enter .sway{animation:swing 2.6s cubic-bezier(.45,0,.2,1) both,sway 11s 2.6s ease-in-out infinite alternate}
+@keyframes swing{0%{transform:rotateX(4deg) rotateY(-38deg)}100%{transform:rotateX(12deg) rotateY(-21deg)}}
+.word{transform-origin:50% 100%}.solid.enter .word{animation:rise 1s calc(.25s + var(--i)*.2s) cubic-bezier(.3,1.45,.5,1) both}
+@keyframes rise{0%{transform:rotateX(-90deg)}100%{transform:none}}
+.stage[inert] *{animation-play-state:paused!important}
+
+/* 소개 페이지(Soft Blur In): 흐린 글이 아래에서 떠오르며 또렷해진다 */
+.intro .label h2{background:none;color:inherit}.intro .label h2 span{width:fit-content;background:linear-gradient(160deg,#fff,#cfd6ea 22%,#f7f9ff 38%,#a3aeca 54%,#f1f4fd 68%,#bcc5de 84%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro.open h2 span,.intro.open .label p,.intro.open .cta{animation:soft 1.3s calc(.45s + var(--i,0)*.22s) cubic-bezier(.165,.84,.44,1) backwards}
+.intro h2 span+span{--i:1}.intro .label p{--i:2}.intro .cta{--i:3}
+@keyframes soft{0%{opacity:0;transform:translate3d(0,28px,0);filter:blur(18px)}}
+.intro.open .intro-fairy{animation:haze 1.5s .3s cubic-bezier(.165,.84,.44,1) backwards}.flying .intro-fairy{animation:none!important}
+@keyframes haze{0%{opacity:0;filter:blur(18px)}}
+
+/* 작업실(Circle Carousel): 카드 여덟 장이 원을 그리며 돈다. 앞으로 올수록 커진다 */
+.piece.works{display:block;background:radial-gradient(ellipse at 50% 46%,rgba(10,18,37,.52),rgba(10,18,37,.9) 78%),url(winter-window-wide.webp) center/cover #0a1225}
+.works .label{position:absolute;inset:0;padding:0;overflow:hidden}
+.works h2{position:absolute;z-index:200;left:var(--pad);top:clamp(16px,4.5svh,44px);margin:0;font-size:clamp(26px,2.7vw,42px)}
+.js .ring{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.js .ring.held{cursor:grabbing}
+.js .card{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:3/2;will-change:transform;-webkit-tap-highlight-color:transparent}
+.card img{width:100%;height:100%;object-fit:cover;border:1px solid rgba(205,171,104,.75);box-shadow:0 22px 50px rgba(3,7,20,.55);filter:brightness(var(--l,1));transition:border-color .5s}
+.card:hover img,.card:focus-visible img{border-color:#f6dfa8}.card:focus-visible{outline-offset:8px}
+.card span{position:absolute;left:50%;bottom:calc(100% + 6px/var(--s,1));transform:translateX(-50%);white-space:nowrap;font:400 calc(14.5px/var(--s,1))/1.3 var(--noel);color:#f0e2c2;text-shadow:0 0 calc(5px/var(--s,1)) #0a1225,0 0 calc(10px/var(--s,1)) #0a1225;opacity:var(--o,1)}
+.now{position:absolute;z-index:70;left:50%;top:41svh;transform:translate(-50%,-50%);width:min(44vw,460px);text-align:center;pointer-events:none;transition:opacity .35s}.now.swap{opacity:0}
+.now strong{display:block;font:400 clamp(22px,4.6svh,44px)/1.4 var(--logo);color:#f3f5fc}.now span{display:block;font:400 clamp(14px,2svh,18px)/1.6 var(--noel);color:#ead9b4}
+.works .go{position:absolute;z-index:200;right:var(--pad);top:clamp(12px,4svh,40px);margin:0}.halt{min-height:46px;padding:0 12px;font-size:14.5px;letter-spacing:.06em;color:var(--mute)}.halt:hover{color:var(--ivory)}
+html:not(.js) .works .label{position:static}html:not(.js) .works h2,html:not(.js) .works .go{position:static}html:not(.js) .card{display:inline-block;width:240px;margin:0 16px 48px 0;position:relative}html:not(.js) .halt,html:not(.js) .now{display:none}
 .glow .spot i{animation:call 1.5s ease-in-out}
 @keyframes call{40%{opacity:1}}
 .btn{display:inline-flex;align-items:center;min-height:44px;font-size:14px;letter-spacing:.06em}
@@ -103,6 +138,7 @@ dialog::backdrop{background:rgba(5,9,20,.84)}dialog video{display:block;width:10
  .foot{display:flex;align-items:center;gap:14px;width:var(--w);height:100px;padding:0 14px}
  .pixie,.vol{position:relative;inset:auto}.pixie{width:80px;flex:none}.vol{transform:none;font-size:clamp(11px,3.4vw,18px)}
  .piece.intro{grid-template-columns:1fr;background:linear-gradient(rgba(10,18,37,.3),rgba(10,18,37,.55) 50%,rgba(10,18,37,.93) 72%),url(winter-window-tall.webp) center/cover #0a1225;grid-template-rows:minmax(0,1fr) auto}.intro .label{order:0;padding:0 var(--pad) max(48px,9svh)}.intro-fairy{height:100%;max-height:52svh;align-self:end}.intro .label h2{font-size:min(5.7vw,3.6svh,40px);letter-spacing:.02em}
+ .piece.works{background:linear-gradient(rgba(10,18,37,.5),rgba(10,18,37,.86) 74%),url(winter-window-tall.webp) center/cover #0a1225}.now{top:76svh;width:calc(100vw - 48px)}.works .go{top:auto;bottom:max(20px,3svh);right:0;left:0;justify-content:center}
  .view{flex:none;width:var(--w);aspect-ratio:561/460;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
  .scene{width:calc(var(--w)*973/561);margin:calc(var(--w)*-60/561) 0 0 calc(var(--w)*-385/561)}
  .name{left:var(--mx);top:var(--my);transform:translate(var(--mt),-50%);font-size:13.5px;letter-spacing:.02em;padding:2px 0}
