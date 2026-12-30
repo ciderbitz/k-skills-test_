@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>켠의 겨울 작업실</title>
 <meta name="description" content="이야기를 데이터로, 데이터를 영상으로 만드는 켠의 작업 모음">
-<meta name="theme-color" content="#b9c9e0">
+<meta name="theme-color" content="#1c2c4e">
 <meta property="og:title" content="켠의 겨울 작업실">
 <meta property="og:description" content="이야기를 데이터로, 데이터를 영상으로 만드는 중">
 <meta property="og:image" content="https://ciderbitz.github.io/k-skills-test_/studio/share.jpg">
@@ -14,38 +14,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+KR:wght@200;300;400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preload" as="image" href="studio/bg-window.webp" media="(min-width:901px)">
-<link rel="preload" as="image" href="studio/bg-windowtall.webp" media="(max-width:900px)">
-<link rel="preload" as="image" href="studio/duke.webp">
-<link rel="stylesheet" href="studio/home.css?2">
+<link rel="preload" as="image" href="studio/infinity-sample.png">
+<link rel="stylesheet" href="studio/home.css?3">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
 <div class="stage" id="top">
- <div class="sky" aria-hidden="true"><div class="bg window on"></div></div>
- <svg class="path" aria-hidden="true"><path id="thread" fill="none"/></svg>
- <div class="duke" role="img" aria-label="창가에 선 북부대공. 남색 왕실 코트에 작은 루비 문장 브로치를 달았다"></div>
- <div class="veil" aria-hidden="true"></div>
- <canvas id="snow" aria-hidden="true"></canvas>
- <header class="title"><h1>켠의 겨울 작업실</h1><p>이야기를 데이터로, 데이터를 영상으로 만드는 중. <span>궁금한 작업을 눌러보세요.</span></p></header>
- <nav class="orbit" id="rooms" aria-label="작업 고르기">
-  <svg class="path" aria-hidden="true"><defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#a67c2e"/><stop offset=".5" stop-color="#d3ac5c"/><stop offset="1" stop-color="#a67c2e"/></linearGradient><radialGradient id="gap" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="hollow" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><circle id="gapc" fill="url(#gap)"/></mask></defs><g mask="url(#hollow)"><path id="glow" fill="none"/><path id="loop" fill="none" stroke="url(#gold)"/></g></svg>
-  <!-- 엔딩 자리: 수업이 끝나면 이 교차점에 장면을 넣는다. 지금은 비워 둔다. -->
+ <div class="haze" aria-hidden="true"></div>
+ <div class="caption" aria-hidden="true"></div>
+ <div class="view"><nav class="scene" id="rooms" aria-label="작업 고르기">
+  <h1><img src="studio/infinity-sample.png" width="973" height="546" alt="켠의 겨울 작업실. 이야기를 데이터로, 데이터를 영상으로 만드는 중. 궁금한 작업을 눌러보세요."></h1>
+  <!-- 엔딩 자리: 수업이 끝나면 궤도의 교차점에 장면을 넣는다. 지금은 비워 둔다. -->
   <div id="ending-slot" data-slot="ending" hidden></div>
   <ol>
-   <li><a class="orb" href="#atelier" data-id="atelier"><i style="background-image:url(studio/orb-atelier.webp)"></i><span>향수 아틀리에</span></a></li>
-   <li><a class="orb" href="#cinema" data-id="cinema"><i style="background-image:url(studio/orb-cinema.webp)"></i><span>크리스마스 영화관</span></a></li>
-   <li><a class="orb" href="#data" data-id="data"><i style="background-image:url(studio/orb-data.webp)"></i><span>데이터 방</span></a></li>
-   <li><a class="orb" href="#law" data-id="law"><i style="background-image:url(studio/orb-law.webp)"></i><span>법령 서재</span></a></li>
-   <li><a class="orb" href="#map" data-id="map"><i style="background-image:url(studio/orb-map.webp)"></i><span>지도 창가</span></a></li>
-   <li><a class="orb" href="#weather" data-id="weather"><i style="background-image:url(studio/orb-weather.webp)"></i><span>날씨 릴스</span></a></li>
-   <li><a class="orb" href="#town" data-id="town"><i style="background-image:url(studio/orb-town.webp)"></i><span>동네 지도</span></a></li>
-   <li><a class="orb" href="#yard" data-id="yard"><i style="background-image:url(studio/orb-yard.webp)"></i><span>눈 오는 마당</span></a></li>
+   <li><a class="spot" href="#atelier" data-id="atelier" data-x="474" data-y="290" aria-label="향수 아틀리에"><b style="left:47.07%;top:50.18%;width:3.49%;height:6.23%"></b><b style="left:40.49%;top:49.08%;width:6.58%;height:5.49%"></b><i style="left:48.72%;top:53.11%"></i></a></li>
+   <li><a class="spot" href="#cinema" data-id="cinema" data-x="552" data-y="285" aria-label="크리스마스 영화관"><b style="left:54.88%;top:48.72%;width:3.70%;height:6.96%"></b><b style="left:50.98%;top:48.35%;width:3.91%;height:6.96%"></b><b style="left:53.65%;top:44.69%;width:9.04%;height:3.85%"></b><i style="left:56.73%;top:52.20%"></i></a></li>
+   <li><a class="spot" href="#data" data-id="data" data-x="599" data-y="303" aria-label="데이터 방"><b style="left:59.20%;top:50.92%;width:4.93%;height:9.52%"></b><b style="left:71.12%;top:48.72%;width:5.34%;height:5.86%"></b><i style="left:61.56%;top:55.49%"></i></a></li>
+   <li><a class="spot" href="#law" data-id="law" data-x="799" data-y="296" aria-label="법령 서재"><b style="left:79.96%;top:50.18%;width:4.32%;height:7.69%"></b><b style="left:84.28%;top:49.45%;width:4.73%;height:5.49%"></b><i style="left:82.12%;top:54.21%"></i></a></li>
+   <li><a class="spot" href="#map" data-id="map" data-x="874" data-y="328" aria-label="지도 창가"><b style="left:87.77%;top:56.41%;width:3.91%;height:7.33%"></b><b style="left:91.68%;top:57.14%;width:4.73%;height:5.86%"></b><i style="left:89.83%;top:60.07%"></i></a></li>
+   <li><a class="spot" href="#weather" data-id="weather" data-x="759" data-y="405" aria-label="날씨 릴스"><b style="left:75.85%;top:70.70%;width:4.32%;height:6.23%"></b><b style="left:75.85%;top:76.92%;width:5.55%;height:4.76%"></b><b style="left:82.43%;top:69.96%;width:3.91%;height:7.69%"></b><i style="left:78.01%;top:74.18%"></i></a></li>
+   <li><a class="spot" href="#town" data-id="town" data-x="867" data-y="381" aria-label="동네 지도"><b style="left:86.95%;top:66.30%;width:3.91%;height:6.96%"></b><b style="left:90.85%;top:67.03%;width:4.93%;height:5.49%"></b><i style="left:89.11%;top:69.78%"></i></a></li>
+   <li><a class="spot" href="#yard" data-id="yard" data-x="486" data-y="383" aria-label="눈 오는 마당"><b style="left:47.89%;top:66.67%;width:4.11%;height:6.59%"></b><b style="left:55.50%;top:66.67%;width:3.91%;height:6.96%"></b><b style="left:50.15%;top:73.26%;width:7.19%;height:3.66%"></b><i style="left:49.95%;top:70.15%"></i></a></li>
   </ol>
+  <button class="menu" type="button" id="about-open" aria-label="소개와 안내" style="left:69.89%;top:2.56%;width:7.19%;height:5.49%"></button>
+  <a class="menu" href="class-log/" aria-label="아카이브, 수업 기록" style="left:78.31%;top:2.56%;width:7.81%;height:5.49%"></a>
   <div class="fairy" id="fairy" aria-hidden="true"><svg viewBox="0 0 64 72"><defs><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#bfe0f7" stop-opacity=".4"/><stop offset="1" stop-color="#e3d2ff" stop-opacity=".22"/></linearGradient><linearGradient id="gown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bcd8ef" stop-opacity=".1"/></linearGradient></defs><g class="wings" fill="url(#wing)" stroke="#7fa3cc" stroke-width=".6" stroke-linejoin="round"><g class="wl"><path d="M31 27 22 9 9 2l1 15 8 9Z"/><path d="M31 28 17 31 7 43l12 1 10-9Z"/><path d="M31 27 9 2M31 27 10 17M31 28 7 43" stroke-width=".35"/></g><g class="wr"><path d="M33 27 42 9 55 2l-1 15-8 9Z"/><path d="M33 28 47 31 57 43l-12 1-10-9Z"/><path d="M33 27 55 2M33 27 54 17M33 28 57 43" stroke-width=".35"/></g></g><path d="M32 23c-2 0-2.600 3-2.200 6C29 38 25 50 27 62c2-3 3 4 6 7 0-5 4-3 5-8 0-11-3-23-3.800-32 .4-3-.2-6-2.200-6Z" fill="url(#gown)"/><path d="M30.500 26 24 34M33.500 26 41 31" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><circle cx="32" cy="18.800" r="2.900" fill="#fff"/><path d="M29 18c0-5 6-5 6 0 1 4-1 6 1 9-4-1-3-5-4-8-1 0-2 0-3-1Z" fill="#d8e6f4"/></svg></div>
-  <div class="note" id="note" aria-live="polite"><p class="note-work"></p><p class="note-desc"></p><button type="button" class="btn" id="open">자세히 보기</button></div>
- </nav>
- <div class="corner"><a href="class-log/">수업 기록</a><button type="button" id="about-open">안내</button></div>
+ </nav></div>
 </div>
 <main>
 <article class="piece" id="atelier" aria-labelledby="atelier-t">
@@ -154,6 +148,6 @@
  <p><a href="class-log/">수업 기록</a></p>
 </footer></dialog>
 <dialog id="box" aria-label="영상 보기"><button class="close" type="button">닫기</button><div id="inside"></div></dialog>
-<script src="studio/home.js?2"></script>
+<script src="studio/home.js?3"></script>
 </body>
 </html>
