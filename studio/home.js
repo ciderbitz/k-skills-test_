@@ -44,9 +44,11 @@
   }
   function deep(){return history.state&&history.state.deep||0}
   function back(){if(deep())history.back();else{history.replaceState(null,'',location.pathname+location.search);show(null)}}
+  /* 소개 페이지의 버튼: 지나온 길과 상관없이 첫 화면의 궤도(#rooms)로 곧장 간다 */
+  function rooms(){history.pushState({deep:deep()+1},'','#rooms');show(null);scene.focus({preventScroll:true})}
   function route(){show(location.hash.slice(1),false)}
   all('[data-room]').forEach(function(b){b.addEventListener('click',function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(b.dataset.room,true)})});
-  all('.piece').forEach(function(a){a.inert=true;a.querySelector('.back').addEventListener('click',function(e){e.preventDefault();back()})});
+  all('.piece').forEach(function(a){a.inert=true;a.querySelector('.back').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(this.hash==='#rooms')rooms();else back()})});
   addEventListener('popstate',route);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&open&&!$('dialog[open]'))back()});
 
