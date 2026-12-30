@@ -58,7 +58,11 @@
   var gifts=[].slice.call(secret.querySelectorAll('.gift'));
   function unfold(b){gifts.forEach(function(x){var on=x===b&&x.getAttribute('aria-expanded')!=='true',f=document.getElementById(x.getAttribute('aria-controls'));x.setAttribute('aria-expanded',on);f.classList.toggle('open',on);f.inert=!on;
     if(on)setTimeout(function(){if(f.classList.contains('open'))f.scrollIntoView({block:'nearest',behavior:still.matches?'auto':'smooth'})},still.matches?0:820)})}
-  gifts.forEach(function(b){b.addEventListener('click',function(){unfold(b)})});
+  /* 북부대공 챕터: 고른 버튼의 그림과 설명만 보인다. 챕터를 열 때는 늘 초대장부터 */
+  var picks=[].slice.call(secret.querySelectorAll('.pick'));
+  function turnTo(b){picks.forEach(function(x){var on=x===b;x.setAttribute('aria-pressed',on);document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on)})}
+  picks.forEach(function(b){b.addEventListener('click',function(){turnTo(b)})});
+  gifts.forEach(function(b){b.addEventListener('click',function(){if(b.getAttribute('aria-controls')==='gift-duke'&&b.getAttribute('aria-expanded')!=='true')turnTo(picks[0]);unfold(b)})});
 
   function watch(room,go){var was=false;function look(){var on=room.classList.contains('open');if(on&&!was)go();was=on}new MutationObserver(look).observe(room,{attributes:true,attributeFilter:['class']});look()}
   watch(play,start);watch(secret,function(){unfold(null);gather()});
