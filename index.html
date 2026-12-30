@@ -5,30 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>켠의 겨울 작업실</title>
 <meta name="description" content="이야기를 데이터로, 데이터를 영상으로 만드는 켠의 작업 모음">
-<meta name="theme-color" content="#0a1225">
+<meta name="theme-color" content="#b9c9e0">
 <meta property="og:title" content="켠의 겨울 작업실">
 <meta property="og:description" content="이야기를 데이터로, 데이터를 영상으로 만드는 중">
 <meta property="og:image" content="https://ciderbitz.github.io/k-skills-test_/studio/share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a1225'/%3E%3Cpath d='M8 22h16' stroke='%23c2a266'/%3E%3Cpath d='M12 8v10M20 8l-8 6 8 4' fill='none' stroke='%23f1eadb'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+KR:wght@200;300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+KR:wght@200;300;400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="studio/bg-window.webp" media="(min-width:901px)">
 <link rel="preload" as="image" href="studio/bg-windowtall.webp" media="(max-width:900px)">
-<link rel="preload" as="image" href="studio/duke-scene.webp">
-<link rel="stylesheet" href="studio/home.css?1">
+<link rel="preload" as="image" href="studio/duke.webp">
+<link rel="stylesheet" href="studio/home.css?2">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
 <div class="stage" id="top">
  <div class="sky" aria-hidden="true"><div class="bg window on"></div></div>
- <div class="duke" role="img" aria-label="눈 내리는 성 앞에 선 북부대공. 남색 왕실 코트에 작은 루비 문장 브로치를 달았다"></div>
+ <svg class="path" aria-hidden="true"><path id="thread" fill="none"/></svg>
+ <div class="duke" role="img" aria-label="창가에 선 북부대공. 남색 왕실 코트에 작은 루비 문장 브로치를 달았다"></div>
  <div class="veil" aria-hidden="true"></div>
  <canvas id="snow" aria-hidden="true"></canvas>
  <header class="title"><h1>켠의 겨울 작업실</h1><p>이야기를 데이터로, 데이터를 영상으로 만드는 중. <span>궁금한 작업을 눌러보세요.</span></p></header>
  <nav class="orbit" id="rooms" aria-label="작업 고르기">
-  <svg class="path" aria-hidden="true"><defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#c2a266"/><stop offset=".5" stop-color="#f1e2bd"/><stop offset="1" stop-color="#c2a266"/></linearGradient><radialGradient id="gap" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="hollow" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><circle id="gapc" fill="url(#gap)"/></mask></defs><g mask="url(#hollow)"><path id="loop" fill="none" stroke="url(#gold)"/></g><path id="thread" fill="none" stroke="#d9bd84"/></svg>
+  <svg class="path" aria-hidden="true"><defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#a67c2e"/><stop offset=".5" stop-color="#d3ac5c"/><stop offset="1" stop-color="#a67c2e"/></linearGradient><radialGradient id="gap" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="hollow" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/><circle id="gapc" fill="url(#gap)"/></mask></defs><g mask="url(#hollow)"><path id="glow" fill="none"/><path id="loop" fill="none" stroke="url(#gold)"/></g></svg>
   <!-- 엔딩 자리: 수업이 끝나면 이 교차점에 장면을 넣는다. 지금은 비워 둔다. -->
   <div id="ending-slot" data-slot="ending" hidden></div>
   <ol>
@@ -41,7 +42,7 @@
    <li><a class="orb" href="#town" data-id="town"><i style="background-image:url(studio/orb-town.webp)"></i><span>동네 지도</span></a></li>
    <li><a class="orb" href="#yard" data-id="yard"><i style="background-image:url(studio/orb-yard.webp)"></i><span>눈 오는 마당</span></a></li>
   </ol>
-  <div class="fairy" id="fairy" aria-hidden="true"><svg viewBox="0 0 64 72"><defs><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#bfe0f7" stop-opacity=".4"/><stop offset="1" stop-color="#e3d2ff" stop-opacity=".22"/></linearGradient><linearGradient id="gown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bcd8ef" stop-opacity=".1"/></linearGradient></defs><g class="wings" fill="url(#wing)" stroke="#eef7ff" stroke-width=".5" stroke-linejoin="round"><g class="wl"><path d="M31 27 22 9 9 2l1 15 8 9Z"/><path d="M31 28 17 31 7 43l12 1 10-9Z"/><path d="M31 27 9 2M31 27 10 17M31 28 7 43" stroke-width=".35"/></g><g class="wr"><path d="M33 27 42 9 55 2l-1 15-8 9Z"/><path d="M33 28 47 31 57 43l-12 1-10-9Z"/><path d="M33 27 55 2M33 27 54 17M33 28 57 43" stroke-width=".35"/></g></g><path d="M32 23c-2 0-2.600 3-2.200 6C29 38 25 50 27 62c2-3 3 4 6 7 0-5 4-3 5-8 0-11-3-23-3.800-32 .4-3-.2-6-2.200-6Z" fill="url(#gown)"/><path d="M30.500 26 24 34M33.500 26 41 31" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><circle cx="32" cy="18.800" r="2.900" fill="#fff"/><path d="M29 18c0-5 6-5 6 0 1 4-1 6 1 9-4-1-3-5-4-8-1 0-2 0-3-1Z" fill="#d8e6f4"/></svg></div>
+  <div class="fairy" id="fairy" aria-hidden="true"><svg viewBox="0 0 64 72"><defs><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#bfe0f7" stop-opacity=".4"/><stop offset="1" stop-color="#e3d2ff" stop-opacity=".22"/></linearGradient><linearGradient id="gown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bcd8ef" stop-opacity=".1"/></linearGradient></defs><g class="wings" fill="url(#wing)" stroke="#7fa3cc" stroke-width=".6" stroke-linejoin="round"><g class="wl"><path d="M31 27 22 9 9 2l1 15 8 9Z"/><path d="M31 28 17 31 7 43l12 1 10-9Z"/><path d="M31 27 9 2M31 27 10 17M31 28 7 43" stroke-width=".35"/></g><g class="wr"><path d="M33 27 42 9 55 2l-1 15-8 9Z"/><path d="M33 28 47 31 57 43l-12 1-10-9Z"/><path d="M33 27 55 2M33 27 54 17M33 28 57 43" stroke-width=".35"/></g></g><path d="M32 23c-2 0-2.600 3-2.200 6C29 38 25 50 27 62c2-3 3 4 6 7 0-5 4-3 5-8 0-11-3-23-3.800-32 .4-3-.2-6-2.200-6Z" fill="url(#gown)"/><path d="M30.500 26 24 34M33.500 26 41 31" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><circle cx="32" cy="18.800" r="2.900" fill="#fff"/><path d="M29 18c0-5 6-5 6 0 1 4-1 6 1 9-4-1-3-5-4-8-1 0-2 0-3-1Z" fill="#d8e6f4"/></svg></div>
   <div class="note" id="note" aria-live="polite"><p class="note-work"></p><p class="note-desc"></p><button type="button" class="btn" id="open">자세히 보기</button></div>
  </nav>
  <div class="corner"><a href="class-log/">수업 기록</a><button type="button" id="about-open">안내</button></div>
@@ -153,6 +154,6 @@
  <p><a href="class-log/">수업 기록</a></p>
 </footer></dialog>
 <dialog id="box" aria-label="영상 보기"><button class="close" type="button">닫기</button><div id="inside"></div></dialog>
-<script src="studio/home.js?1"></script>
+<script src="studio/home.js?2"></script>
 </body>
 </html>
