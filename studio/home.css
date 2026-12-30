@@ -1,4 +1,5 @@
-:root{--navy:#0a1225;--ivory:#f1eadb;--gold:#c2a266;--sky:#cfdcea;--mute:rgba(222,230,240,.86);--serif:'Cormorant Garamond','Noto Serif KR','Batang',serif;--deco:'Diphylleia','Gowun Batang','Batang',serif;--sans:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--pad:clamp(24px,4.4vw,76px);--slow:1.8s cubic-bezier(.4,0,.2,1)}
+@font-face{font-family:'Cafe24 Classictype';src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2210-2@1.0/Cafe24ClassicType-Regular.woff2) format('woff2');font-display:swap}
+:root{--navy:#0a1225;--ivory:#f1eadb;--gold:#c2a266;--sky:#cfdcea;--mute:rgba(222,230,240,.86);--serif:'Cormorant Garamond','Noto Serif KR','Batang',serif;--logo:'Cafe24 Classictype','Diphylleia','Batang',serif;--deco:'Diphylleia','Gowun Batang','Batang',serif;--sans:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--pad:clamp(24px,4.4vw,76px);--slow:1.8s cubic-bezier(.4,0,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--navy);-webkit-text-size-adjust:100%}
 body{font:300 15px/1.85 var(--sans);letter-spacing:.02em;color:var(--ivory);background:var(--navy);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
@@ -13,9 +14,16 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 .board{position:relative;width:min(100vw,calc(100svh*973/546));container-type:inline-size}
 .scene{position:relative;width:100%;aspect-ratio:973/546}
 .scene h1,.scene h1 img{width:100%;height:100%}.scene h1 img{clip-path:inset(0 0 0 .42% round 4%/7.2%);-webkit-mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
-/* 제목: 그림 속 제목 자리에 같은 크기의 장식 글꼴을 얹는다. --u는 그림의 1픽셀이다 */
-.caption{--u:calc(100cqw/973);position:absolute;z-index:1;left:calc(36*var(--u));top:calc(315*var(--u));width:calc(340*var(--u));height:calc(84*var(--u));pointer-events:none}
-.caption span{position:absolute;left:calc(9*var(--u));top:calc(46.6*var(--u));transform:translateY(-50%);white-space:nowrap;font:400 calc(41.6*var(--u))/1 var(--deco);letter-spacing:0;color:#f3e9d6;text-shadow:0 0 calc(5*var(--u)) rgba(10,20,48,.45)}
+/* 제목: 그림 속 제목을 지운 자리에 두 줄로 쌓은 장식 글꼴과 별을 얹는다. --u는 그림의 1픽셀이다 */
+.caption{--u:calc(100cqw/973);position:absolute;z-index:1;left:calc(36*var(--u));top:calc(238*var(--u));width:calc(340*var(--u));height:calc(161*var(--u));pointer-events:none;color:#ecd3a1}
+.caption>*{position:absolute}
+.caption small{left:calc(11*var(--u));top:calc(14*var(--u));font:400 calc(10*var(--u))/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:.16em;color:#fff4dc;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 calc(1.5*var(--u)) rgba(10,20,48,.95),0 0 calc(4*var(--u)) rgba(10,20,48,.9),0 0 calc(9*var(--u)) rgba(10,20,48,.8)}
+.logo{left:calc(8*var(--u));top:calc(36*var(--u));transform:scaleY(1.2);transform-origin:0 0;white-space:nowrap;font:400 calc(54*var(--u))/.9 var(--logo);letter-spacing:-.01em;text-shadow:0 0 calc(7*var(--u)) rgba(10,20,48,.6),0 calc(1*var(--u)) calc(2*var(--u)) rgba(10,20,48,.45)}
+.logo b{display:block;font-weight:400}
+.star,.curl{filter:drop-shadow(0 0 calc(2*var(--u)) rgba(10,20,48,.5))}
+.star{left:calc(var(--sx)*var(--u));top:calc(var(--sy)*var(--u));width:calc(var(--ss)*var(--u));height:calc(var(--ss)*var(--u));fill:#f3dfb4}
+.s1{--sx:244;--sy:42;--ss:17}.s2{--sx:178;--sy:96;--ss:24}.s3{--sx:206;--sy:92;--ss:10}
+.curl{left:calc(168*var(--u));top:calc(108*var(--u));width:calc(96*var(--u));height:calc(40*var(--u));fill:none;stroke:#d9b77a;stroke-width:1.6;stroke-linecap:round}
 .spot b{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .spot i{position:absolute;width:7.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(90deg,transparent 8%,rgba(255,255,255,.95) 50%,transparent 92%) center/100% 1px no-repeat,linear-gradient(transparent 8%,rgba(255,255,255,.95) 50%,transparent 92%) center/1px 100% no-repeat,radial-gradient(circle,rgba(255,240,205,.6),transparent 52%)}
 .spot:hover i,.spot:focus-visible i,.spot.sel i{opacity:1}
@@ -53,7 +61,7 @@ h1,h2,.sign,.work,.no,.note-work,.orb span{font-family:var(--serif);font-weight:
 .frame:after{content:'';position:absolute;inset:0 -1px -1px 0;background:linear-gradient(to right,transparent 72%,var(--navy) 99%)}
 .label{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(40px,11svh,120px) var(--pad) 48px clamp(20px,2.4vw,44px);scrollbar-width:thin;scrollbar-color:rgba(194,162,102,.5) transparent}
 .no{font-variant-numeric:lining-nums;font-size:22px;line-height:1;color:var(--gold)}
-.label h2{font-family:var(--deco);font-size:clamp(32px,3.2vw,50px);font-weight:400;line-height:1.4;letter-spacing:.05em;margin:14px 0 4px}
+.label h2{font-family:var(--logo);color:#ecd3a1;font-size:clamp(32px,3.2vw,50px);font-weight:400;line-height:1.4;letter-spacing:.05em;margin:14px 0 4px}
 .work{font-size:18px;line-height:1.7}.desc{margin-top:16px;color:var(--mute)}
 dl{margin-top:20px;padding-top:18px;border-top:1px solid rgba(194,162,102,.5);font-size:14px;color:var(--mute)}dl div{display:grid;grid-template-columns:52px 1fr}dt{color:var(--gold)}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -82,7 +90,8 @@ dialog::backdrop{background:rgba(5,9,20,.84)}dialog video{display:block;width:10
  .board{width:100vw;display:flex;flex-direction:column;align-items:center;container-type:normal}
  .menu{position:relative;inset:auto;width:100%;height:auto;padding:0 16px;display:grid;grid-template-columns:auto auto;justify-content:space-around;gap:0 12px;font-size:15.5px;letter-spacing:.05em}.menu>*{min-height:40px}
  
- .caption{--u:calc(var(--w)/340);position:relative;inset:auto;flex:none;width:var(--w);height:auto;aspect-ratio:340/84;background:url(infinity-clean.webp?2) no-repeat,url(infinity-sample.png) no-repeat;background-size:calc(973/340*100%) auto;background-position:calc(36/(973 - 340)*100%) calc(315/(546 - 84)*100%);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+ .caption{--u:calc(var(--w)/340);position:relative;inset:auto;flex:none;width:var(--w);height:auto;aspect-ratio:340/161;background:url(infinity-clean.webp?3) no-repeat,url(infinity-sample.png) no-repeat;background-size:calc(973/340*100%) auto;background-position:calc(36/(973 - 340)*100%) calc(238/(546 - 161)*100%);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 92%,transparent)}
+ .logo{left:calc(13*var(--u))}.caption small{left:calc(16*var(--u))}
  .copy{position:relative;inset:auto;width:var(--w);padding:0 14px 12px}
  .copy p{font-size:clamp(13px,min(3.75vw,2.3svh),18px);line-height:1.55}.cta{margin-top:10px;min-height:46px;padding:0 20px;font-size:15px}
  .view{flex:none;width:var(--w);aspect-ratio:561/460;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
@@ -91,6 +100,12 @@ dialog::backdrop{background:rgba(5,9,20,.84)}dialog video{display:block;width:10
  .spot[data-id=cinema] .name:after{content:'';position:absolute;left:46%;top:100%;width:1px;height:calc(var(--w)*.075);background:rgba(222,190,124,.8)}
 }
 @media (min-height:780px) and (max-aspect-ratio:1/1){.view{aspect-ratio:561/478}.scene{margin-top:calc(var(--w)*-42/561)}}
+/* 세로가 짧은 휴대폰과 태블릿: 제목을 한 줄로 둔다 */
+@media (min-aspect-ratio:1/2) and (max-aspect-ratio:1/1){
+ .caption{aspect-ratio:340/84;background-position:calc(36/(973 - 340)*100%) calc(315/(546 - 84)*100%)}
+ .logo{top:calc(27*var(--u));font-size:calc(40.5*var(--u))}.caption small{top:calc(9*var(--u))}.logo b{display:inline}.curl,.s2{display:none}
+ .s1{--sx:318;--sy:16;--ss:14}.s3{--sx:306;--sy:12;--ss:7}
+}
 @media (max-width:350px) and (max-aspect-ratio:1/1){.name{font-size:12.5px}.menu{font-size:14px}}
 @media (min-width:760px) and (max-aspect-ratio:1/1){.menu{grid-template-columns:repeat(4,auto)}.name{font-size:16px}}
 html:not(.js) .label{overflow:visible}html:not(.js) #about{display:block;position:static}html:not(.js) .close{display:none}
