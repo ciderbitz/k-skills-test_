@@ -505,11 +505,13 @@ if(["#love","#family"].includes(location.hash))view(location.hash.slice(1));
 $("retry").onclick=()=>loadMovies();
 
 /* ── 전체 상영관: 6초마다 다음 영화 ── */
-let reel=[],at=0,timer=0,near=true,stopped=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let reel=[],at=0,timer=0,near=true,stopped=false,asked=false;
+/* 움직임 줄이기 설정이면 포스터만 조용히 바꾸고, 방문자가 다시 시작을 누르면 미끄러짐과 눈도 켠다 */
+const gentle=()=>calmly()&&!asked;
 function arm(){clearTimeout(timer);if(!stopped&&reel.length>1)timer=setTimeout(()=>!document.hidden&&near&&!$("detail").open?go(at+1):arm(),6000)}
 function go(i){at=(i+reel.length)%reel.length;paint();arm()}
 function paint(){
-  const m=reel[at],move=!matchMedia("(prefers-reduced-motion:reduce)").matches,p=$("sPoster");
+  const m=reel[at],move=!gentle(),p=$("sPoster");
   p.replaceChildren(posterOf(m,"w500",""));p.setAttribute("aria-label",m.title+" 상세 정보 열기");
   $("sTitle").textContent=m.title;$("sMeta").replaceChildren(m.released?m.released.slice(0,4)+"년":"개봉연도 정보 없음",el("b",m.votes?score(m):"평점 정보 없음"));$("sNote").textContent=lineOf(m);$("sNo").textContent=`${at+1} / ${reel.length}`;
   $("sRail").lastElementChild.replaceChildren(...[1,2,3,4].filter(k=>k<reel.length).map(k=>{const i=(at+k)%reel.length,x=reel[i],b=el("button");b.type="button";b.dataset.film=x.id;b.setAttribute("aria-label",x.title+" 상세 정보 열기");b.append(posterOf(x,"w342",""),el("span",x.title));b.onclick=()=>{go(i);p.focus({preventScroll:true});open(x)};return b}));
@@ -523,8 +525,8 @@ function startShow(){
 }
 $("sPoster").onclick=$("sMore").onclick=()=>open(reel[at]);
 $("sPrev").onclick=()=>go(at-1);$("sNext").onclick=()=>go(at+1);
-$("sStop").onclick=()=>{stopped=!stopped;still()};
-new IntersectionObserver(e=>near=e[0].isIntersecting).observe($("show"));
+$("sStop").onclick=()=>{stopped=!stopped;asked=!stopped;still();if(!stopped&&reel.length>1)go(at+1)};
+new IntersectionObserver(e=>near=e[e.length-1].isIntersecting).observe($("show"));
 
 async function loadMovies(){
   for(const r of rows)r.replaceChildren(...Array.from({length:{all:8,family:6}[r.dataset.g]||3},()=>{const c=el("div",null,"card");c.append(el("div",null,"poster wait"));return c}));
@@ -635,7 +637,7 @@ $("ask").replaceChildren(...face());
   const c=$("snow"),x=c.getContext("2d");let w=0,h=0,fl=[];
   const paint=()=>{x.clearRect(0,0,w,h);x.fillStyle="#fff";for(const f of fl){x.globalAlpha=f.r>2.4?.4:.8;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}};
   const size=()=>{w=c.width=c.clientWidth;h=c.height=c.clientHeight;fl=Array.from({length:Math.round(w/11)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()**3*3.4+.7,v:Math.random()*.35+.18,p:Math.random()*6}));paint()};
-  const tick=()=>{if(near&&!stopped){for(const f of fl){f.y+=f.v*(1+f.r*.3);f.x+=Math.sin(f.p+=.008)*.22;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}}paint()}requestAnimationFrame(tick)};
+  const tick=()=>{if(near&&!stopped&&!gentle()){for(const f of fl){f.y+=f.v*(1+f.r*.3);f.x+=Math.sin(f.p+=.008)*.22;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}}paint()}requestAnimationFrame(tick)};
   addEventListener("resize",()=>{if(c.clientWidth!==w)size()});size();tick();
 }
 
