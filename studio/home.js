@@ -17,7 +17,22 @@
 
   /* 안내 버튼과 작업실 메뉴: 구슬 여덟 개를 차례로 반짝여 누를 곳을 알려 준다 */
   var calm=0;
-  all('[data-glow]').forEach(function(b){b.addEventListener('click',function(){clearTimeout(calm);scene.classList.remove('glow');scene.offsetWidth;spots.forEach(function(o,i){o.querySelector('i').style.animationDelay=i*.14+'s'});scene.classList.add('glow');calm=setTimeout(function(){scene.classList.remove('glow')},2900)})});
+  var glow=function(){clearTimeout(calm);scene.classList.remove('glow');scene.offsetWidth;spots.forEach(function(o,i){o.querySelector('i').style.animationDelay=i*.14+'s'});scene.classList.add('glow');calm=setTimeout(function(){scene.classList.remove('glow')},2900)};
+  all('[data-glow]').forEach(function(b){b.addEventListener('click',function(){setTimeout(glow,b.closest('.piece')?800:0)})});
+
+  /* 겨울요정: 반짝이를 흩뿌린 뒤 소개 페이지로 넘어간다 */
+  var pixie=$('#pixie'),waiting=0;
+  pixie.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(waiting)return;
+    if(still.matches)return show('intro',true);
+    var r=pixie.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.45;pixie.classList.add('on');
+    for(var i=0;i<26;i++)(function(i){
+      var s=document.createElement('i'),z=8+Math.random()*20,a=i/26*6.283+Math.random()*.4,d=r.width*(.45+Math.random()*1.1);
+      s.className='spark';s.style.cssText='left:'+(x-z/2)+'px;top:'+(y-z/2)+'px;width:'+z+'px;height:'+z+'px';document.body.appendChild(s);
+      s.animate([{transform:'scale(0)',opacity:0},{opacity:1,transform:'translate('+Math.cos(a)*d*.6+'px,'+Math.sin(a)*d*.6+'px) scale(1) rotate(40deg)',offset:.45},{opacity:0,transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d+18)+'px) scale(.2) rotate(90deg)'}],{duration:900+Math.random()*400,delay:Math.random()*160,easing:'ease-out',fill:'both'}).onfinish=function(){s.remove()};
+    })(i);
+    waiting=setTimeout(function(){waiting=0;pixie.classList.remove('on');if(!open)show('intro',true)},850);
+  });
 
   /* 상세 화면: 주소의 #이름으로도 바로 열리고, 뒤로 가기로 닫힌다 */
   function show(id,push){
@@ -25,7 +40,7 @@
     if(open&&open!==a)open.classList.remove('open');
     var before=open;open=a;stage.inert=!!a;
     if(a){a.classList.add('open');a.inert=false;a.querySelector('.label').scrollTop=0;if(push){history.pushState({room:id},'','#'+id);opened=true}a.querySelector('h2').focus({preventScroll:true})}
-    else if(before){before.inert=true;rest();var o=spots.filter(function(x){return x.dataset.id===before.id})[0];o.focus({preventScroll:true})}
+    else if(before){before.inert=true;rest();var o=spots.filter(function(x){return x.dataset.id===before.id})[0]||pixie;o.focus({preventScroll:true})}
   }
   function back(){if(opened){opened=false;show(null);history.back()}else{history.replaceState(null,'',location.pathname+location.search);show(null)}}
   function route(){show(location.hash.slice(1),false);if(!open)opened=false}
